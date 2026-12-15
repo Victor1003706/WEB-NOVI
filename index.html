@@ -130,6 +130,14 @@ body{overflow-x:hidden}
   .control-strip .joystick .knob{width:30px;height:30px;top:15px;left:15px}
   .quick-objects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 }
+.daily-banner{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;background:linear-gradient(120deg,#fff9f3,var(--chapter-soft));color:var(--chapter-deep)}
+.daily-banner strong,.daily-banner small{display:block}.daily-banner strong{font-weight:700;font-size:13px}.daily-banner small{font-size:11px;line-height:1.4;margin-top:3px;color:var(--muted)}.daily-banner button{flex:none;max-width:43%;font-size:12px;min-height:40px;padding:7px 10px;white-space:normal}
+.day-farewell{background:linear-gradient(135deg,#ffebef,#fff8e9);border:1px solid #eec7cf;padding:18px 15px;border-radius:17px;text-align:center;margin:16px 0;font-family:var(--serif);font-size:20px;line-height:1.45;color:#9c3b5c;white-space:pre-wrap}
+.sub-rewards{display:grid;gap:8px;margin-top:10px}.sub-rewards button{text-align:left;background:var(--chapter-soft);color:var(--chapter-deep);font-size:13px}
+.letter-paper p{font-family:var(--serif);font-size:clamp(16px,3.9vw,19px);line-height:1.75;color:#523940;white-space:pre-wrap;overflow-wrap:break-word}
+.dialog.welcome-screen{background:radial-gradient(ellipse at 20% 10%,#ffdee8 0,transparent 55%),radial-gradient(ellipse at 90% 90%,#d9efdf 0,transparent 55%),#fffaf1;max-width:640px;text-align:center;padding:clamp(22px,5vw,40px)}
+.welcome-screen h2{margin:10px 0 14px;font-size:clamp(34px,8vw,50px);color:#883c53}.welcome-screen .welcome-art{font-size:35px;line-height:1.4}.welcome-screen .welcome-art small{font-size:14px;display:block;color:#826a72}.welcome-screen .modal-actions{justify-content:center}.welcome-screen p{font-size:16px}.welcome-dates{font-size:12px;color:#883c53;margin:16px 0 0}
+@media(max-width:640px){.daily-banner{padding:8px 9px;gap:6px;margin-bottom:7px}.daily-banner strong{font-size:12px}.daily-banner small{font-size:10px}.daily-banner button{min-height:44px;padding:7px;font-size:11px}.letter-paper{padding:14px!important}}
 </style>
 </head>
 <body>
@@ -137,12 +145,13 @@ body{overflow-x:hidden}
 <header class="topbar">
 <div class="brand"><div class="brand-mark" aria-hidden="true">♥</div><div><strong>Un universo para ti</strong><small>WEB NOVI · Una aventura de amor</small></div></div>
 <nav class="toolbar" aria-label="Herramientas del juego">
-<button id="hintButton">💡 <strong>Pista</strong></button><button id="albumButton">💌 <strong>Álbum</strong> <span id="albumCount">0/10</span></button><button id="audioButton" aria-label="Activar o silenciar audio">🔇 Audio</button><button id="helpButton" aria-label="Ayuda">?</button>
+<button id="hintButton">💡 <strong>Pista</strong></button><button id="albumButton">💌 <strong>Álbum</strong> <span id="albumCount">0/12</span></button><button id="audioButton" aria-label="Activar o silenciar audio">🔇 Audio</button><button id="helpButton" aria-label="Ayuda">?</button>
 </nav>
 </header>
 <div class="desktop-grid">
 <section class="adventure" aria-label="Escenario de juego">
 <div class="chapter-head"><div><small id="chapterNumber">Capítulo 01 · 10</small><h1 id="chapterTitle">El invernadero de las peonías</h1></div><button class="map-button" id="mapButton">🗺 Ruta</button></div>
+<div class="daily-banner" id="dailyBanner" aria-live="polite"><div><strong id="dailyTitle">Comprobando el calendario…</strong><small id="dailyDetail">Cada día trae una nueva sorpresa.</small></div><button id="dailyButton" type="button">Actualizar</button></div>
 <div class="scene" id="scene">
 <canvas id="gameCanvas" tabindex="0" aria-label="Escenario interactivo. Usa el toque, el ratón o las flechas para caminar."></canvas>
 <div class="scene-overlay"><strong>Explorar</strong><span id="sceneStatus">Toca un objeto para acercarte</span></div>
@@ -157,19 +166,19 @@ body{overflow-x:hidden}
 <div class="caption" aria-live="polite"><div class="portrait" id="speakerIcon">🐾</div><p><strong id="speakerName">Nube</strong> · <span id="speakerText">Empieza la aventura. Cada rincón guarda una sorpresa.</span></p></div>
 </section>
 <aside class="sidebar">
-<section class="panel history-panel"><h2>Tu historia</h2><div class="progress-label"><span>Cartas encontradas</span><strong id="progressText">0 de 10</strong></div><div class="progress-track" role="progressbar" aria-label="Progreso" aria-valuemax="10" aria-valuemin="0" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><div class="chapters" id="chapters"></div></section>
+<section class="panel history-panel"><h2>Tu historia</h2><div class="progress-label"><span>Cartas encontradas</span><strong id="progressText">0 de 12</strong></div><div class="progress-track" role="progressbar" aria-label="Progreso" aria-valuemax="12" aria-valuemin="0" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><div class="chapters" id="chapters"></div></section>
 <section class="panel mission-panel"><h2>Misiones</h2><p id="goalIntro">Explora el escenario y descubre las pistas del capítulo.</p><div class="goal-list" id="goals"></div></section>
 <section class="panel inventory-panel"><div class="inventory-title"><h2>Inventario</h2><span id="inventoryCount">0 objetos</span></div><div class="slots" id="inventory"></div><p id="inventoryHelp" style="margin-top:10px">Recoge objetos y selecciónalos para usarlos.</p></section>
 <section class="panel notes-panel"><h2>Cuaderno de pistas</h2><div class="notes" id="notes"><p>Tus descubrimientos aparecerán aquí.</p></div></section>
 </aside>
 </div>
-<footer class="foot"><span>Tu aventura se guarda automáticamente. <span class="saved" id="savedStatus" role="status">✓ Guardado</span> <span class="version-tag">· Versión 2.1</span></span><div class="progress-command"><button id="saveButton" class="quiet">💾 Mi partida</button><button id="resetButton" class="quiet">Reiniciar aventura</button></div></footer>
+<footer class="foot"><span>Tu aventura se guarda automáticamente. <span class="saved" id="savedStatus" role="status">✓ Guardado</span> <span class="version-tag">· Versión 3.0</span></span><div class="progress-command"><button id="saveButton" class="quiet">💾 Mi partida</button><button id="resetButton" class="quiet">Reiniciar aventura</button></div></footer>
 </main>
 <div class="overlay" id="overlay" hidden><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 "use strict";
-// EDITA ÚNICAMENTE LOS TÍTULOS Y TEXTOS DE ESTE BLOQUE PARA PERSONALIZAR LAS DIEZ CARTAS.
+// Los textos románticos viven en la variable privada NOVI_LETTERS_JSON de Vercel.
 const CARTAS_ROMANTICAS = {
   1: { titulo: "Carta 1 · El inicio en el invernadero", texto: "" },
   2: { titulo: "Carta 2 · Entre páginas y sueños", texto: "" },
@@ -182,6 +191,45 @@ const CARTAS_ROMANTICAS = {
   9: { titulo: "Carta 9 · Entre todas las estrellas", texto: "" },
   10: { titulo: "Carta 10 · Nuestro universo", texto: "" }
 };
+const SUB_CARTAS = [
+ {id:"2.1",titulo:"Carta 2.1 · Cuando nos convertimos en luz",puzzle:{type:"sequence",title:"Materia, antimateria y luz",instruction:"En el orden de esta pequeña historia: primero aparece la materia, luego su compañera opuesta y, cuando se encuentran, nace la luz. Selecciona los tres símbolos en ese orden.",items:["✨ Luz","⚛ Materia","🌙 Luna","✴ Antimateria","🌹 Rosa"],answer:["⚛ Materia","✴ Antimateria","✨ Luz"]}},
+ {id:"2.2",titulo:"Carta 2.2 · Solo contigo",puzzle:{type:"sequence",title:"Tres palabras del corazón",instruction:"Ordena las tres señales de un encuentro: primero un corazón que siente, después unas manos que acarician y finalmente unos labios que se besan.",items:["💋 Besos","🌙 Noches","🤍 Corazón","🤲 Caricias","🌧 Llantos"],answer:["🤍 Corazón","🤲 Caricias","💋 Besos"]}}
+];
+const WELCOME_MESSAGE="Acompaña a Nube, Loki y Greñas en diez días de pequeñas aventuras y grandes sentimientos. Hay una sorpresa nueva esperándote cada día.";
+const DAILY_MESSAGE="Vuelve mañana, mi amor. Encontrarás otra carta escrita con mucho amor.";
+const TOTAL_LETTERS=12;
+const releaseLabel=i=>(14+i)+" de diciembre";
+let calendar={date:null,openThrough:0}, calendarReady=false, calendarRequest=null, calendarStarted=false;
+const dateOpen=i=>calendarReady&&i>=0&&i<calendar.openThrough;
+const dayDone=i=>state.completed.includes(i)&&(i!==1||state.subCompleted===2);
+const canEnter=i=>Number.isInteger(i)&&i>=0&&i<10&&dateOpen(i)&&i<=state.completed.length&&(i<2||state.subCompleted===2);
+const letterCount=(data=state)=>data.completed.filter(i=>dateOpen(i)).length+(dateOpen(1)&&data.completed.includes(1)?data.subCompleted:0);
+function permittedLevel(preferred){
+ if(canEnter(preferred))return preferred;
+ for(let i=9;i>=0;i--)if(canEnter(i))return i;
+ return 0;
+}
+async function refreshCalendar(){
+ if(calendarRequest)return calendarRequest;
+ calendarRequest=(async()=>{
+  try{
+   const response=await fetch("/api/adventure",{cache:"no-store",credentials:"same-origin"});
+   if(!response.ok)throw Error("Calendario no disponible");
+   const data=await response.json();
+   if(!Number.isInteger(data.openThrough)||data.openThrough<0||data.openThrough>10||!/^\d{4}-\d{2}-\d{2}$/.test(data.date))throw Error("Calendario inválido");
+   const first=!calendarReady;
+   calendar={date:data.date,openThrough:data.openThrough};calendarReady=true;
+   if(first&&calendar.openThrough>0&&!canEnter(state.level)){
+     // Conserva todo el progreso anterior, pero nunca coloca al jugador en una fecha futura.
+     goLevel(permittedLevel(state.level),true);
+   }
+   updateUI();return true;
+  }catch{
+   updateUI();return false;
+  }finally{calendarRequest=null;}
+ })();
+ return calendarRequest;
+}
 // Mantener la URL de producción y esta clave de guardado en futuras actualizaciones.
 const WIDTH=1000, HEIGHT=640, SAVE_KEY="web-novi-aventura-v1", SAVE_BACKUP_KEY=SAVE_KEY+"-backup", SAVE_FORMAT=1;
 const $=id=>document.getElementById(id);
@@ -310,7 +358,7 @@ puzzle:{type:"sequence",title:"El último secreto",instruction:"Une los cuatro s
 ];
 // GUARDADO: las claves y los identificadores se validan al restaurar para no bloquear una partida.
 function freshLevel(){return {found:[],bag:[],notes:[],fernStage:0,hint:0,puzzleDraft:null};}
-function freshSave(){return {version:SAVE_FORMAT,level:0,completed:[],muted:true,volume:.55,started:false,savedAt:0,levels:LEVELS.map(freshLevel)};}
+function freshSave(){return {version:SAVE_FORMAT,level:0,completed:[],muted:true,volume:.55,started:false,welcomeSeen:false,subCompleted:0,subDrafts:[null,null],savedAt:0,levels:LEVELS.map(freshLevel)};}
 function validateDraft(puzzle,draft){
  if(!draft||typeof draft!=="object"||draft.type!==puzzle.type||!Array.isArray(draft.values))return null;
  const values=draft.values;
@@ -328,6 +376,9 @@ function normalizeSave(raw){
  base.level=Number.isInteger(raw.level)?clamp(raw.level,0,Math.min(9,base.completed.length)):Math.min(9,base.completed.length);
  base.muted=typeof raw.muted==="boolean"?raw.muted:true;base.volume=typeof raw.volume==="number"&&Number.isFinite(raw.volume)?clamp(raw.volume,0,1):.55;
  base.started=raw.started===true||base.completed.length>0;
+ base.welcomeSeen=raw.welcomeSeen===true;
+ base.subCompleted=base.completed.includes(1)&&Number.isInteger(raw.subCompleted)?clamp(raw.subCompleted,0,2):0;
+ base.subDrafts=SUB_CARTAS.map((sub,i)=>i<base.subCompleted?null:validateDraft(sub.puzzle,raw.subDrafts?.[i]));
  base.savedAt=Number.isFinite(raw.savedAt)&&raw.savedAt>=0?raw.savedAt:0;
  base.levels=LEVELS.map((chapter,i)=>{
   const saved=raw.levels[i];if(!saved||typeof saved!=="object")return freshLevel();
@@ -364,20 +415,26 @@ function ready(){return level().goals.every(([id])=>hasFound(id));}
 function visibleObjects(){return level().objects.filter(o=>o.action!=="pickup"||!hasFound(o.id));}
 function updateUI(){
   const l=level(), s=current();$("chapterNumber").textContent="Capítulo "+String(state.level+1).padStart(2,"0")+" · 10";
-  $("chapterTitle").textContent=l.title;$("progressText").textContent=state.completed.length+" de 10";
-  $("albumCount").textContent=state.completed.length+"/10";$("progressFill").style.width=state.completed.length*10+"%";
-  document.querySelector(".progress-track").setAttribute("aria-valuenow",state.completed.length);
+  $("chapterTitle").textContent=l.title;const count=letterCount();$("progressText").textContent=count+" de "+TOTAL_LETTERS;
+  $("albumCount").textContent=count+"/"+TOTAL_LETTERS;$("progressFill").style.width=count/TOTAL_LETTERS*100+"%";
+  document.querySelector(".progress-track").setAttribute("aria-valuemax",TOTAL_LETTERS);
+  document.querySelector(".progress-track").setAttribute("aria-valuenow",count);updateDailyBanner();
   $("audioButton").textContent=state.muted?"🔇 Audio":"🔊 Audio";
   applyChapterTheme();updateMusicLabel();
   $("goalIntro").textContent=isCompleted()?"Capítulo resuelto. Puedes releer la carta.":ready()?"¡Todo listo! Busca el cierre del capítulo.":"Descubre las pistas y resuelve el reto.";
   const chap=$("chapters");chap.replaceChildren();
-  LEVELS.forEach((item,i)=>{const b=document.createElement("button");b.className="chapter-dot"+(i===state.level?" current":"")+(state.completed.includes(i)?" done":"");b.textContent=state.completed.includes(i)?"✓":String(i+1).padStart(2,"0");b.title=item.title;b.setAttribute("aria-label","Capítulo "+(i+1)+": "+item.title);b.disabled=i>state.completed.length;b.onclick=()=>goLevel(i);chap.append(b);});
+  LEVELS.forEach((item,i)=>{const b=document.createElement("button");b.className="chapter-dot"+(i===state.level?" current":"")+(dayDone(i)&&dateOpen(i)?" done":"");b.textContent=dayDone(i)&&dateOpen(i)?"✓":String(i+1).padStart(2,"0");b.title=item.title+" · "+releaseLabel(i);b.setAttribute("aria-label","Capítulo "+(i+1)+": "+item.title+", "+releaseLabel(i));b.disabled=!canEnter(i);b.onclick=()=>goLevel(i);chap.append(b);});
   const goals=$("goals");goals.replaceChildren();l.goals.forEach(([id,label])=>{
     const d=document.createElement("div");d.className="goal"+(hasFound(id)?" done":"");
     const mark=document.createElement("span");mark.className="check";mark.textContent=hasFound(id)?"✓":"·";
     const words=document.createElement("span");words.textContent=label;d.append(mark,words);goals.append(d);
   });
   const finale=document.createElement("div");finale.className="goal"+(isCompleted()?" done":"");const check=document.createElement("span");check.className="check";check.textContent=isCompleted()?"✓":"·";const label=document.createElement("span");label.textContent="Resolver "+l.puzzle.title.toLowerCase();finale.append(check,label);goals.append(finale);
+  if(state.level===1&&isCompleted()&&dateOpen(1)){
+   const extras=el("div","sub-rewards");
+   SUB_CARTAS.forEach((sub,i)=>{const b=button((state.subCompleted>i?"✓ ":"🔐 ")+"Subnivel "+sub.id,()=>state.subCompleted>i?openLetter(1,false,false,i):openSublevel(i));b.disabled=i>state.subCompleted;extras.append(b);});
+   goals.append(extras);
+  }
   if(selected&&!s.bag.includes(selected))selected=null;$("inventoryCount").textContent=s.bag.length+" objeto"+(s.bag.length===1?"":"s");
   const inv=$("inventory");inv.replaceChildren();for(const id of s.bag){const obj=l.objects.find(o=>o.id===id);if(!obj)continue;const b=document.createElement("button");b.className="slot item"+(selected===id?" selected":"");b.setAttribute("aria-pressed",String(selected===id));const emoji=document.createElement("span");emoji.className="emoji";emoji.textContent=obj.icon;const text=document.createElement("span");text.textContent=obj.name;b.append(emoji,text);b.onclick=()=>{selected=selected===id?null:id;updateUI();if(selected)toast("Seleccionaste "+obj.name+". Toca el objeto donde encaja.");};inv.append(b);}
   for(let i=s.bag.length;i<3;i++){const e=document.createElement("div");e.className="slot empty";e.textContent="·";e.setAttribute("aria-hidden","true");inv.append(e);}
@@ -386,12 +443,12 @@ function updateUI(){
   const notes=$("notes");notes.replaceChildren();if(!s.notes.length){const p=document.createElement("p");p.textContent="Tus descubrimientos aparecerán aquí.";notes.append(p);}else s.notes.forEach(n=>{const d=document.createElement("div");d.className="note";const strong=document.createElement("strong");strong.textContent=n.title;d.append(strong,document.createTextNode(n.text));notes.append(d);});
   save();
 }
-function goLevel(i){if(!Number.isInteger(i)||i<0||i>9||i>state.completed.length)return;const changed=i!==state.level;closeModal();state.level=i;selected=null;pending=null;target=null;hovered=null;player={x:490,y:545,dir:1,step:0,walking:false};loki={x:425,y:564,dir:1};grenas={x:552,y:568,dir:1};jump=0;bubbleTime=0;keys.clear();resetJoystick();updateUI();speak("Nube",level().intro);rebuildBackdrop();if(changed||musicLevel!==i)changeMusic();canvas.focus({preventScroll:true});}
+function goLevel(i,keepModal=false){if(!canEnter(i)){if(!keepModal)showDayWait(i);return;}const changed=i!==state.level;if(!keepModal)closeModal();state.level=i;selected=null;pending=null;target=null;hovered=null;player={x:490,y:545,dir:1,step:0,walking:false};loki={x:425,y:564,dir:1};grenas={x:552,y:568,dir:1};jump=0;bubbleTime=0;keys.clear();resetJoystick();updateUI();speak("Nube",level().intro);rebuildBackdrop();if(changed||musicLevel!==i)changeMusic();canvas.focus({preventScroll:true});}
 function resetJoystick(){joystick.x=0;joystick.y=0;joystick.id=null;$("knob").style.transform="translate(0,0)";}
 function remember(o,description){note(o.name,description);speak("Nube",description);updateUI();}
 function consume(id){current().bag=current().bag.filter(v=>v!==id);selected=null;}
 function interact(o){
-  if(!o||modalOpen)return;
+  if(!o||modalOpen)return;if(!canEnter(state.level)){showDayWait(state.level);return;}
   pending=null;target=null;player.walking=false;
   if(o.action==="pickup"){if(hasFound(o.id))return;addFound(o.id);current().bag.push(o.id);selected=o.id;remember(o,o.description);playSound("pickup");toast("Recogiste "+o.name+" · seleccionado");return;}
   if(o.action==="clue"){addFound(o.id);remember(o,o.description);openInspect(o.icon,o.name,o.description);playSound("tap");return;}
@@ -411,13 +468,13 @@ function interact(o){
     return;
   }
   if(o.action==="gate"){
-    if(isCompleted()){openLetter(state.level,true);return;}
+    if(isCompleted()){if(state.level===1&&state.subCompleted<2)openSublevel(state.subCompleted);else openLetter(state.level,true);return;}
     if(!ready()){const missing=level().goals.filter(([id])=>!hasFound(id)).map(([,title])=>"• "+title).join("\n");openInspect("🔒",o.name,"Antes de abrirlo necesitas completar estas misiones:\n"+missing);return;}
     openPuzzle();playSound("tap");
   }
 }
 function nearest(){return visibleObjects().map(o=>({o,d:Math.hypot(o.x-player.x,o.y+o.h*.33-player.y)})).filter(a=>a.d<110).sort((a,b)=>a.d-b.d)[0]?.o||null;}
-function moveTo(o){if(!o||modalOpen)return;keys.clear();resetJoystick();pending=o;target={x:clamp(o.x,55,945),y:clamp(o.y+o.h*.48+25,205,591)};if(distance(player,target)<17)interact(o);}
+function moveTo(o){if(!o||modalOpen)return;if(!canEnter(state.level)){showDayWait(state.level);return;}keys.clear();resetJoystick();pending=o;target={x:clamp(o.x,55,945),y:clamp(o.y+o.h*.48+25,205,591)};if(distance(player,target)<17)interact(o);}
 function act(){if(modalOpen)return;const o=nearest();if(o)moveTo(o);else toast("Acércate a un objeto o toca uno directamente.");}
 // MÚSICA POR CAPÍTULO — coloca aquí los audios autorizados cuando estén disponibles.
 const MUSICAS_PERSONALIZADAS={
@@ -820,13 +877,13 @@ function button(text,handler,cls=""){const b=el("button",cls,text);b.type="butto
 function openModal(kind,eyebrow,title,icon="",wide=false){
  if(!modalOpen)previousFocus=document.activeElement;modalOpen=true;modalKind=kind;keys.clear();resetJoystick();player.walking=false;
  const d=$("dialog");d.replaceChildren();d.className="dialog"+(wide?" wide":"");
- const close=button("×",closeModal,"close");close.setAttribute("aria-label","Cerrar ventana");d.append(close,el("div","eyebrow",eyebrow));
+ const close=button("×",closeModal,"close");close.setAttribute("aria-label","Cerrar ventana");if(kind!=="welcome")d.append(close);d.append(el("div","eyebrow",eyebrow));
  if(icon)d.append(el("div","modal-icon",icon));
  const heading=el("h2","",title);heading.id="modalTitle";d.append(heading);$("overlay").hidden=false;document.body.style.overflow="hidden";
- requestAnimationFrame(()=>close.focus({preventScroll:true}));return d;
+ if(kind!=="welcome")requestAnimationFrame(()=>close.focus({preventScroll:true}));return d;
 }
 function closeModal(){
- if(!modalOpen)return;modalOpen=false;modalKind="";$("overlay").hidden=true;document.body.style.overflow="";keys.clear();resetJoystick();
+ if(!modalOpen||modalKind==="welcome"&&!state.welcomeSeen)return;modalOpen=false;modalKind="";$("overlay").hidden=true;document.body.style.overflow="";keys.clear();resetJoystick();
  const targetFocus=previousFocus&&document.body.contains(previousFocus)?previousFocus:canvas;
  targetFocus.focus({preventScroll:true});previousFocus=null;
 }
@@ -843,19 +900,25 @@ function openObjects(){
  const d=openModal("objects","Objetos del escenario","¿Dónde quieres explorar?","🔎");d.append(el("p","","Elige un objeto para que Nube camine hasta él e interactúe."));
  const grid=el("div","map-grid");for(const o of visibleObjects()){const b=button("",()=>{closeModal();moveTo(o);},"map-chapter");b.append(el("strong","",o.icon+" "+o.name),el("span","",hasFound(o.id)?"✓ Descubierto":o.action==="gate"?(ready()?"Reto listo":"Reto bloqueado"):"Por explorar"));grid.append(b);}d.append(grid);
 }
-function openPuzzle(){
- const p=level().puzzle,d=openModal("puzzle","Desafío final · Capítulo "+(state.level+1),p.title,"🔐");d.append(el("p","",p.instruction));
+function openSublevel(index){
+ if(!dateOpen(1)||!state.completed.includes(1)||index!==state.subCompleted||index<0||index>1){showDayWait(1);return;}
+ if(state.level!==1)goLevel(1);
+ openPuzzle(SUB_CARTAS[index].puzzle,index);
+}
+function openPuzzle(p=level().puzzle,subIndex=null){
+ if(!canEnter(state.level)){showDayWait(state.level);return;}
+ const d=openModal("puzzle",subIndex===null?"Desafío final · Capítulo "+(state.level+1):"Subnivel "+SUB_CARTAS[subIndex].id+" · 15 de diciembre",p.title,"🔐");d.append(el("p","",p.instruction));
  const body=el("div","puzzle-body"),feedback=el("div","feedback");feedback.setAttribute("role","status");d.append(body,feedback);
- const draft=validateDraft(p,current().puzzleDraft),values=draft?.values||[];
+ const draft=validateDraft(p,subIndex===null?current().puzzleDraft:state.subDrafts[subIndex]),values=draft?.values||[];
  let input=["code","sequence"].includes(p.type)?[...values]:[],ordered=p.type==="order"&&draft?[...values]:p.items?[...p.items]:[],toggled=new Set(p.type==="toggle"?values:[]),won=false;
- function rememberDraft(){current().puzzleDraft={type:p.type,values:p.type==="order"?[...ordered]:p.type==="toggle"?[...toggled]:[...input]};save();}
+ function rememberDraft(){const draft={type:p.type,values:p.type==="order"?[...ordered]:p.type==="toggle"?[...toggled]:[...input]};if(subIndex===null)current().puzzleDraft=draft;else state.subDrafts[subIndex]=draft;save();}
  const correct=()=>{
    if(p.type==="code")return input.join("")===p.answer;
    if(p.type==="sequence")return input.length===p.answer.length&&input.every((v,i)=>v===p.answer[i]);
    if(p.type==="order")return ordered.length===p.answer.length&&ordered.every((v,i)=>v===p.answer[i]);
    return toggled.size===p.answer.length&&p.answer.every(v=>toggled.has(v));
  };
- function check(){if(won)return;if(correct()){won=true;completeLevel();}else{feedback.textContent="Aún no coincide. Revisa las pistas del cuaderno e inténtalo otra vez.";playSound("wrong");}}
+ function check(){if(won)return;if(correct()){won=true;if(subIndex===null)completeLevel();else completeSublevel(subIndex);}else{feedback.textContent="Aún no coincide. Revisa las pistas del cuaderno e inténtalo otra vez.";playSound("wrong");}}
  function render(){
    body.replaceChildren();
    if(p.type==="code"||p.type==="sequence"){
@@ -872,22 +935,83 @@ function openPuzzle(){
  render();modalActions(d,button("Volver",closeModal),button("Comprobar respuesta",check,"primary"));
 }
 function completeLevel(){
- const i=state.level;if(!state.completed.includes(i)){if(i!==state.completed.length||!ready())return;state.completed.push(i);}
- current().puzzleDraft=null;jump=.6;playSound("win");updateUI();speak("Greñas",i===9?"¡Guau! Juntos encontramos las diez cartas.":"¡Guau! ¡Encontramos otra carta!","🐶");openLetter(i,true,true);
+ const i=state.level;if(!canEnter(i))return;if(!state.completed.includes(i)){if(i!==state.completed.length||!ready())return;state.completed.push(i);}
+ current().puzzleDraft=null;jump=.6;playSound("win");updateUI();speak("Greñas",i===9?"¡Guau! Juntos encontramos todas las cartas.":"¡Guau! ¡Encontramos otra carta!","🐶");openLetter(i,true,true);
 }
-function openLetter(i,fromLevel=false,justUnlocked=false){
- if(!state.completed.includes(i))return;
- const content=CARTAS_ROMANTICAS[i+1];const d=openModal("letter",justUnlocked?"Carta desbloqueada · ♥": "Álbum · Carta "+(i+1),content.titulo,"💌");
- const paper=el("div","letter-paper");paper.append(el("p",content.texto.trim()?"":"pending",content.texto.trim()||"Esta carta está reservada para las palabras de quien preparó esta aventura. Pronto tendrá un mensaje especial para ti."));d.append(paper);
- if(justUnlocked&&i===9){d.append(el("h2","","¡Las diez cartas son tuyas!"),el("p","","Gracias por recorrer este pequeño universo con Nube, Loki y Greñas. Puedes volver al álbum y releer cada carta cuando quieras."));}
- const actions=[button("Ver álbum",openAlbum)];if(fromLevel&&i===state.level&&i<9)actions.push(button("Siguiente capítulo →",()=>goLevel(i+1),"primary"));else if(fromLevel&&i===9)actions.push(button("Volver al universo",closeModal,"primary"));else actions.push(button("Cerrar carta",closeModal,"primary"));modalActions(d,...actions);
+function completeSublevel(index){
+ if(!dateOpen(1)||!state.completed.includes(1)||index!==state.subCompleted||index<0||index>1)return;
+ state.subCompleted++;state.subDrafts[index]=null;jump=.6;playSound("win");updateUI();openLetter(1,true,true,index);
+}
+function updateDailyBanner(){
+ const title=$("dailyTitle"),detail=$("dailyDetail"),btn=$("dailyButton"),i=state.level;
+ btn.disabled=false;
+ if(!calendarReady){title.textContent="Comprobando la fecha de Perú";detail.textContent="Conéctate a Internet para saber qué carta está disponible.";btn.textContent="Actualizar";btn.onclick=refreshCalendar;return;}
+ if(!dateOpen(i)){title.textContent="Tu aventura empieza el "+releaseLabel(0);detail.textContent="Las cartas se abren a medianoche (hora de Perú).";btn.textContent="Actualizar";btn.onclick=refreshCalendar;return;}
+ if(i===1&&state.completed.includes(1)&&state.subCompleted<2){
+  title.textContent="¡Hay más sorpresas del 15 de diciembre!";detail.textContent="Subnivel "+SUB_CARTAS[state.subCompleted].id+" disponible.";btn.textContent="Continuar";btn.onclick=()=>openSublevel(state.subCompleted);return;
+ }
+ if(dayDone(i)){
+  if(i===9){title.textContent="¡Aventura completada!";detail.textContent="Tus cartas te esperan en el álbum.";btn.textContent="Ver álbum";btn.onclick=openAlbum;return;}
+  title.textContent=canEnter(i+1)?"Tu siguiente capítulo está listo":"Mañana habrá una nueva sorpresa";
+  detail.textContent="Capítulo "+(i+2)+" · "+releaseLabel(i+1);
+  btn.textContent=canEnter(i+1)?"Continuar":"Ver mensaje";btn.onclick=()=>canEnter(i+1)?goLevel(i+1):showDayWait(i+1);return;
+ }
+ title.textContent="Carta del "+releaseLabel(i);detail.textContent="Resuelve el capítulo para abrir tu carta.";btn.textContent="Calendario";btn.onclick=openMap;
+}
+function showDayWait(i){
+ if(!calendarReady){const d=openModal("wait","Un universo para ti","Comprobando la fecha","🕰");d.append(el("p","","Necesitamos consultar la hora oficial de Perú antes de abrir las cartas."));modalActions(d,button("Volver",closeModal),button("Reintentar",async()=>{if(await refreshCalendar()){closeModal();if(canEnter(i))goLevel(i);else showDayWait(i);}}, "primary"));return;}
+ const next=Number.isInteger(i)&&i>=0&&i<10?i:0;
+ const d=openModal("wait","Una sorpresa a su tiempo","Hasta pronto, mi amor","💌");
+ d.append(el("div","day-farewell",DAILY_MESSAGE));
+ if(next>1&&state.subCompleted<2&&dateOpen(1)&&state.completed.includes(1)){
+  d.append(el("p","","Primero completa las dos sorpresas del capítulo 2."));modalActions(d,button("Ir al subnivel "+SUB_CARTAS[state.subCompleted].id,()=>openSublevel(state.subCompleted),"primary"));return;
+ }
+ d.append(el("p","",canEnter(next)?"Tu siguiente capítulo ya está disponible.":"El siguiente capítulo se desbloquea el "+releaseLabel(next)+", a las 00:00 (hora de Perú). Tu progreso está guardado."));
+ const actions=[button("Ver álbum",openAlbum),button("Cerrar",closeModal)];
+ if(canEnter(next))actions.push(button("Continuar aventura",()=>goLevel(next),"primary"));
+ modalActions(d,...actions);
+}
+function dayFinish(i){if(i===9){openAlbum();return;}showDayWait(i+1);}
+function openLetter(i,fromLevel=false,justUnlocked=false,subIndex=null){
+ if(!dateOpen(i)||!state.completed.includes(i)||subIndex!==null&&(i!==1||state.subCompleted<=subIndex)){showDayWait(i);return;}
+ const sub=subIndex===null?null:SUB_CARTAS[subIndex],id=sub?sub.id:String(i+1),title=sub?sub.titulo:CARTAS_ROMANTICAS[i+1].titulo;
+ const d=openModal("letter",justUnlocked?"Carta desbloqueada · ♥": "Álbum · "+releaseLabel(i),title,"💌");
+ const paper=el("div","letter-paper");d.append(paper);
+ async function load(){
+  paper.replaceChildren(el("p","pending","Abriendo tu carta…"));
+  try{
+   const response=await fetch("/api/adventure?letter="+encodeURIComponent(id),{cache:"no-store",credentials:"same-origin"});
+   if(!response.ok)throw Error("Carta no disponible");
+   const data=await response.json();if(data.letter?.id!==id||typeof data.letter.text!=="string")throw Error("Respuesta inválida");
+   paper.replaceChildren(el("p","",data.letter.text));
+  }catch{paper.replaceChildren(el("p","pending","No pudimos cargar esta carta. Tu progreso está guardado; vuelve a intentarlo."),button("Cargar carta",load,"primary"));}
+ }
+ load();
+ const remaining=i===1&&state.subCompleted<2;
+ const actions=[button("Ver álbum",openAlbum)];
+ if(fromLevel&&remaining){actions.push(button("Desbloquear subnivel "+SUB_CARTAS[state.subCompleted].id,()=>openSublevel(state.subCompleted),"primary"));}
+ else if(fromLevel&&i<9){d.append(el("div","day-farewell",DAILY_MESSAGE));actions.push(button(canEnter(i+1)?"Ver siguiente capítulo":"Terminar por hoy",()=>dayFinish(i),"primary"));}
+ else if(fromLevel&&i===9){d.append(el("h2","","¡Todas tus cartas te acompañan!"),el("p","","Puedes volver al álbum y releer cada mensaje cuando quieras."));actions.push(button("Volver al universo",closeModal,"primary"));}
+ else actions.push(button("Cerrar carta",closeModal,"primary"));
+ modalActions(d,...actions);
 }
 function openAlbum(){
- const d=openModal("album","Tus cartas románticas","Álbum de nuestro universo","💌",true);d.append(el("p","",state.completed.length+" de 10 cartas desbloqueadas. Completa cada capítulo para descubrir su mensaje."));
- const grid=el("div","album-grid");LEVELS.forEach((l,i)=>{const unlocked=state.completed.includes(i),b=button("",()=>openLetter(i,false),"letter-tile");b.disabled=!unlocked;const words=el("div");words.append(el("b","",CARTAS_ROMANTICAS[i+1].titulo),el("small","",unlocked?(CARTAS_ROMANTICAS[i+1].texto.trim()?"Disponible":"Reservada · texto por agregar"):"Bloqueada"));b.append(el("span","symbol",unlocked?"💌":"🔒"),words);grid.append(b);});d.append(grid);modalActions(d,button("Volver a la aventura",closeModal,"primary"));
+ const d=openModal("album","Tus cartas románticas","Álbum de nuestro universo","💌",true);d.append(el("p","",letterCount()+" de "+TOTAL_LETTERS+" cartas desbloqueadas. Todas las cartas descubiertas permanecen aquí."));
+ const grid=el("div","album-grid");
+ function tile(i,subIndex=null){
+  const sub=subIndex===null?null:SUB_CARTAS[subIndex],unlocked=dateOpen(i)&&state.completed.includes(i)&&(subIndex===null||state.subCompleted>subIndex);
+  const b=button("",()=>openLetter(i,false,false,subIndex),"letter-tile");b.disabled=!unlocked;
+  const words=el("div");words.append(el("b","",sub?sub.titulo:CARTAS_ROMANTICAS[i+1].titulo),el("small","",unlocked?"Disponible · "+releaseLabel(i):!dateOpen(i)?"🔒 "+releaseLabel(i):"Completa el desafío"));
+  b.append(el("span","symbol",unlocked?"💌":"🔒"),words);grid.append(b);
+ }
+ for(let i=0;i<10;i++){tile(i);if(i===1){tile(i,0);tile(i,1);}}
+ d.append(grid);modalActions(d,button("Volver a la aventura",closeModal,"primary"));
 }
 function openMap(){
- const d=openModal("map","El recorrido","Diez capítulos, un universo","🗺️",true),grid=el("div","map-grid");LEVELS.forEach((l,i)=>{const b=button("",()=>goLevel(i),"map-chapter");b.disabled=i>state.completed.length;b.append(el("strong","",l.symbol+" "+String(i+1).padStart(2,"0")+" · "+l.title),el("span","",i===state.level?"En este capítulo":state.completed.includes(i)?"✓ Completado":i===state.completed.length?"Disponible":"🔒 Bloqueado"));grid.append(b);});d.append(grid);modalActions(d,button("Cerrar ruta",closeModal,"primary"));
+ const d=openModal("map","14–23 de diciembre","Tu calendario de amor","🗓️",true),grid=el("div","map-grid");
+ LEVELS.forEach((l,i)=>{const b=button("",()=>goLevel(i),"map-chapter");b.disabled=!canEnter(i);b.append(el("strong","",l.symbol+" "+String(i+1).padStart(2,"0")+" · "+l.title),el("span","",releaseLabel(i)+" · "+(!dateOpen(i)?"🔒 Próximamente":dayDone(i)?"✓ Completado":canEnter(i)?i===state.level?"En este capítulo":"Disponible":"🔒 Completa el anterior")));grid.append(b);
+ if(i===1)SUB_CARTAS.forEach((sub,j)=>{const b=button("",()=>state.subCompleted>j?openLetter(1,false,false,j):openSublevel(j),"map-chapter");b.disabled=!dateOpen(1)||!state.completed.includes(1)||j>state.subCompleted;b.append(el("strong","","💌 Subnivel "+sub.id),el("span","","15 de diciembre · "+(dateOpen(1)&&state.subCompleted>j?"✓ Completado":b.disabled?"🔒 Bloqueado":"Disponible")));grid.append(b);});
+ });d.append(grid);modalActions(d,button("Cerrar calendario",closeModal,"primary"));
 }
 function openHelp(){
  const d=openModal("help","Cómo jugar","Explora y descubre","✨");
@@ -895,10 +1019,18 @@ function openHelp(){
  modalActions(d,button("¡A explorar!",closeModal,"primary"));
 }
 function openWelcome(){
- const d=openModal("welcome","Un regalo hecho con cariño","Un universo para ti");const art=el("div","welcome-art");art.append(el("div","","🐾 🌷 💌"),el("small","","Diez caminos hacia un mismo corazón"));d.append(art,el("p","","Acompaña a Nube, Loki y Greñas por jardines, bibliotecas, ciudades de héroes y cielos llenos de estrellas. Cada pequeño acertijo abre una nueva parte de tu historia."));
- modalActions(d,button("Comenzar aventura ♥",()=>{state.started=true;updateUI();closeModal();speak("Nube",level().intro);},"primary"));
+ const d=openModal("welcome","Un regalo hecho con cariño","Un universo para ti");d.className="dialog welcome-screen";
+ const art=el("div","welcome-art");art.append(el("div","","🐾 🌷 💌"),el("small","","Diez días, un mismo corazón"));
+ d.append(art,el("p","",WELCOME_MESSAGE),el("div","welcome-dates","Del 14 al 23 de diciembre · Una nueva sorpresa cada día"));
+ const notice=el("p","","");d.append(notice);
+ const start=button("Comenzar aventura ♥",async()=>{
+  start.disabled=true;notice.textContent="Comprobando el calendario…";
+  if(!calendarReady)await refreshCalendar();
+  if(!calendarReady||calendar.openThrough<1){notice.textContent=calendarReady?"La aventura comienza el 14 de diciembre.":"No pudimos consultar el calendario. Revisa tu conexión e inténtalo de nuevo.";start.disabled=false;return;}
+  state.started=true;state.welcomeSeen=true;updateUI();closeModal();goLevel(permittedLevel(state.level));speak("Nube",level().intro);
+ },"primary");modalActions(d,start);
 }
-function saveDescription(data){return "Capítulo "+(data.level+1)+" de 10 · "+data.completed.length+" carta"+(data.completed.length===1?"":"s")+" desbloqueada"+(data.completed.length===1?"":"s");}
+function saveDescription(data){return "Capítulo "+(data.level+1)+" de 10 · "+letterCount(data)+" de "+TOTAL_LETTERS+" cartas desbloqueadas";}
 function downloadProgress(){
  save();
  const payload={game:"WEB-NOVI",format:1,progress:state};
@@ -909,7 +1041,7 @@ function downloadProgress(){
 function confirmRestore(imported){
  const d=openModal("restore","Continuar en otro dispositivo","¿Restaurar esta partida?","💾");
  const card=el("div","save-card");card.append(el("strong","","Copia seleccionada"),el("div","save-summary",saveDescription(imported)),el("small","","Partida actual: "+saveDescription(state)));d.append(card,el("p","","La copia reemplazará la partida guardada en este navegador. Puedes cancelar y descargar una copia de tu progreso actual primero."));
- modalActions(d,button("Cancelar",openSaveMenu),button("Restaurar partida",()=>{stopMusic();state=imported;save();goLevel(state.level);toast("Partida restaurada. ¡Continúa tu aventura!");},"primary"));
+ modalActions(d,button("Cancelar",openSaveMenu),button("Restaurar partida",()=>{stopMusic();state=imported;save();if(calendarReady&&calendar.openThrough>0){goLevel(permittedLevel(state.level));if(!state.welcomeSeen)openWelcome();}else showDayWait(0);toast("Partida restaurada. ¡Continúa tu aventura!");},"primary"));
 }
 function openSaveMenu(){
  const success=save(),d=openModal("save","Tu aventura","Mi partida","💾");
@@ -923,13 +1055,17 @@ function openSaveMenu(){
 }
 function openReset(){
  const d=openModal("reset","Configuración","¿Reiniciar la aventura?","↻");d.append(el("p","","Se borrarán las cartas desbloqueadas, las pistas y el inventario de este dispositivo. Las cartas personalizadas no se modificarán."));
- modalActions(d,button("Cancelar",closeModal),button("Sí, reiniciar",()=>{const muted=state.muted,volume=state.volume;state=freshSave();state.muted=muted;state.volume=volume;state.started=true;save();goLevel(0);toast("Aventura reiniciada.");},"primary"));
+ modalActions(d,button("Cancelar",closeModal),button("Sí, reiniciar",()=>{const muted=state.muted,volume=state.volume;state=freshSave();state.muted=muted;state.volume=volume;state.started=true;save();goLevel(0);openWelcome();toast("Aventura reiniciada.");},"primary"));
 }
 $("hintButton").onclick=showHint;$("albumButton").onclick=openAlbum;$("audioButton").onclick=toggleAudio;$("musicSettingsButton").onclick=openMusicSettings;$("helpButton").onclick=openHelp;$("mapButton").onclick=openMap;$("objectsButton").onclick=openObjects;$("actionButton").onclick=act;$("resetButton").onclick=openReset;$("saveButton").onclick=openSaveMenu;
 window.addEventListener("pagehide",save);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();resetJoystick();save();}});
 resize();rebuildBackdrop();updateUI();speak("Nube",level().intro);requestAnimationFrame(tick);
-if(!state.started)openWelcome();
+if(!state.welcomeSeen)openWelcome();
+refreshCalendar();
+window.addEventListener("focus",refreshCalendar);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshCalendar();});
+setInterval(()=>{if(!document.hidden)refreshCalendar();},60000);
 document.addEventListener("pointerdown",()=>{if(!state.muted)startMusic();},{once:true});
 </script>
 </body>
