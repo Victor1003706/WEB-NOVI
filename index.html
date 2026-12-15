@@ -141,6 +141,7 @@ body{overflow-x:hidden}
 .christmas-tile{display:flex!important;align-items:center;gap:11px;background:linear-gradient(125deg,#ecf4e9,#fff3da);border-color:#b5c5a3!important;color:#355543;text-align:left}.christmas-tile b,.christmas-tile small{display:block}.christmas-tile small{font-weight:400;font-size:11px;color:#617658;margin-top:4px}.christmas-tile .symbol{font-size:22px}
 .christmas-dialog{background:radial-gradient(ellipse at 0 0,#efddd2,transparent 55%),radial-gradient(ellipse at 100% 0,#d3e4d0,transparent 60%),#fffcf4;border-color:#c9b991}
 .christmas-seal{font-size:48px;text-align:center;padding:9px;}.christmas-date{text-align:center;color:#40614e!important;font-weight:700}.christmas-paper{border-color:#cfbf93!important;background:linear-gradient(145deg,#fffdf6,#fff7e4)!important}.christmas-paper p{margin:0 0 1.05em}.christmas-paper p:last-child{margin-bottom:0}
+.letter-finish-actions{display:flex;justify-content:center;margin:24px 0 5px}.letter-finish-actions:empty{display:none}.letter-finish-actions .finish-letter{width:min(100%,260px);min-height:56px;font-size:19px;font-weight:750;border-radius:18px;background:linear-gradient(145deg,#b24768,#8d294a);border:1px solid #a83b60;color:#fff;box-shadow:0 8px 20px #9636572c}.letter-finish-actions .finish-letter:hover{background:linear-gradient(145deg,#d15b7e,#a43758)}.farewell-dialog{text-align:center}.farewell-dialog h2{margin-right:0;font-size:clamp(26px,6vw,38px);color:var(--chapter-deep)}.farewell-dialog .farewell-date{font-weight:700;color:var(--chapter-deep);font-size:14px}.farewell-dialog .modal-actions{justify-content:center}.farewell-dialog .modal-icon{font-size:44px}
 </style>
 </head>
 <body>
@@ -175,7 +176,7 @@ body{overflow-x:hidden}
 <section class="panel notes-panel"><h2>Cuaderno de pistas</h2><div class="notes" id="notes"><p>Tus descubrimientos aparecerán aquí.</p></div></section>
 </aside>
 </div>
-<footer class="foot"><span>Tu aventura se guarda automáticamente. <span class="saved" id="savedStatus" role="status">✓ Guardado</span> <span class="version-tag">· Versión 3.1</span></span><div class="progress-command"><button id="saveButton" class="quiet">💾 Mi partida</button><button id="resetButton" class="quiet">Reiniciar aventura</button></div></footer>
+<footer class="foot"><span>Tu aventura se guarda automáticamente. <span class="saved" id="savedStatus" role="status">✓ Guardado</span> <span class="version-tag">· Versión 3.2</span></span><div class="progress-command"><button id="saveButton" class="quiet">💾 Mi partida</button><button id="resetButton" class="quiet">Reiniciar aventura</button></div></footer>
 </main>
 <div class="overlay" id="overlay" hidden><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
 <div class="toast" id="toast" role="status"></div>
@@ -202,6 +203,16 @@ const WELCOME_MESSAGE="En un multiverso infinito, mi lugar favorito siempre eres
 const WELCOME_VERSION=2;
 const DAILY_MESSAGE="Vuelve mañana, mi amor. Encontrarás otra carta escrita con mucho amor.";
 const TOTAL_LETTERS=13;
+const LETTER_IDS=["1","2","2.1","2.2","3","4","5","6","7","8","9","10","christmas"];
+const letterId=(i,subIndex=null)=>subIndex===null?String(i+1):SUB_CARTAS[subIndex].id;
+const readLetter=(id,data=state)=>data.finishedLetters.includes(id);
+const dayReadingDone=(i,data=state)=>data.completed.includes(i)&&readLetter(String(i+1),data)&&(i!==1||data.subCompleted===2&&readLetter("2.1",data)&&readLetter("2.2",data));
+function firstUnread(i,data=state){
+ if(!data.completed.includes(i))return null;
+ if(!readLetter(String(i+1),data))return {subIndex:null};
+ if(i===1)for(let j=0;j<data.subCompleted;j++)if(!readLetter(SUB_CARTAS[j].id,data))return {subIndex:j};
+ return null;
+}
 const releaseLabel=i=>(14+i)+" de diciembre";
 let calendar={date:null,openThrough:0,christmasOpen:false,christmasRelease:null}, calendarReady=false, calendarRequest=null, calendarStarted=false;
 const dateOpen=i=>calendarReady&&i>=0&&i<calendar.openThrough;
@@ -371,7 +382,7 @@ puzzle:{type:"sequence",title:"El último secreto",instruction:"Une los cuatro s
 ];
 // GUARDADO: las claves y los identificadores se validan al restaurar para no bloquear una partida.
 function freshLevel(){return {found:[],bag:[],notes:[],fernStage:0,hint:0,puzzleDraft:null};}
-function freshSave(){return {version:SAVE_FORMAT,level:0,completed:[],muted:true,volume:.55,started:false,welcomeSeen:false,welcomeVersion:WELCOME_VERSION,subCompleted:0,subDrafts:[null,null],savedAt:0,levels:LEVELS.map(freshLevel)};}
+function freshSave(){return {version:SAVE_FORMAT,level:0,completed:[],muted:true,volume:.55,started:false,welcomeSeen:false,welcomeVersion:WELCOME_VERSION,subCompleted:0,subDrafts:[null,null],finishedLetters:[],savedAt:0,levels:LEVELS.map(freshLevel)};}
 function validateDraft(puzzle,draft){
  if(!draft||typeof draft!=="object"||draft.type!==puzzle.type||!Array.isArray(draft.values))return null;
  const values=draft.values;
@@ -392,6 +403,7 @@ function normalizeSave(raw){
  base.welcomeSeen=raw.welcomeSeen===true&&raw.welcomeVersion===WELCOME_VERSION;
  base.subCompleted=base.completed.includes(1)&&Number.isInteger(raw.subCompleted)?clamp(raw.subCompleted,0,2):0;
  base.subDrafts=SUB_CARTAS.map((sub,i)=>i<base.subCompleted?null:validateDraft(sub.puzzle,raw.subDrafts?.[i]));
+ base.finishedLetters=LETTER_IDS.filter(id=>Array.isArray(raw.finishedLetters)&&raw.finishedLetters.includes(id)&&(id==="christmas"?base.completed.length===10&&base.subCompleted===2:id==="2.1"?base.subCompleted>=1:id==="2.2"?base.subCompleted===2:base.completed.includes(Number(id)-1)));
  base.savedAt=Number.isFinite(raw.savedAt)&&raw.savedAt>=0?raw.savedAt:0;
  base.levels=LEVELS.map((chapter,i)=>{
   const saved=raw.levels[i];if(!saved||typeof saved!=="object")return freshLevel();
@@ -481,7 +493,7 @@ function interact(o){
     return;
   }
   if(o.action==="gate"){
-    if(isCompleted()){if(state.level===1&&state.subCompleted<2)openSublevel(state.subCompleted);else openLetter(state.level,true);return;}
+    if(isCompleted()){const unread=firstUnread(state.level);if(unread)openLetter(state.level,true,false,unread.subIndex);else if(state.level===1&&state.subCompleted<2)openSublevel(state.subCompleted);else openLetter(state.level,true);return;}
     if(!ready()){const missing=level().goals.filter(([id])=>!hasFound(id)).map(([,title])=>"• "+title).join("\n");openInspect("🔒",o.name,"Antes de abrirlo necesitas completar estas misiones:\n"+missing);return;}
     openPuzzle();playSound("tap");
   }
@@ -889,7 +901,7 @@ function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.cla
 function button(text,handler,cls=""){const b=el("button",cls,text);b.type="button";b.onclick=handler;return b;}
 function openModal(kind,eyebrow,title,icon="",wide=false){
  if(!modalOpen)previousFocus=document.activeElement;modalOpen=true;modalKind=kind;keys.clear();resetJoystick();player.walking=false;
- const d=$("dialog");d.replaceChildren();d.className="dialog"+(wide?" wide":"");
+ const d=$("dialog");d.replaceChildren();d.className="dialog"+(wide?" wide":"");d.scrollTop=0;
  const close=button("×",closeModal,"close");close.setAttribute("aria-label","Cerrar ventana");if(kind!=="welcome")d.append(close);d.append(el("div","eyebrow",eyebrow));
  if(icon)d.append(el("div","modal-icon",icon));
  const heading=el("h2","",title);heading.id="modalTitle";d.append(heading);$("overlay").hidden=false;document.body.style.overflow="hidden";
@@ -960,53 +972,78 @@ function updateDailyBanner(){
  btn.disabled=false;
  if(!calendarReady){title.textContent="Comprobando la fecha de Perú";detail.textContent="Conéctate a Internet para saber qué carta está disponible.";btn.textContent="Actualizar";btn.onclick=refreshCalendar;return;}
  if(!dateOpen(i)){title.textContent="Tu aventura empieza el "+releaseLabel(0);detail.textContent="Las cartas se abren a medianoche (hora de Perú).";btn.textContent="Actualizar";btn.onclick=refreshCalendar;return;}
+ const unread=firstUnread(i);
+ if(unread){
+  title.textContent="Tu carta está lista";detail.textContent="Léela hasta el final y pulsa Fin ❤️.";btn.textContent="Leer carta";btn.onclick=()=>openLetter(i,true,false,unread.subIndex);return;
+ }
  if(i===1&&state.completed.includes(1)&&state.subCompleted<2){
   title.textContent="¡Hay más sorpresas del 15 de diciembre!";detail.textContent="Subnivel "+SUB_CARTAS[state.subCompleted].id+" disponible.";btn.textContent="Continuar";btn.onclick=()=>openSublevel(state.subCompleted);return;
  }
- if(dayDone(i)){
-  if(i===9){title.textContent=christmasAvailable()?"¡Feliz Navidad, mi amor!":"¡Aventura completada!";detail.textContent=christmasAvailable()?"Tu última carta te está esperando.":"Una última sorpresa · "+christmasDateLabel();btn.textContent=christmasAvailable()?"Abrir regalo":"Ver regalo";btn.onclick=openChristmas;return;}
+ if(dayReadingDone(i)){
+  if(i===9){title.textContent=christmasAvailable()?"¡Feliz Navidad, mi amor!":"¡Aventura completada!";detail.textContent=christmasAvailable()?"Tu última carta te está esperando.":"Una última sorpresa · "+christmasDateLabel();btn.textContent=christmasAvailable()?"Abrir regalo":"Ver mensaje";btn.onclick=christmasAvailable()?openChristmas:()=>showDayFarewell(i);return;}
   title.textContent=canEnter(i+1)?"Tu siguiente capítulo está listo":"Mañana habrá una nueva sorpresa";
   detail.textContent="Capítulo "+(i+2)+" · "+releaseLabel(i+1);
-  btn.textContent=canEnter(i+1)?"Continuar":"Ver mensaje";btn.onclick=()=>canEnter(i+1)?goLevel(i+1):showDayWait(i+1);return;
+  btn.textContent=canEnter(i+1)?"Continuar":"Ver mensaje";btn.onclick=()=>canEnter(i+1)?goLevel(i+1):showDayFarewell(i);return;
  }
  title.textContent="Carta del "+releaseLabel(i);detail.textContent="Resuelve el capítulo para abrir tu carta.";btn.textContent="Calendario";btn.onclick=openMap;
 }
 function showDayWait(i){
  if(!calendarReady){const d=openModal("wait","Un universo para ti","Comprobando la fecha","🕰");d.append(el("p","","Necesitamos consultar la hora oficial de Perú antes de abrir las cartas."));modalActions(d,button("Volver",closeModal),button("Reintentar",async()=>{if(await refreshCalendar()){closeModal();if(canEnter(i))goLevel(i);else showDayWait(i);}}, "primary"));return;}
  const next=Number.isInteger(i)&&i>=0&&i<10?i:0;
- const d=openModal("wait","Una sorpresa a su tiempo","Hasta pronto, mi amor","💌");
- d.append(el("div","day-farewell",DAILY_MESSAGE));
+ const d=openModal("wait","Una sorpresa a su tiempo","Capítulo "+(next+1),"🔒");
  if(next>1&&state.subCompleted<2&&dateOpen(1)&&state.completed.includes(1)){
   d.append(el("p","","Primero completa las dos sorpresas del capítulo 2."));modalActions(d,button("Ir al subnivel "+SUB_CARTAS[state.subCompleted].id,()=>openSublevel(state.subCompleted),"primary"));return;
  }
- d.append(el("p","",canEnter(next)?"Tu siguiente capítulo ya está disponible.":"El siguiente capítulo se desbloquea el "+releaseLabel(next)+", a las 00:00 (hora de Perú). Tu progreso está guardado."));
+ d.append(el("p","",canEnter(next)?"Este capítulo está disponible.":!dateOpen(next)?"Este capítulo se desbloquea el "+releaseLabel(next)+", a las 00:00 (hora de Perú).":"Completa primero el capítulo anterior. Tu progreso está guardado."));
  const actions=[button("Ver álbum",openAlbum),button("Cerrar",closeModal)];
  if(canEnter(next))actions.push(button("Continuar aventura",()=>goLevel(next),"primary"));
  modalActions(d,...actions);
 }
-function dayFinish(i){if(i===9){openChristmas();return;}showDayWait(i+1);}
+function showDayFarewell(i){
+ if(!dayReadingDone(i))return;
+ const finalDay=i===9,next=i+1,available=!finalDay&&canEnter(next);
+ const title=finalDay?(christmasAvailable()?"Tu regalo de Navidad está listo":"Una última sorpresa te espera"):available?"Tu siguiente capítulo está listo":"Mañana habrá una nueva sorpresa";
+ const d=openModal("farewell","Hasta pronto, mi amor",title,"💌");d.classList.add("farewell-dialog");
+ d.append(el("div","day-farewell",finalDay?(christmasAvailable()?"Tu carta de Navidad está lista, mi amor.":"Vuelve cuando llegue la Navidad, mi amor. Te espera una última carta escrita con mucho amor."):available?"Hay otra carta escrita con mucho amor esperándote.":DAILY_MESSAGE));
+ d.append(el("p","farewell-date",finalDay?"Regalo final · "+christmasDateLabel():"Capítulo "+(next+1)+" · "+releaseLabel(next)),el("p","","Tu progreso está guardado."));
+ const actions=[button("Ver álbum",openAlbum),button("Cerrar",closeModal)];
+ if(finalDay)actions.push(button(christmasAvailable()?"Abrir regalo de Navidad":"Ver regalo de Navidad",openChristmas,"primary"));
+ else if(available)actions.push(button("Continuar aventura",()=>goLevel(next),"primary"));
+ modalActions(d,...actions);
+}
+function finishReading(i,subIndex=null){
+ const id=letterId(i,subIndex);
+ if(!dateOpen(i)||!state.completed.includes(i)||subIndex!==null&&(i!==1||state.subCompleted<=subIndex))return;
+ if(!readLetter(id)){state.finishedLetters.push(id);updateUI();}
+ playSound("tap");
+ if(dayReadingDone(i)){showDayFarewell(i);return;}
+ const unread=firstUnread(i);
+ if(i===1){
+  const d=openModal("farewell","Una sorpresa más","¡Aún hay otra carta para ti!","💌");d.classList.add("farewell-dialog");
+  d.append(el("div","day-farewell","Todavía quedan pequeñas sorpresas escritas con mucho amor para este día."));
+  const actions=[button("Ver álbum",openAlbum),button("Cerrar",closeModal)];
+  if(unread)actions.push(button("Leer la siguiente carta",()=>openLetter(i,true,false,unread.subIndex),"primary"));
+  else if(state.subCompleted<2)actions.push(button("Desbloquear subnivel "+SUB_CARTAS[state.subCompleted].id,()=>openSublevel(state.subCompleted),"primary"));
+  modalActions(d,...actions);return;
+ }
+ openAlbum();
+}
 function openLetter(i,fromLevel=false,justUnlocked=false,subIndex=null){
  if(!dateOpen(i)||!state.completed.includes(i)||subIndex!==null&&(i!==1||state.subCompleted<=subIndex)){showDayWait(i);return;}
- const sub=subIndex===null?null:SUB_CARTAS[subIndex],id=sub?sub.id:String(i+1),title=sub?sub.titulo:CARTAS_ROMANTICAS[i+1].titulo;
+ const sub=subIndex===null?null:SUB_CARTAS[subIndex],id=letterId(i,subIndex),title=sub?sub.titulo:CARTAS_ROMANTICAS[i+1].titulo;
  const d=openModal("letter",justUnlocked?"Carta desbloqueada · ♥": "Álbum · "+releaseLabel(i),title,"💌");
- const paper=el("div","letter-paper");d.append(paper);
+ const paper=el("div","letter-paper"),actions=el("div","letter-finish-actions");d.append(paper,actions);
  async function load(){
-  paper.replaceChildren(el("p","pending","Abriendo tu carta…"));
+  actions.replaceChildren();paper.replaceChildren(el("p","pending","Abriendo tu carta…"));
   try{
    const response=await fetch("/api/adventure?letter="+encodeURIComponent(id),{cache:"no-store",credentials:"same-origin"});
    if(!response.ok)throw Error("Carta no disponible");
    const data=await response.json();if(data.letter?.id!==id||typeof data.letter.text!=="string")throw Error("Respuesta inválida");
    paper.replaceChildren(el("p","",data.letter.text));
+   actions.append(button("Fin ❤️",()=>finishReading(i,subIndex),"primary finish-letter"));
   }catch{paper.replaceChildren(el("p","pending","No pudimos cargar esta carta. Tu progreso está guardado; vuelve a intentarlo."),button("Cargar carta",load,"primary"));}
  }
  load();
- const remaining=i===1&&state.subCompleted<2;
- const actions=[button("Ver álbum",openAlbum)];
- if(fromLevel&&remaining){actions.push(button("Desbloquear subnivel "+SUB_CARTAS[state.subCompleted].id,()=>openSublevel(state.subCompleted),"primary"));}
- else if(fromLevel&&i<9){d.append(el("div","day-farewell",DAILY_MESSAGE));actions.push(button(canEnter(i+1)?"Ver siguiente capítulo":"Terminar por hoy",()=>dayFinish(i),"primary"));}
- else if(fromLevel&&i===9){d.append(el("h2","","Una última sorpresa te espera"),el("p","","Has llegado al final de los capítulos. Te guardé un regalo especial de Navidad."),el("div","day-farewell",christmasAvailable()?"¡Tu carta de Navidad ya está disponible!":"Vuelve cuando llegue la Navidad, mi amor. Te espera una última carta."));actions.push(button(christmasAvailable()?"Abrir regalo de Navidad":"Ver regalo de Navidad",openChristmas,"primary"));}
- else actions.push(button("Cerrar carta",closeModal,"primary"));
- modalActions(d,...actions);
 }
 function christmasStatus(){
  if(!calendarReady)return "Comprobando el calendario";
@@ -1023,9 +1060,9 @@ function openChristmas(){
   modalActions(d,button("Ver álbum",openAlbum),refresh);return;
  }
  const d=openModal("christmas-letter","Tu última carta · Navidad","Mi regalo de Navidad","🎄");d.classList.add("christmas-dialog");
- const paper=el("div","letter-paper christmas-paper");d.append(paper);
+ const paper=el("div","letter-paper christmas-paper"),actions=el("div","letter-finish-actions");d.append(paper,actions);
  async function load(){
-  paper.replaceChildren(el("p","pending","Abriendo tu regalo…"));
+  actions.replaceChildren();paper.replaceChildren(el("p","pending","Abriendo tu regalo…"));
   try{
    const response=await fetch("/api/adventure?letter=christmas",{cache:"no-store",credentials:"same-origin"});
    if(!response.ok)throw Error("Carta no disponible");
@@ -1035,10 +1072,17 @@ function openChristmas(){
     const paragraph=el("p");
     const pieces=line.split("*hot*");pieces.forEach((piece,i)=>{if(i)paragraph.append(el("em","","hot"));paragraph.append(document.createTextNode(piece));});paper.append(paragraph);
    }
-   playSound("win");
+   actions.append(button("Fin ❤️",()=>{
+     if(!christmasAvailable())return;
+     if(!readLetter("christmas")){state.finishedLetters.push("christmas");updateUI();}
+     playSound("win");
+     const end=openModal("farewell","Nuestro universo","¡Feliz Navidad, mi amor!","🎄");end.classList.add("christmas-dialog","farewell-dialog");
+     end.append(el("div","day-farewell","Gracias por recorrer este pequeño universo. Siempre habrá un lugar para ti en mi corazón."));
+     modalActions(end,button("Releer nuestras cartas",openAlbum),button("Cerrar",closeModal,"primary"));
+   },"primary finish-letter"));
   }catch{paper.replaceChildren(el("p","pending","No pudimos cargar tu carta. Tu progreso está guardado; vuelve a intentarlo."),button("Cargar carta",load,"primary"));}
  }
- load();modalActions(d,button("Volver al álbum",openAlbum),button("Cerrar regalo",closeModal,"primary"));
+ load();
 }
 function christmasTile(mode){
  const b=button("",openChristmas,mode==="map"?"map-chapter christmas-tile":"letter-tile christmas-tile");
@@ -1052,7 +1096,7 @@ function openAlbum(){
  function tile(i,subIndex=null){
   const sub=subIndex===null?null:SUB_CARTAS[subIndex],unlocked=dateOpen(i)&&state.completed.includes(i)&&(subIndex===null||state.subCompleted>subIndex);
   const b=button("",()=>openLetter(i,false,false,subIndex),"letter-tile");b.disabled=!unlocked;
-  const words=el("div");words.append(el("b","",sub?sub.titulo:CARTAS_ROMANTICAS[i+1].titulo),el("small","",unlocked?"Disponible · "+releaseLabel(i):!dateOpen(i)?"🔒 "+releaseLabel(i):"Completa el desafío"));
+  const words=el("div");words.append(el("b","",sub?sub.titulo:CARTAS_ROMANTICAS[i+1].titulo),el("small","",unlocked?(readLetter(letterId(i,subIndex))?"✓ Leída · ":"Disponible · ")+releaseLabel(i):!dateOpen(i)?"🔒 "+releaseLabel(i):"Completa el desafío"));
   b.append(el("span","symbol",unlocked?"💌":"🔒"),words);grid.append(b);
  }
  for(let i=0;i<10;i++){tile(i);if(i===1){tile(i,0);tile(i,1);}}
