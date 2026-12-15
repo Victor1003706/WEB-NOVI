@@ -24,6 +24,7 @@ button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fffa
 :root{--chapter-accent:#b84472;--chapter-soft:#fce3eb;--chapter-wash:#f5d4dc;--chapter-deep:#8a3157}
 body{background:radial-gradient(ellipse at 12% 10%,var(--chapter-wash) 0,transparent 43%),radial-gradient(ellipse at 95% 60%,var(--chapter-soft) 0,transparent 46%),#fff8f1;transition:background .6s}
 .brand-mark{background:var(--chapter-soft);color:var(--chapter-accent);border-color:color-mix(in srgb,var(--chapter-accent) 25%,white)}
+.chapter-nav{display:flex;justify-content:space-between;gap:10px;margin:0 4px 12px}.chapter-nav button{flex:1;min-height:42px;padding:8px 12px;font-size:13px;font-weight:700;border:1px solid var(--line);color:var(--chapter-deep);background:#fffaf4}.chapter-nav button:hover:not(:disabled){background:var(--chapter-soft);border-color:var(--chapter-accent)}.chapter-nav button:disabled{opacity:.5}.chapter-nav button:first-child{text-align:left}.chapter-nav button:last-child{text-align:right}
 .chapter-head small{color:var(--chapter-accent)}
 .chapter-head h1{color:var(--chapter-deep)}
 .chapter-dot.current{background:var(--chapter-soft);border-color:var(--chapter-accent);color:var(--chapter-deep)}
@@ -156,6 +157,7 @@ body{overflow-x:hidden}
 <div class="desktop-grid">
 <section class="adventure" aria-label="Escenario de juego">
 <div class="chapter-head"><div><small id="chapterNumber">Capítulo 01 · 10</small><h1 id="chapterTitle">El invernadero de las peonías</h1></div><button class="map-button" id="mapButton">🗺 Ruta</button></div>
+<nav class="chapter-nav" aria-label="Navegar entre niveles"><button type="button" id="previousLevelButton" disabled>← Nivel anterior</button><button type="button" id="nextLevelButton" disabled>Nivel siguiente →</button></nav>
 <div class="daily-banner" id="dailyBanner" aria-live="polite"><div><strong id="dailyTitle">Comprobando el calendario…</strong><small id="dailyDetail">Cada día trae una nueva sorpresa.</small></div><button id="dailyButton" type="button">Actualizar</button></div>
 <div class="scene" id="scene">
 <canvas id="gameCanvas" tabindex="0" aria-label="Escenario interactivo. Usa el toque, el ratón o las flechas para caminar."></canvas>
@@ -177,7 +179,7 @@ body{overflow-x:hidden}
 <section class="panel notes-panel"><h2>Cuaderno de pistas</h2><div class="notes" id="notes"><p>Tus descubrimientos aparecerán aquí.</p></div></section>
 </aside>
 </div>
-<footer class="foot"><span>Tu aventura se guarda automáticamente. <span class="saved" id="savedStatus" role="status">✓ Guardado</span> <span class="version-tag">· Versión 3.5</span></span><div class="progress-command"><button id="saveButton" class="quiet">💾 Mi partida</button><button id="resetButton" class="quiet">Reiniciar aventura</button></div></footer>
+<footer class="foot"><span>Tu aventura se guarda automáticamente. <span class="saved" id="savedStatus" role="status">✓ Guardado</span> <span class="version-tag">· Versión 3.6</span></span><div class="progress-command"><button id="saveButton" class="quiet">💾 Mi partida</button><button id="resetButton" class="quiet">Reiniciar aventura</button></div></footer>
 </main>
 <div class="overlay" id="overlay" hidden><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
 <div class="toast" id="toast" role="status"></div>
@@ -455,7 +457,16 @@ function toast(message){const el=$("toast");el.textContent=message;el.classList.
 function isCompleted(){return state.completed.includes(state.level);}
 function ready(){return level().goals.every(([id])=>hasFound(id));}
 function visibleObjects(){return level().objects.filter(o=>o.action!=="pickup"||!hasFound(o.id));}
+function updateChapterNavigation(){
+ const prev=$("previousLevelButton"),next=$("nextLevelButton"),i=state.level;
+ prev.disabled=!canEnter(i-1);next.disabled=!canEnter(i+1);
+ prev.title=i>0?(prev.disabled?"Capítulo no disponible":LEVELS[i-1].title):"Estás en el primer nivel";
+ next.title=i===CHRISTMAS_LEVEL?"Has llegado al último escenario":next.disabled?(dateOpen(i+1)?"Completa el capítulo actual y sus subniveles para avanzar":"Disponible el "+releaseLabel(i+1)):LEVELS[i+1].title;
+ next.textContent=next.disabled&&i<CHRISTMAS_LEVEL?"🔒 Nivel siguiente":"Nivel siguiente →";
+}
+function navigateLevel(delta){if(!modalOpen&&canEnter(state.level+delta))goLevel(state.level+delta);}
 function updateUI(){
+  updateChapterNavigation();
   const l=level(), s=current();$("chapterNumber").textContent=state.level===CHRISTMAS_LEVEL?"Especial de Navidad · Final":"Capítulo "+String(state.level+1).padStart(2,"0")+" · 10";
   $("chapterTitle").textContent=l.title;const count=letterCount();$("progressText").textContent=count+" de "+TOTAL_LETTERS;
   $("albumCount").textContent=count+"/"+TOTAL_LETTERS;$("progressFill").style.width=count/TOTAL_LETTERS*100+"%";
@@ -1253,7 +1264,7 @@ function openReset(){
  const d=openModal("reset","Configuración","¿Reiniciar la aventura?","↻");d.append(el("p","","Se borrarán las cartas desbloqueadas, las pistas y el inventario de este dispositivo. Las cartas personalizadas no se modificarán."));
  modalActions(d,button("Cancelar",closeModal),button("Sí, reiniciar",()=>{const muted=state.muted,volume=state.volume;state=freshSave();state.muted=muted;state.volume=volume;state.started=true;save();goLevel(0);openWelcome();toast("Aventura reiniciada.");},"primary"));
 }
-$("welcomeButton").onclick=openWelcome;$("hintButton").onclick=showHint;$("albumButton").onclick=openAlbum;$("audioButton").onclick=toggleAudio;$("musicSettingsButton").onclick=openMusicSettings;$("helpButton").onclick=openHelp;$("mapButton").onclick=openMap;$("objectsButton").onclick=openObjects;$("actionButton").onclick=act;$("resetButton").onclick=openReset;$("saveButton").onclick=openSaveMenu;
+$("previousLevelButton").onclick=()=>navigateLevel(-1);$("nextLevelButton").onclick=()=>navigateLevel(1);$("welcomeButton").onclick=openWelcome;$("hintButton").onclick=showHint;$("albumButton").onclick=openAlbum;$("audioButton").onclick=toggleAudio;$("musicSettingsButton").onclick=openMusicSettings;$("helpButton").onclick=openHelp;$("mapButton").onclick=openMap;$("objectsButton").onclick=openObjects;$("actionButton").onclick=act;$("resetButton").onclick=openReset;$("saveButton").onclick=openSaveMenu;
 window.addEventListener("pagehide",save);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();resetJoystick();save();}});
 resize();rebuildBackdrop();updateUI();speak("Snoopy",level().intro);requestAnimationFrame(tick);
