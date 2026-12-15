@@ -177,7 +177,7 @@ body{overflow-x:hidden}
 <section class="panel notes-panel"><h2>Cuaderno de pistas</h2><div class="notes" id="notes"><p>Tus descubrimientos aparecerán aquí.</p></div></section>
 </aside>
 </div>
-<footer class="foot"><span>Tu aventura se guarda automáticamente. <span class="saved" id="savedStatus" role="status">✓ Guardado</span> <span class="version-tag">· Versión 3.3</span></span><div class="progress-command"><button id="saveButton" class="quiet">💾 Mi partida</button><button id="resetButton" class="quiet">Reiniciar aventura</button></div></footer>
+<footer class="foot"><span>Tu aventura se guarda automáticamente. <span class="saved" id="savedStatus" role="status">✓ Guardado</span> <span class="version-tag">· Versión 3.4</span></span><div class="progress-command"><button id="saveButton" class="quiet">💾 Mi partida</button><button id="resetButton" class="quiet">Reiniciar aventura</button></div></footer>
 </main>
 <div class="overlay" id="overlay" hidden><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
 <div class="toast" id="toast" role="status"></div>
@@ -205,23 +205,25 @@ const WELCOME_VERSION=2;
 const DAILY_MESSAGE="Vuelve mañana, mi amor. Encontrarás otra carta escrita con mucho amor.";
 const TOTAL_LETTERS=13;
 const LETTER_IDS=["1","2","2.1","2.2","3","4","5","6","7","8","9","10","christmas"];
-const letterId=(i,subIndex=null)=>subIndex===null?String(i+1):SUB_CARTAS[subIndex].id;
+const CHRISTMAS_LEVEL=10;
+const letterId=(i,subIndex=null)=>i===CHRISTMAS_LEVEL?"christmas":subIndex===null?String(i+1):SUB_CARTAS[subIndex].id;
 const readLetter=(id,data=state)=>data.finishedLetters.includes(id);
 const dayReadingDone=(i,data=state)=>data.completed.includes(i)&&readLetter(String(i+1),data)&&(i!==1||data.subCompleted===2&&readLetter("2.1",data)&&readLetter("2.2",data));
 function firstUnread(i,data=state){
  if(!data.completed.includes(i))return null;
- if(!readLetter(String(i+1),data))return {subIndex:null};
+ if(!readLetter(letterId(i),data))return {subIndex:null};
  if(i===1)for(let j=0;j<data.subCompleted;j++)if(!readLetter(SUB_CARTAS[j].id,data))return {subIndex:j};
  return null;
 }
-const releaseLabel=i=>(14+i)+" de diciembre";
+const releaseLabel=i=>i===CHRISTMAS_LEVEL?"Nochebuena · "+christmasDateLabel():(14+i)+" de diciembre";
 let calendar={date:null,openThrough:0,christmasOpen:false,christmasRelease:null}, calendarReady=false, calendarRequest=null, calendarStarted=false;
-const dateOpen=i=>calendarReady&&i>=0&&i<calendar.openThrough;
+const dateOpen=i=>calendarReady&&(i===CHRISTMAS_LEVEL?calendar.christmasOpen===true:i>=0&&i<calendar.openThrough);
 const dayDone=i=>state.completed.includes(i)&&(i!==1||state.subCompleted===2);
-const canEnter=i=>Number.isInteger(i)&&i>=0&&i<10&&dateOpen(i)&&i<=state.completed.length&&(i<2||state.subCompleted===2);
-const allChaptersDone=(data=state)=>data.completed.length===10&&data.subCompleted===2;
-const christmasAvailable=(data=state)=>calendarReady&&calendar.christmasOpen===true&&allChaptersDone(data);
-const letterCount=(data=state)=>data.completed.filter(i=>dateOpen(i)).length+(dateOpen(1)&&data.completed.includes(1)?data.subCompleted:0)+(christmasAvailable(data)?1:0);
+const allChaptersDone=(data=state)=>data.completed.length>=10&&data.subCompleted===2;
+const christmasGameAvailable=(data=state)=>dateOpen(CHRISTMAS_LEVEL)&&allChaptersDone(data);
+const christmasAvailable=(data=state)=>christmasGameAvailable(data)&&data.completed.includes(CHRISTMAS_LEVEL);
+const canEnter=i=>Number.isInteger(i)&&i>=0&&i<=CHRISTMAS_LEVEL&&dateOpen(i)&&(i===CHRISTMAS_LEVEL?christmasGameAvailable():i<=state.completed.length&&(i<2||state.subCompleted===2));
+const letterCount=(data=state)=>data.completed.filter(i=>i<CHRISTMAS_LEVEL&&dateOpen(i)).length+(dateOpen(1)&&data.completed.includes(1)?data.subCompleted:0)+(christmasAvailable(data)?1:0);
 function christmasDateLabel(){
  const value=calendar.christmasRelease;
  if(!value||!Number.isFinite(Date.parse(value)))return "Fecha de Navidad por confirmar";
@@ -231,7 +233,7 @@ function christmasDateLabel(){
 }
 function permittedLevel(preferred){
  if(canEnter(preferred))return preferred;
- for(let i=9;i>=0;i--)if(canEnter(i))return i;
+ for(let i=CHRISTMAS_LEVEL;i>=0;i--)if(canEnter(i))return i;
  return 0;
 }
 async function refreshCalendar(){
@@ -379,6 +381,18 @@ gate("Cofre de la décima carta","chest",839,441,128,97)],
 goals:[["memory","Recordar las pistas de las nueve cartas"],["heart","Encontrar la llave del corazón"],["finalDoor","Abrir la puerta del amor"]],
 hints:["Lee los recuerdos de la aventura y recoge la llave del corazón.","Usa la llave en la puerta del amor.","La secuencia final es Flor, Huella, Estrella y Corazón."],
 puzzle:{type:"sequence",title:"El último secreto",instruction:"Une los cuatro símbolos que cuentan vuestra aventura.",items:["🌸 Flor","⭐ Estrella","💗 Corazón","🐾 Huella","🌙 Luna","⚡ Rayo"],answer:["🌸 Flor","🐾 Huella","⭐ Estrella","💗 Corazón"]}
+},
+{
+title:"Una Navidad en nuestro universo",symbol:"🎄",scene:"christmas",mood:"Una noche iluminada por nuestro amor",palette:["#263957","#638b83","#bd4e56"],intro:"¡Es Navidad! Loki y Greñas han encontrado un árbol sin estrella. Ilumínalo y busca las pistas para abrir el último regalo.",
+objects:[
+clue("wish","Carta del bosque","📜","scroll",150,334,116,85,"La primera señal es la campana que anuncia la Navidad. La segunda es el copo de nieve que cae suavemente."),
+pickup("starGift","Estrella dorada","⭐","christmasStar",285,460,94,90,"Una estrella brillante. Selecciónala y colócala en lo más alto del árbol."),
+use("tree","Árbol de Navidad","🎄","christmasTree",512,286,200,254,"starGift","El árbol necesita su estrella dorada. Encuéntrala y selecciónala.","¡El árbol se ilumina! La tercera señal es la estrella; la última es el corazón que guarda nuestro amor."),
+clue("bells","Campanas y cinta","🔔","christmasBells",774,308,118,94,"Loki y Greñas confirman la clave: campana, copo, estrella, corazón. ¡Busca el regalo rojo!"),
+gate("El regalo de Navidad","christmasGift",830,484,144,106)],
+goals:[["wish","Leer la carta del bosque"],["starGift","Recoger la estrella dorada"],["tree","Iluminar el árbol navideño"],["bells","Descubrir las campanas"]],
+hints:["Lee la carta del bosque a la izquierda y recoge la estrella junto al camino nevado.","Selecciona la estrella del inventario y tócala en el árbol. Después examina las campanas a la derecha.","El regalo se abre con esta secuencia: Campana, Copo, Estrella y Corazón."],
+puzzle:{type:"sequence",title:"El último regalo de Navidad",instruction:"Toca los cuatro símbolos que cuentan la historia de esta noche, siguiendo el orden de tus pistas.",items:["⭐ Estrella","🎁 Regalo","🔔 Campana","💗 Corazón","❄️ Copo","🌙 Luna"],answer:["🔔 Campana","❄️ Copo","⭐ Estrella","💗 Corazón"]}
 }
 ];
 // GUARDADO: las claves y los identificadores se validan al restaurar para no bloquear una partida.
@@ -395,16 +409,18 @@ function validateDraft(puzzle,draft){
 }
 // Migra automáticamente las partidas de v1 y v2; no elimina descubrimientos ni cartas.
 function normalizeSave(raw){
- if(!raw||raw.version!==SAVE_FORMAT||!Array.isArray(raw.levels)||raw.levels.length!==LEVELS.length||!Array.isArray(raw.completed))return null;
+ if(!raw||raw.version!==SAVE_FORMAT||!Array.isArray(raw.levels)||![10,LEVELS.length].includes(raw.levels.length)||!Array.isArray(raw.completed))return null;
  const base=freshSave();const completed=raw.completed;
  for(let i=0;i<10&&completed.includes(i);i++)base.completed.push(i);
- base.level=Number.isInteger(raw.level)?clamp(raw.level,0,Math.min(9,base.completed.length)):Math.min(9,base.completed.length);
+ base.level=Number.isInteger(raw.level)?clamp(raw.level,0,Math.min(CHRISTMAS_LEVEL,base.completed.length)):Math.min(CHRISTMAS_LEVEL,base.completed.length);
  base.muted=typeof raw.muted==="boolean"?raw.muted:false;base.volume=typeof raw.volume==="number"&&Number.isFinite(raw.volume)?clamp(raw.volume,0,1):.55;
  base.started=raw.started===true||base.completed.length>0;
  base.welcomeSeen=raw.welcomeSeen===true&&raw.welcomeVersion===WELCOME_VERSION;
  base.subCompleted=base.completed.includes(1)&&Number.isInteger(raw.subCompleted)?clamp(raw.subCompleted,0,2):0;
+ // Conserva el regalo en antiguas partidas donde ya se hubiera leído la carta final.
+ if(allChaptersDone(base)&&(completed.includes(CHRISTMAS_LEVEL)||raw.finishedLetters?.includes?.("christmas")))base.completed.push(CHRISTMAS_LEVEL);
  base.subDrafts=SUB_CARTAS.map((sub,i)=>i<base.subCompleted?null:validateDraft(sub.puzzle,raw.subDrafts?.[i]));
- base.finishedLetters=LETTER_IDS.filter(id=>Array.isArray(raw.finishedLetters)&&raw.finishedLetters.includes(id)&&(id==="christmas"?base.completed.length===10&&base.subCompleted===2:id==="2.1"?base.subCompleted>=1:id==="2.2"?base.subCompleted===2:base.completed.includes(Number(id)-1)));
+ base.finishedLetters=LETTER_IDS.filter(id=>Array.isArray(raw.finishedLetters)&&raw.finishedLetters.includes(id)&&(id==="christmas"?allChaptersDone(base)&&base.completed.includes(CHRISTMAS_LEVEL):id==="2.1"?base.subCompleted>=1:id==="2.2"?base.subCompleted===2:base.completed.includes(Number(id)-1)));
  base.savedAt=Number.isFinite(raw.savedAt)&&raw.savedAt>=0?raw.savedAt:0;
  base.levels=LEVELS.map((chapter,i)=>{
   const saved=raw.levels[i];if(!saved||typeof saved!=="object")return freshLevel();
@@ -440,7 +456,7 @@ function isCompleted(){return state.completed.includes(state.level);}
 function ready(){return level().goals.every(([id])=>hasFound(id));}
 function visibleObjects(){return level().objects.filter(o=>o.action!=="pickup"||!hasFound(o.id));}
 function updateUI(){
-  const l=level(), s=current();$("chapterNumber").textContent="Capítulo "+String(state.level+1).padStart(2,"0")+" · 10";
+  const l=level(), s=current();$("chapterNumber").textContent=state.level===CHRISTMAS_LEVEL?"Especial de Navidad · Final":"Capítulo "+String(state.level+1).padStart(2,"0")+" · 10";
   $("chapterTitle").textContent=l.title;const count=letterCount();$("progressText").textContent=count+" de "+TOTAL_LETTERS;
   $("albumCount").textContent=count+"/"+TOTAL_LETTERS;$("progressFill").style.width=count/TOTAL_LETTERS*100+"%";
   document.querySelector(".progress-track").setAttribute("aria-valuemax",TOTAL_LETTERS);
@@ -449,7 +465,7 @@ function updateUI(){
   applyChapterTheme();updateMusicLabel();
   $("goalIntro").textContent=isCompleted()?"Capítulo resuelto. Puedes releer la carta.":ready()?"¡Todo listo! Busca el cierre del capítulo.":"Descubre las pistas y resuelve el reto.";
   const chap=$("chapters");chap.replaceChildren();
-  LEVELS.forEach((item,i)=>{const b=document.createElement("button");b.className="chapter-dot"+(i===state.level?" current":"")+(dayDone(i)&&dateOpen(i)?" done":"");b.textContent=dayDone(i)&&dateOpen(i)?"✓":String(i+1).padStart(2,"0");b.title=item.title+" · "+releaseLabel(i);b.setAttribute("aria-label","Capítulo "+(i+1)+": "+item.title+", "+releaseLabel(i));b.disabled=!canEnter(i);b.onclick=()=>goLevel(i);chap.append(b);});
+  LEVELS.forEach((item,i)=>{const b=document.createElement("button");b.className="chapter-dot"+(i===state.level?" current":"")+(dayDone(i)&&dateOpen(i)?" done":"");b.textContent=dayDone(i)&&dateOpen(i)?"✓":i===CHRISTMAS_LEVEL?"🎄":String(i+1).padStart(2,"0");b.title=item.title+" · "+releaseLabel(i);b.setAttribute("aria-label","Capítulo "+(i+1)+": "+item.title+", "+releaseLabel(i));b.disabled=!canEnter(i);b.onclick=()=>goLevel(i);chap.append(b);});
   const goals=$("goals");goals.replaceChildren();l.goals.forEach(([id,label])=>{
     const d=document.createElement("div");d.className="goal"+(hasFound(id)?" done":"");
     const mark=document.createElement("span");mark.className="check";mark.textContent=hasFound(id)?"✓":"·";
@@ -494,7 +510,7 @@ function interact(o){
     return;
   }
   if(o.action==="gate"){
-    if(isCompleted()){const unread=firstUnread(state.level);if(unread)openLetter(state.level,true,false,unread.subIndex);else if(state.level===1&&state.subCompleted<2)openSublevel(state.subCompleted);else openLetter(state.level,true);return;}
+    if(isCompleted()){if(state.level===CHRISTMAS_LEVEL){openChristmas();return;}const unread=firstUnread(state.level);if(unread)openLetter(state.level,true,false,unread.subIndex);else if(state.level===1&&state.subCompleted<2)openSublevel(state.subCompleted);else openLetter(state.level,true);return;}
     if(!ready()){const missing=level().goals.filter(([id])=>!hasFound(id)).map(([,title])=>"• "+title).join("\n");openInspect("🔒",o.name,"Antes de abrirlo necesitas completar estas misiones:\n"+missing);return;}
     openPuzzle();playSound("tap");
   }
@@ -528,11 +544,12 @@ const MUSICAS_PROVISIONALES=[
  {titulo:"La planta que florece",tempo:88,voice:"piano",melody:[65,69,72,77,76,72,69,0,67,70,74,79,77,74,70,0,69,72,76,81,79,76,72,69,67,70,74,76,72,69,65,0],chords:[[41,53,57],[43,55,58],[45,57,60],[48,55,64]]},
  {titulo:"Fotografías de un día bonito",tempo:74,voice:"harp",melody:[69,72,76,79,77,76,72,0,67,71,74,77,76,74,71,0,65,69,72,76,79,76,72,69,67,72,76,79,76,72,69,0],chords:[[45,57,60],[43,55,59],[41,53,60],[48,55,64]]},
  {titulo:"A la luz de las estrellas",tempo:68,voice:"bell",melody:[71,74,78,83,81,78,74,0,69,73,76,81,79,76,73,0,67,71,74,79,78,74,71,67,69,74,78,81,78,74,71,0],chords:[[47,54,62],[45,52,61],[43,55,59],[50,57,66]]},
- {titulo:"Nuestro infinito",tempo:84,voice:"piano",melody:[72,76,79,84,83,79,76,0,74,77,81,86,84,81,77,0,76,79,83,88,86,83,79,76,74,79,84,88,86,84,79,72],chords:[[48,55,64],[50,57,65],[52,59,67],[43,55,62]]}
+ {titulo:"Nuestro infinito",tempo:84,voice:"piano",melody:[72,76,79,84,83,79,76,0,74,77,81,86,84,81,77,0,76,79,83,88,86,83,79,76,74,79,84,88,86,84,79,72],chords:[[48,55,64],[50,57,65],[52,59,67],[43,55,62]]},
+ {titulo:"Luces de Nochebuena",tempo:86,voice:"bell",melody:[72,79,76,81,79,76,74,0,69,77,72,81,77,74,72,0,71,79,74,83,79,74,71,0,72,76,79,84,81,79,76,72],chords:[[48,55,64],[53,60,65],[43,55,62],[48,55,64]]}
 ];
 const THEMES=[
  ["#b93666","#fce6eb","#f7bacd","#873052"],["#98532e","#fff0d9","#f2ca9c","#66381f"],["#367e55","#e4f4d8","#b4dfa3","#255f41"],["#a64a7e","#f8e3ee","#d9bbea","#63376b"],["#286d87","#dcf3f5","#b4dae3","#23566d"],
- ["#2c8c7c","#dcf8e3","#b3e7d0","#225c60"],["#64842f","#eff5cf","#e3e9a7","#496124"],["#b14d87","#fbe1f1","#e6b6dc","#773458"],["#5663a7","#e9e9fa","#c0c9f2","#393c83"],["#aa477e","#fce1ef","#e4b4da","#77376e"]
+ ["#2c8c7c","#dcf8e3","#b3e7d0","#225c60"],["#64842f","#eff5cf","#e3e9a7","#496124"],["#b14d87","#fbe1f1","#e6b6dc","#773458"],["#5663a7","#e9e9fa","#c0c9f2","#393c83"],["#aa477e","#fce1ef","#e4b4da","#77376e"],["#ad424f","#fae8db","#d7e8d2","#365c50"]
 ];
 function applyChapterTheme(){const vals=THEMES[state.level],style=document.documentElement?.style;if(!style)return;["--chapter-accent","--chapter-soft","--chapter-wash","--chapter-deep"].forEach((key,i)=>style.setProperty(key,vals[i]));}
 let audioContext=null,musicTimer=null,musicStep=0,musicLevel=-1,mediaAudio=null,musicBus=null,fxBus=null,musicGeneration=0,mediaFailed=false,activeTrack="",awaitingGesture=false,mediaFallback=null;
@@ -729,7 +746,35 @@ function sceneUniverse(){
  stonePath();ellipse(510,531,408,112,"#f4d1cf45");for(let i=0;i<12;i++){const x=40+i*84;flower(x,582+(i%2)*18,9,["#e35491","#ffd5a1","#b77de4"][i%3]);}
  for(let i=0;i<11;i++){const a=Math.PI+i*Math.PI/10;heart(590+Math.cos(a)*210,235+Math.sin(a)*172,13,"#f8e9d785");}
 }
-const scenePainters={greenhouse:sceneGreenhouse,library:sceneLibrary,garden:sceneGarden,city:sceneCity,tower:sceneTower,forest:sceneForest,fern:sceneFern,memories:sceneMemories,stars:sceneStars,universe:sceneUniverse};
+function snowyFir(x,y,size){
+ paint.save();paint.translate(x,y);paint.scale(size,size);
+ rounded(-5,-20,10,40,2,"#795b52");
+ for(let i=0;i<3;i++){const top=-146+i*35,width=22+i*21,bottom=top+68;poly([[0,top],[-width,bottom],[width,bottom]],i%2?"#386b69":"#2b555c");poly([[0,top],[-width*.62,bottom-18],[-width*.20,bottom-27],[width*.12,bottom-18],[width*.6,bottom-14]],"#e2f1ed");}
+ paint.restore();
+}
+function christmasHouse(x,y,w,h){
+ rounded(x,y,w,h,8,"#946b66","#583e4b",2);poly([[x-14,y+5],[x+w*.48,y-h*.51],[x+w+14,y+5]],"#63434d");poly([[x-15,y+4],[x+w*.48,y-h*.51],[x+w+15,y+4],[x+w-6,y+4],[x+w*.48,y-h*.36],[x+3,y+4]],"#eaf5f2");
+ for(const xx of [x+w*.15,x+w*.62]){wash(xx+w*.12,y+h*.30,32,"#ffca7f80");rounded(xx,y+h*.15,w*.24,h*.42,4,"#ffd692","#6e4e45",2);line([[xx+w*.12,y+h*.15],[xx+w*.12,y+h*.57]],"#936d57",2);line([[xx,y+h*.36],[xx+w*.24,y+h*.36]],"#936d57",2);}
+ rounded(x+w*.39,y+h*.54,w*.22,h*.46,5,"#6b4949");ellipse(x+w*.57,y+h*.78,3,3,"#ffd18d");
+}
+function sceneChristmas(){
+ horizon("#20354f","#627d96","#e9b5ab");wash(500,148,267,"#ffc2924a");wash(178,92,110,"#f5e8be3f");ellipse(177,91,37,37,"#ffe8b9");
+ const r=rng(1224);for(let i=0;i<110;i++)star(r()*1000,12+r()*240,1.1+r()*2.5,"#ffefd6aa");
+ poly([[0,292],[165,171],[305,250],[440,158],[587,250],[746,160],[1000,280],[1000,640],[0,640]],"#688493");
+ poly([[0,309],[165,201],[305,280],[440,185],[587,273],[746,193],[1000,307],[1000,640],[0,640]],"#a9c1c5");
+ for(let i=0;i<13;i++)snowyFir(i*83,302,.70+r()*.36);
+ christmasHouse(50,226,108,81);christmasHouse(225,238,97,75);christmasHouse(695,224,109,87);christmasHouse(846,242,103,76);
+ poly([[0,319],[145,299],[310,322],[480,300],[658,320],[840,300],[1000,321],[1000,640],[0,640]],"#e4f0ee");
+ poly([[0,411],[148,380],[300,412],[510,389],[712,410],[900,378],[1000,408],[1000,640],[0,640]],"#d1e5e3");
+ ellipse(510,538,432,107,"#f5e9df");ellipse(510,543,378,86,"#d1cbcc95");ellipse(510,543,352,72,"#fff4e9b0");
+ for(let i=0;i<56;i++){const x=r()*1000,y=338+r()*300;ellipse(x,y,2+r()*4,1.1+r()*1.5,"#ffffffa0");}
+ for(const [x,y] of [[39,389],[960,389],[85,559],[926,560]]){snowyFir(x,y,.71);}
+ for(const x of [105,895]){rounded(x-4,285,8,116,3,"#654855");wash(x,279,47,"#ffcd7b7a");rounded(x-15,257,30,40,5,"#fce4a9","#674a50",2);poly([[x-23,258],[x,244],[x+23,258]],"#96535b");line([[x,260],[x,294]],"#9b735e",2);}
+ line([[0,82],[155,112],[330,124],[500,132],[670,124],[845,112],[1000,82]],"#754c59",2.4);
+ for(let i=0;i<20;i++){const x=26+i*50,y=84+47*Math.sin(Math.PI*x/1000);const c=["#ffd171","#ff8f99","#d2f7da"][i%3];wash(x,y+8,15,c+"80");ellipse(x,y+8,4,6,c);}
+ label(501,40,"Feliz Navidad, mi amor",25,"#ffecd4","center",700);
+}
+const scenePainters={christmas:sceneChristmas,greenhouse:sceneGreenhouse,library:sceneLibrary,garden:sceneGarden,city:sceneCity,tower:sceneTower,forest:sceneForest,fern:sceneFern,memories:sceneMemories,stars:sceneStars,universe:sceneUniverse};
 function rebuildBackdrop(){
  paint=backdrop.getContext("2d");artMode="scene";paint.clearRect(0,0,WIDTH,HEIGHT);scenePainters[level().scene]();
  const scene=level().scene;
@@ -753,6 +798,18 @@ function drawProp(o){
  ellipse(0,h*.43,w*.48,Math.max(7,h*.10),"#433b4340");ellipse(0,h*.44,w*.34,Math.max(4,h*.05),"#362d3b2b");
  const outline="#604556",cream="#ffedcf",wood="#b27856",gold="#e9b74e",rose="#ce5887";
  switch(o.kind){
+ case "christmasStar":
+  wash(0,-5,57,"#ffe7a2af");star(0,-5,38,"#b78335");star(0,-8,33,"#ffcf67");star(-6,-12,18,"#fff0bb");ellipse(8,9,3,3,"#fff8df");break;
+ case "christmasTree":
+  rounded(-13,86,26,40,5,"#90604f",outline,2);ellipse(0,123,81,13,"#84929765");
+  for(let j=0;j<4;j++){const width=36+j*20,top=-116+j*48,bottom=top+79;poly([[0,top],[-width,bottom],[-width*.6,bottom-8],[-width*.13,bottom+1],[width*.18,bottom-5],[width*.65,bottom+2],[width,bottom]],j%2?"#327667":"#286958", "#214c50",2);poly([[0,top+8],[-width*.73,bottom-18],[-width*.3,bottom-24],[width*.03,bottom-16],[width*.33,bottom-23],[width*.68,bottom-16]],"#c9e6d7");}
+  for(let j=0;j<4;j++){const yy=-70+j*44,xx=18+j*15;line([[-xx,yy],[0,yy+10],[xx,yy-1]],done?"#fcd481":"#c5ad78",3);for(let k=0;k<5;k++){const bx=-xx+k*xx*.5,by=yy+8*Math.sin(k*Math.PI/4);const c=["#df5263","#f9cf6c","#a4d8db","#ea9fbb"][((j+k)%4)];if(done)wash(bx,by,16,c+"88");ellipse(bx,by,5.8,6.3,c);ellipse(bx-1.7,by-2,1.8,1.8,"#fff9db");}}
+  if(done){wash(0,-120,54,"#ffe7a0b5");star(0,-121,30,"#f3bd51");star(0,-121,22,"#fff5bd");}else{ellipse(0,-115,5,5,"#c1bca7");}
+  break;
+ case "christmasBells":
+  for(const xx of [-23,23]){paint.save();paint.translate(xx,0);paint.rotate(xx/95);poly([[-7,-31],[-15,-21],[-17,6],[-27,18],[27,18],[17,6],[15,-21],[7,-31]],"#e4ad50",outline,1.6);ellipse(0,18,27,8,"#ad7135");ellipse(0,23,8,8,"#f4d58a");line([[-7,-23],[-11,3]],"#fff0b5",4);paint.restore();}line([[-24,-32],[0,-43],[24,-32]],"#c54f61",6);heart(0,-35,11,"#d84f62");break;
+ case "christmasGift":
+  rounded(-w*.43,-h*.27,w*.86,h*.65,8,"#bc4654",outline,2);rounded(-w*.47,-h*.37,w*.94,h*.21,6,"#e66e6c",outline,2);rounded(-12,-h*.36,24,h*.75,3,"#f5cc78");rounded(-w*.42,3,w*.84,13,2,"#f5cc78");ellipse(-18,-h*.40,21,10,"#f8d27b",-.45);ellipse(18,-h*.40,21,10,"#f8d27b",.45);heart(0,-h*.40,9,"#ffe4a9");rounded(-16,-2,32,33,7,"#f9d79b",outline,1.5);heart(0,13,9,"#ad4b58");if(isCompleted()){wash(0,-26,83,"#ffeca780");star(-47,-37,9,"#fff0cc");star(50,-31,7,"#fff0cc");}break;
  case "watering":
   paint.beginPath();paint.ellipse(-34,-6,21,24,-.15,0,Math.PI*2);stroke("#356c67",10);paint.stroke();paint.beginPath();paint.ellipse(-34,-6,21,24,-.15,0,Math.PI*2);stroke("#7cc5b3",6);paint.stroke();
   line([[18,-3],[45,-16],[56,-34]],"#347d76",15);line([[19,-7],[43,-18],[55,-34]],"#8fd3bf",7);ellipse(54,-35,13,7,"#b4e0ce",-.88);for(let i=0;i<4;i++)ellipse(52+i*2,-38+i*1.5,1.1,1.1,"#416f72");
@@ -850,6 +907,7 @@ function drawProp(o){
  if(done&&o.action!=="gate"){ellipse(x+w*.35,y-h*.35,11,11,"#e7f0d9");label(x+w*.35,y-h*.35,"✓",14,"#52775f");}
  if(o.action==="gate"){ellipse(x+w*.35,y-h*.35,12,12,isCompleted()?"#e0eed7":ready()?"#fbe3a8":"#ecd7d7");label(x+w*.35,y-h*.35,isCompleted()?"✓":ready()?"!":"•",15,isCompleted()?"#52775f":"#9a5267", "center",800);}
 }
+function christmasHat(x,y,scale=1){paint.save();paint.translate(x,y);paint.scale(scale,scale);poly([[-20,0],[-12,-26],[8,-35],[22,-20],[14,-8],[20,0]],"#bd354c","#753a49",1.6);ellipse(18,-20,8,8,"#fff6e9");rounded(-22,-5,43,10,5,"#fff5e6");paint.restore();}
 // Protagonista original Nube: un perrito blanco de orejas oscuras, bufanda y manchita de estrella.
 function drawNube(p){
  const bob=p.walking?Math.sin(p.step)*3:Math.sin(t*2.8)*.7;
@@ -863,6 +921,7 @@ function drawNube(p){
  ellipse(-3,-44,11,26,"#594852",-.27);ellipse(30,-50,10,23,"#5c4a53",.31);ellipse(29,-35,14,10,"#f9e8d6");
  ellipse(9,-44,3,4,"#40323f");ellipse(27,-45,3,4,"#40323f");ellipse(20,-34,5,3.7,"#4c3c46");line([[20,-32],[20,-29],[15,-27],[10,-29]],"#6e535b",1.6);ellipse(3,-34,5,3,"#e5a7ac89");ellipse(33,-34,5,3,"#e5a7ac89");
  rounded(-1,-25,31,9,4,"#bf5976","#a24d65",1);poly([[9,-21],[5,-6],[17,-13]],"#c55e7c");heart(18,-21,5,"#fff0d4");
+ if(state.level===CHRISTMAS_LEVEL)christmasHat(13,-65,.8);
  paint.restore();
 }
 function drawSchnauzer(p,light=false){
@@ -876,13 +935,14 @@ function drawSchnauzer(p,light=false){
  ellipse(6,-45,10,4,beard,-.15);ellipse(30,-45,10,4,beard,.15);ellipse(8,-43,3.5,4,"#362f3c");ellipse(28,-43,3.5,4,"#362f3c");
  poly([[0,-33],[7,-18],[14,-20],[18,-12],[22,-21],[29,-18],[38,-33],[30,-37],[8,-37]],beard,dark,1.3);ellipse(18,-34,7,4.5,"#3d3540");line([[18,-30],[18,-26],[12,-23]],"#77686e",1.6);
  if(!light){rounded(-3,-22,40,8,4,"#b85068");poly([[10,-18],[30,-18],[25,-2]],"#c96879");}else{rounded(-3,-22,40,8,4,"#77a49c");heart(19,-18,6,"#f9e5d2");}
+ if(state.level===CHRISTMAS_LEVEL)christmasHat(18,-58,.86);
  paint.restore();
 }
 function bubble(x,y,text,color="#fff9e8"){paint.font="700 14px system-ui";const w=paint.measureText(text).width+18;rounded(x-w/2,y-12,w,25,9,color,"#977d8b88",1);poly([[x-5,y+12],[x+7,y+12],[x+1,y+20]],color);label(x,y,text,14,"#81566c","center",700);}
 const particles=Array.from({length:45},(_,i)=>{const r=rng(830+i*27);return {x:r()*WIDTH,y:r()*HEIGHT,s:1.6+r()*4,v:3+r()*7,a:r()*6.28};});
 function draw(){
  paint=ctx;ctx.setTransform(canvas.width/WIDTH,0,0,canvas.height/HEIGHT,0,0);ctx.clearRect(0,0,WIDTH,HEIGHT);ctx.drawImage(backdrop,0,0);
- for(const p of particles){const x=(p.x+t*p.v+Math.sin(t+p.a)*15)%WIDTH,y=(p.y+t*p.v*.45)%HEIGHT;if(["stars","tower","universe","forest","city"].includes(level().scene))star(x,y,p.s,"#fff8d9a0");else ellipse(x,y,p.s*1.5,p.s*.7,"#f9dacfe0",t+p.a);}
+ for(const p of particles){const x=(p.x+t*p.v+Math.sin(t+p.a)*15)%WIDTH,y=(p.y+t*p.v*.45)%HEIGHT;if(level().scene==="christmas"){ellipse(x,y,p.s*.73,p.s*.73,"#ffffffb8");}else if(["stars","tower","universe","forest","city"].includes(level().scene))star(x,y,p.s,"#fff8d9a0");else ellipse(x,y,p.s*1.5,p.s*.7,"#f9dacfe0",t+p.a);}
  if(target&&!pending){paint.beginPath();paint.arc(target.x,target.y,10+Math.sin(t*5)*3,0,Math.PI*2);stroke("#a75d788c",2.5);paint.stroke();ellipse(target.x,target.y,3,3,"#9d557b");}
  visibleObjects().sort((a,b)=>a.y-b.y).forEach(drawProp);
  const actors=[{p:loki,kind:0},{p:grenas,kind:1},{p:player,kind:2}].sort((a,b)=>a.p.y-b.p.y);
@@ -988,7 +1048,7 @@ function openPuzzle(p=level().puzzle,subIndex=null){
 }
 function completeLevel(){
  const i=state.level;if(!canEnter(i))return;if(!state.completed.includes(i)){if(i!==state.completed.length||!ready())return;state.completed.push(i);}
- current().puzzleDraft=null;jump=.6;playSound("win");updateUI();speak("Greñas",i===9?"¡Guau! Juntos encontramos las cartas de la aventura. Aún queda la sorpresa de Navidad.":"¡Guau! ¡Encontramos otra carta!","🐶");openLetter(i,true,true);
+ current().puzzleDraft=null;jump=.6;playSound("win");updateUI();if(i===CHRISTMAS_LEVEL){speak("Greñas","¡Guau! ¡El regalo es para ti, mi amor!","🐶");openChristmas();return;}speak("Greñas",i===9?"¡Guau! Juntos encontramos las cartas de la aventura. Aún queda la sorpresa de Navidad.":"¡Guau! ¡Encontramos otra carta!","🐶");openLetter(i,true,true);
 }
 function completeSublevel(index){
  if(!dateOpen(1)||!state.completed.includes(1)||index!==state.subCompleted||index<0||index>1)return;
@@ -999,6 +1059,7 @@ function updateDailyBanner(){
  btn.disabled=false;
  if(!calendarReady){title.textContent="Comprobando la fecha de Perú";detail.textContent="Conéctate a Internet para saber qué carta está disponible.";btn.textContent="Actualizar";btn.onclick=refreshCalendar;return;}
  if(!dateOpen(i)){title.textContent="Tu aventura empieza el "+releaseLabel(0);detail.textContent="Las cartas se abren a medianoche (hora de Perú).";btn.textContent="Actualizar";btn.onclick=refreshCalendar;return;}
+ if(i===CHRISTMAS_LEVEL){title.textContent=isCompleted()?"¡Feliz Navidad, mi amor!":"El desafío de Navidad";detail.textContent=isCompleted()?"Tu último regalo está listo para ti.":"Ilumina el árbol y abre el último regalo.";btn.textContent=isCompleted()?"Abrir carta":"Pista";btn.onclick=isCompleted()?openChristmas:showHint;return;}
  const unread=firstUnread(i);
  if(unread){
   title.textContent="Tu carta está lista";detail.textContent="Léela hasta el final y pulsa Fin ❤️.";btn.textContent="Leer carta";btn.onclick=()=>openLetter(i,true,false,unread.subIndex);return;
@@ -1007,7 +1068,7 @@ function updateDailyBanner(){
   title.textContent="¡Hay más sorpresas del 15 de diciembre!";detail.textContent="Subnivel "+SUB_CARTAS[state.subCompleted].id+" disponible.";btn.textContent="Continuar";btn.onclick=()=>openSublevel(state.subCompleted);return;
  }
  if(dayReadingDone(i)){
-  if(i===9){title.textContent=christmasAvailable()?"¡Feliz Navidad, mi amor!":"¡Aventura completada!";detail.textContent=christmasAvailable()?"Tu última carta te está esperando.":"Una última sorpresa · "+christmasDateLabel();btn.textContent=christmasAvailable()?"Abrir regalo":"Ver mensaje";btn.onclick=christmasAvailable()?openChristmas:()=>showDayFarewell(i);return;}
+  if(i===9){title.textContent=christmasGameAvailable()?"¡Feliz Navidad, mi amor!":"¡Aventura completada!";detail.textContent=christmasGameAvailable()?"Tu último escenario te está esperando.":"Una última sorpresa · "+christmasDateLabel();btn.textContent=christmasGameAvailable()?"Jugar Navidad":"Ver mensaje";btn.onclick=christmasGameAvailable()?openChristmas:()=>showDayFarewell(i);return;}
   title.textContent=canEnter(i+1)?"Tu siguiente capítulo está listo":"Mañana habrá una nueva sorpresa";
   detail.textContent="Capítulo "+(i+2)+" · "+releaseLabel(i+1);
   btn.textContent=canEnter(i+1)?"Continuar":"Ver mensaje";btn.onclick=()=>canEnter(i+1)?goLevel(i+1):showDayFarewell(i);return;
@@ -1015,6 +1076,7 @@ function updateDailyBanner(){
  title.textContent="Carta del "+releaseLabel(i);detail.textContent="Resuelve el capítulo para abrir tu carta.";btn.textContent="Calendario";btn.onclick=openMap;
 }
 function showDayWait(i){
+ if(i===CHRISTMAS_LEVEL){openChristmas();return;}
  if(!calendarReady){const d=openModal("wait","Un universo para ti","Comprobando la fecha","🕰");d.append(el("p","","Necesitamos consultar la hora oficial de Perú antes de abrir las cartas."));modalActions(d,button("Volver",closeModal),button("Reintentar",async()=>{if(await refreshCalendar()){closeModal();if(canEnter(i))goLevel(i);else showDayWait(i);}}, "primary"));return;}
  const next=Number.isInteger(i)&&i>=0&&i<10?i:0;
  const d=openModal("wait","Una sorpresa a su tiempo","Capítulo "+(next+1),"🔒");
@@ -1029,12 +1091,12 @@ function showDayWait(i){
 function showDayFarewell(i){
  if(!dayReadingDone(i))return;
  const finalDay=i===9,next=i+1,available=!finalDay&&canEnter(next);
- const title=finalDay?(christmasAvailable()?"Tu regalo de Navidad está listo":"Una última sorpresa te espera"):available?"Tu siguiente capítulo está listo":"Mañana habrá una nueva sorpresa";
+ const title=finalDay?(christmasGameAvailable()?"Tu desafío de Navidad está listo":"Una última sorpresa te espera"):available?"Tu siguiente capítulo está listo":"Mañana habrá una nueva sorpresa";
  const d=openModal("farewell","Hasta pronto, mi amor",title,"💌");d.classList.add("farewell-dialog");
- d.append(el("div","day-farewell",finalDay?(christmasAvailable()?"Tu carta de Navidad está lista, mi amor.":"Vuelve cuando llegue la Navidad, mi amor. Te espera una última carta escrita con mucho amor."):available?"Hay otra carta escrita con mucho amor esperándote.":DAILY_MESSAGE));
+ d.append(el("div","day-farewell",finalDay?(christmasGameAvailable()?"Te espera un último desafío para descubrir tu carta de Navidad, mi amor.":"Vuelve cuando llegue la Navidad, mi amor. Te espera una última carta escrita con mucho amor."):available?"Hay otra carta escrita con mucho amor esperándote.":DAILY_MESSAGE));
  d.append(el("p","farewell-date",finalDay?"Regalo final · "+christmasDateLabel():"Capítulo "+(next+1)+" · "+releaseLabel(next)),el("p","","Tu progreso está guardado."));
  const actions=[button("Ver álbum",openAlbum),button("Cerrar",closeModal)];
- if(finalDay)actions.push(button(christmasAvailable()?"Abrir regalo de Navidad":"Ver regalo de Navidad",openChristmas,"primary"));
+ if(finalDay)actions.push(button(christmasGameAvailable()?"Jugar el especial de Navidad":"Ver regalo de Navidad",openChristmas,"primary"));
  else if(available)actions.push(button("Continuar aventura",()=>goLevel(next),"primary"));
  modalActions(d,...actions);
 }
@@ -1056,6 +1118,7 @@ function finishReading(i,subIndex=null){
  openAlbum();
 }
 function openLetter(i,fromLevel=false,justUnlocked=false,subIndex=null){
+ if(i===CHRISTMAS_LEVEL){openChristmas();return;}
  if(!dateOpen(i)||!state.completed.includes(i)||subIndex!==null&&(i!==1||state.subCompleted<=subIndex)){showDayWait(i);return;}
  const sub=subIndex===null?null:SUB_CARTAS[subIndex],id=letterId(i,subIndex),title=sub?sub.titulo:CARTAS_ROMANTICAS[i+1].titulo;
  const d=openModal("letter",justUnlocked?"Carta desbloqueada · ♥": "Álbum · "+releaseLabel(i),title,"💌");
@@ -1076,13 +1139,14 @@ function christmasStatus(){
  if(!calendarReady)return "Comprobando el calendario";
  if(!calendar.christmasOpen)return "🔒 "+christmasDateLabel();
  if(!allChaptersDone())return "🔒 Completa los 10 capítulos y los 2 subniveles";
- return "Disponible · Feliz Navidad";
+ return christmasAvailable()?"🎁 Carta desbloqueada · Feliz Navidad":"🎄 Desafío disponible · Juega para abrir la carta";
 }
 function openChristmas(){
- if(!christmasAvailable()){
+ if(christmasGameAvailable()&&!christmasAvailable()){goLevel(CHRISTMAS_LEVEL);return;}
+ if(!christmasGameAvailable()){
   const d=openModal("christmas-wait","Sorpresa final","Tu regalo de Navidad","🎁");d.classList.add("christmas-dialog");
   d.append(el("div","christmas-seal","🎄"),el("p","christmas-date",christmasDateLabel()),el("div","day-farewell","Hay una última carta escrita especialmente para ti."));
-  d.append(el("p","",!allChaptersDone()?"Completa todos los capítulos y los dos subniveles para encontrar tu regalo. Tu avance está guardado.":"Tu carta aparecerá cuando llegue la hora indicada. La fecha se comprueba en el servidor de Perú."));
+  d.append(el("p","",!allChaptersDone()?"Completa todos los capítulos y los dos subniveles para encontrar tu regalo. Tu avance está guardado.":"El escenario de Navidad se abrirá cuando llegue la hora indicada. Resuelve el último desafío para descubrir tu carta. La fecha se comprueba en el servidor de Perú."));
   const refresh=button("Comprobar disponibilidad",async()=>{refresh.disabled=true;await refreshCalendar();openChristmas();},"primary");
   modalActions(d,button("Ver álbum",openAlbum),refresh);return;
  }
@@ -1117,8 +1181,8 @@ function openChristmas(){
 }
 function christmasTile(mode){
  const b=button("",openChristmas,mode==="map"?"map-chapter christmas-tile":"letter-tile christmas-tile");
- const text=el("div");text.append(el("b","","🎄 Carta final · Mi regalo de Navidad"),el("small","",christmasStatus()));
- b.append(el("span","symbol",christmasAvailable()?"🎁":"🔒"),text);
+ const text=el("div");text.append(el("b","",christmasAvailable()?"🎄 Carta final · Mi regalo de Navidad":"🎄 Especial de Navidad · Último desafío"),el("small","",christmasStatus()));
+ b.append(el("span","symbol",christmasAvailable()?"🎁":christmasGameAvailable()?"🎄":"🔒"),text);
  return b;
 }
 function openAlbum(){
@@ -1135,7 +1199,7 @@ function openAlbum(){
 }
 function openMap(){
  const d=openModal("map","Diciembre · Una carta cada día","Tu calendario de amor","🗓️",true),grid=el("div","map-grid");
- LEVELS.forEach((l,i)=>{const b=button("",()=>goLevel(i),"map-chapter");b.disabled=!canEnter(i);b.append(el("strong","",l.symbol+" "+String(i+1).padStart(2,"0")+" · "+l.title),el("span","",releaseLabel(i)+" · "+(!dateOpen(i)?"🔒 Próximamente":dayDone(i)?"✓ Completado":canEnter(i)?i===state.level?"En este capítulo":"Disponible":"🔒 Completa el anterior")));grid.append(b);
+ LEVELS.slice(0,10).forEach((l,i)=>{const b=button("",()=>goLevel(i),"map-chapter");b.disabled=!canEnter(i);b.append(el("strong","",l.symbol+" "+String(i+1).padStart(2,"0")+" · "+l.title),el("span","",releaseLabel(i)+" · "+(!dateOpen(i)?"🔒 Próximamente":dayDone(i)?"✓ Completado":canEnter(i)?i===state.level?"En este capítulo":"Disponible":"🔒 Completa el anterior")));grid.append(b);
  if(i===1)SUB_CARTAS.forEach((sub,j)=>{const b=button("",()=>state.subCompleted>j?openLetter(1,false,false,j):openSublevel(j),"map-chapter");b.disabled=!dateOpen(1)||!state.completed.includes(1)||j>state.subCompleted;b.append(el("strong","","💌 Subnivel "+sub.id),el("span","","15 de diciembre · "+(dateOpen(1)&&state.subCompleted>j?"✓ Completado":b.disabled?"🔒 Bloqueado":"Disponible")));grid.append(b);});
  });grid.append(christmasTile("map"));d.append(grid);modalActions(d,button("Cerrar calendario",closeModal,"primary"));
 }
@@ -1162,7 +1226,7 @@ function openWelcome(){
   state.started=true;state.welcomeSeen=true;state.welcomeVersion=WELCOME_VERSION;updateUI();closeModal();goLevel(permittedLevel(state.level));speak("Snoopy",level().intro);
  },"primary");modalActions(d,listen,start);
 }
-function saveDescription(data){return "Capítulo "+(data.level+1)+" de 10 · "+letterCount(data)+" de "+TOTAL_LETTERS+" cartas desbloqueadas";}
+function saveDescription(data){return (data.level===CHRISTMAS_LEVEL?"Especial de Navidad":"Capítulo "+(data.level+1)+" de 10")+" · "+letterCount(data)+" de "+TOTAL_LETTERS+" cartas desbloqueadas";}
 function downloadProgress(){
  save();
  const payload={game:"WEB-NOVI",format:1,progress:state};
