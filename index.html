@@ -39,6 +39,97 @@ body{background:radial-gradient(ellipse at 12% 10%,var(--chapter-wash) 0,transpa
 .audio-volume{display:grid;gap:12px;margin:20px 0}.audio-volume input{width:100%;accent-color:var(--chapter-accent)}.audio-volume label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
 #musicSettingsButton{min-height:28px;padding:4px 9px;font-size:11px;margin-left:auto;background:#fff9f0b0}
 @media(max-width:760px){.music-caption{padding:2px 4px 6px;font-size:10px}}
+
+/* V2.1 · interfaz adaptable. La escena conserva su proporción y coordenadas lógicas. */
+:root{--touch-size:44px}
+html{scroll-padding-top:12px}
+body{overflow-x:hidden}
+.shell{padding-left:max(clamp(12px,3vw,42px),env(safe-area-inset-left));padding-right:max(clamp(12px,3vw,42px),env(safe-area-inset-right));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.scene{aspect-ratio:1000/640;min-width:0}
+.scene canvas{display:block;width:100%;height:100%}
+.control-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 4px 5px;min-width:0}
+.control-strip .scene-tools{position:static;display:flex;gap:8px;margin-left:auto;min-width:0}
+.control-strip .scene-tools button{min-height:var(--touch-size);border:1px solid var(--line);padding:8px 16px;font-size:13px;white-space:nowrap}
+.control-strip .joystick{position:relative;left:auto;bottom:auto;width:76px;height:76px;flex:none;background:var(--chapter-soft);border-color:color-mix(in srgb,var(--chapter-accent) 28%,white);touch-action:none;box-shadow:inset 0 2px 6px #6c3d561a}
+.control-strip .joystick .knob{width:34px;height:34px;top:20px;left:20px;background:var(--chapter-accent)}
+.control-strip .joystick::before{content:"";position:absolute;inset:8px;border:1px dashed #9d6c8255;border-radius:50%;pointer-events:none}
+.control-info{font-size:12px;color:var(--muted);line-height:1.35;min-width:0}
+.quick-objects{display:none}
+.quick-objects button{display:flex;align-items:center;gap:7px;text-align:left;min-height:46px;padding:7px 10px;font-size:12px;line-height:1.25;background:#fffaf3;overflow-wrap:anywhere}
+.quick-objects button .quick-icon{flex:none;font-size:18px}
+.quick-objects button .quick-name{min-width:0;flex:1}
+.quick-objects button .quick-status{font-size:11px;font-weight:700;color:var(--chapter-accent);flex:none}
+.foot .version-tag{color:var(--muted);white-space:nowrap}
+.progress-command{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.save-card{border:1px solid var(--line);border-radius:12px;background:#fff7eb;padding:13px;margin:14px 0;color:var(--chapter-deep);line-height:1.5}.save-card strong{display:block;margin-bottom:5px}.save-card small{display:block;font-size:12px;color:var(--muted)}
+.save-summary{font-size:15px;font-weight:600}
+@media(max-width:1020px){
+  .desktop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .adventure{grid-column:1/-1;order:0}
+  .sidebar{display:contents}
+  .sidebar>.inventory-panel{grid-column:1/-1;order:1}
+  .sidebar>.history-panel,.sidebar>.mission-panel{order:2}
+  .sidebar>.notes-panel{grid-column:1/-1;order:3}
+  .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .slot{min-height:64px}
+  .adventure,.panel{min-width:0}
+}
+@media(max-width:640px){
+  .shell{padding:10px max(9px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left))}
+  .topbar{gap:8px}
+  .toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .toolbar button{min-width:0;min-height:44px;padding:6px 4px;font-size:11px;white-space:normal;line-height:1.3}
+  .chapter-head h1{font-size:clamp(22px,6.6vw,30px)}
+  .scene{border-radius:12px}
+  .scene-overlay{display:block;top:5px;left:5px;padding:4px 7px;max-width:80%;font-size:9px}
+  .scene-overlay strong{display:none}
+  .control-strip{padding:7px 1px 5px;gap:9px;align-items:center}
+  .control-strip .scene-tools{gap:5px;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-left:0}
+  .control-strip .scene-tools button{padding:8px 3px;font-size:12px;white-space:normal;min-width:0;line-height:1.25}
+  .control-strip .joystick{width:72px;height:72px;display:block}
+  .control-strip .joystick .knob{left:19px;top:19px}
+  .control-info{display:none}
+  .quick-objects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:3px 0 9px;}
+  .quick-objects button{padding:7px 8px;min-width:0;font-size:11px}
+  .inventory-panel .slots{gap:7px}
+  .inventory-panel .slot{min-height:64px}
+  .caption{margin-top:1px;align-items:flex-start}
+  .caption .portrait{width:30px;height:30px}
+  .panel{padding:13px}
+  .goal-list{gap:8px}
+  .chapter-dot{min-height:38px}
+  .modal-actions button{min-height:44px}
+  .choice-grid button,.toggle-grid button{min-height:48px}
+  .dialog{padding:20px 16px}
+  .album-grid,.map-grid{gap:7px}
+  .overlay{padding:9px}
+  .dialog{max-height:calc(100dvh - 18px)}
+  .foot{align-items:flex-start}
+  .progress-command{width:100%;justify-content:flex-start}
+  .progress-command button{min-height:44px;padding:7px 11px}
+}
+@media(max-width:420px){
+  .desktop-grid{grid-template-columns:1fr}
+  .sidebar>.mission-panel,.sidebar>.history-panel{grid-column:1/-1}
+  .inventory-panel .slot{min-height:58px}
+  .album-grid,.map-grid{grid-template-columns:1fr}
+  .control-strip .scene-tools button{font-size:11px}
+}
+@media(pointer:coarse) and (min-width:641px){
+  .control-strip .scene-tools button{min-height:48px;padding:10px 18px}
+  .toolbar button{min-height:48px}
+  .slot{min-height:66px}
+  .order-row button{min-height:44px;min-width:44px}
+}
+@media(orientation:landscape) and (max-height:540px) and (pointer:coarse){
+  .shell{padding-top:8px}
+  .topbar{margin-bottom:8px}
+  .adventure .scene{width:min(100%,calc((100dvh - 123px) * 1.5625));height:auto;aspect-ratio:1000/640;max-width:100%;margin:0 auto}
+  .control-strip{gap:10px}
+  .control-strip .joystick{width:60px;height:60px}
+  .control-strip .joystick .knob{width:30px;height:30px;top:15px;left:15px}
+  .quick-objects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+}
 </style>
 </head>
 <body>
@@ -55,20 +146,24 @@ body{background:radial-gradient(ellipse at 12% 10%,var(--chapter-wash) 0,transpa
 <div class="scene" id="scene">
 <canvas id="gameCanvas" tabindex="0" aria-label="Escenario interactivo. Usa el toque, el ratón o las flechas para caminar."></canvas>
 <div class="scene-overlay"><strong>Explorar</strong><span id="sceneStatus">Toca un objeto para acercarte</span></div>
+</div>
+<div class="control-strip" aria-label="Controles de movimiento e interacción">
 <div class="joystick" id="joystick" aria-label="Joystick táctil" role="application"><div class="knob" id="knob"></div></div>
+<div class="control-info">Toca el escenario para caminar o elige un objeto para explorar.</div>
 <div class="scene-tools"><button id="objectsButton" title="Inspeccionar objetos accesibles">🔎 Objetos</button><button id="actionButton" title="Interactuar con el objeto cercano">✦ Acción</button></div>
 </div>
+<div class="quick-objects" id="quickObjects" aria-label="Acceso táctil directo a los objetos"></div>
 <div class="music-caption"><span class="music-glyph" aria-hidden="true">♫</span><span id="musicTrackName">Música ambiental</span><button id="musicSettingsButton" title="Ajustes de música" type="button">Volumen</button></div>
 <div class="caption" aria-live="polite"><div class="portrait" id="speakerIcon">🐾</div><p><strong id="speakerName">Nube</strong> · <span id="speakerText">Empieza la aventura. Cada rincón guarda una sorpresa.</span></p></div>
 </section>
 <aside class="sidebar">
-<section class="panel"><h2>Tu historia</h2><div class="progress-label"><span>Cartas encontradas</span><strong id="progressText">0 de 10</strong></div><div class="progress-track" role="progressbar" aria-label="Progreso" aria-valuemax="10" aria-valuemin="0" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><div class="chapters" id="chapters"></div></section>
-<section class="panel"><h2>Misiones</h2><p id="goalIntro">Explora el escenario y descubre las pistas del capítulo.</p><div class="goal-list" id="goals"></div></section>
-<section class="panel"><div class="inventory-title"><h2>Inventario</h2><span id="inventoryCount">0 objetos</span></div><div class="slots" id="inventory"></div><p id="inventoryHelp" style="margin-top:10px">Recoge objetos y selecciónalos para usarlos.</p></section>
+<section class="panel history-panel"><h2>Tu historia</h2><div class="progress-label"><span>Cartas encontradas</span><strong id="progressText">0 de 10</strong></div><div class="progress-track" role="progressbar" aria-label="Progreso" aria-valuemax="10" aria-valuemin="0" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><div class="chapters" id="chapters"></div></section>
+<section class="panel mission-panel"><h2>Misiones</h2><p id="goalIntro">Explora el escenario y descubre las pistas del capítulo.</p><div class="goal-list" id="goals"></div></section>
+<section class="panel inventory-panel"><div class="inventory-title"><h2>Inventario</h2><span id="inventoryCount">0 objetos</span></div><div class="slots" id="inventory"></div><p id="inventoryHelp" style="margin-top:10px">Recoge objetos y selecciónalos para usarlos.</p></section>
 <section class="panel notes-panel"><h2>Cuaderno de pistas</h2><div class="notes" id="notes"><p>Tus descubrimientos aparecerán aquí.</p></div></section>
 </aside>
 </div>
-<footer class="foot"><span>Hecho con cariño · El progreso se guarda en este dispositivo. <span class="saved" id="savedStatus">✓ Guardado</span></span><button id="resetButton" class="quiet">Reiniciar aventura</button></footer>
+<footer class="foot"><span>Tu aventura se guarda automáticamente. <span class="saved" id="savedStatus" role="status">✓ Guardado</span> <span class="version-tag">· Versión 2.1</span></span><div class="progress-command"><button id="saveButton" class="quiet">💾 Mi partida</button><button id="resetButton" class="quiet">Reiniciar aventura</button></div></footer>
 </main>
 <div class="overlay" id="overlay" hidden><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
 <div class="toast" id="toast" role="status"></div>
@@ -87,7 +182,8 @@ const CARTAS_ROMANTICAS = {
   9: { titulo: "Carta 9 · Entre todas las estrellas", texto: "" },
   10: { titulo: "Carta 10 · Nuestro universo", texto: "" }
 };
-const WIDTH=1000, HEIGHT=640, SAVE_KEY="web-novi-aventura-v1";
+// Mantener la URL de producción y esta clave de guardado en futuras actualizaciones.
+const WIDTH=1000, HEIGHT=640, SAVE_KEY="web-novi-aventura-v1", SAVE_BACKUP_KEY=SAVE_KEY+"-backup", SAVE_FORMAT=1;
 const $=id=>document.getElementById(id);
 const canvas=$("gameCanvas"), ctx=canvas.getContext("2d");
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
@@ -213,34 +309,52 @@ puzzle:{type:"sequence",title:"El último secreto",instruction:"Une los cuatro s
 }
 ];
 // GUARDADO: las claves y los identificadores se validan al restaurar para no bloquear una partida.
-function freshLevel(){return {found:[],bag:[],notes:[],fernStage:0,hint:0};}
-function freshSave(){return {version:1,level:0,completed:[],muted:true,volume:.55,started:false,levels:LEVELS.map(freshLevel)};}
-function loadSave(){
-  const base=freshSave();try{
-    const raw=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!raw||raw.version!==1)return base;
-    const completed=Array.isArray(raw.completed)?raw.completed:[];for(let i=0;i<10&&completed.includes(i);i++)base.completed.push(i);
-    base.level=Number.isInteger(raw.level)?clamp(raw.level,0,Math.min(9,base.completed.length)):Math.min(9,base.completed.length);
-    base.muted=typeof raw.muted==="boolean"?raw.muted:true;base.volume=typeof raw.volume==="number"&&Number.isFinite(raw.volume)?clamp(raw.volume,0,1):.55;base.started=raw.started===true;
-    base.levels=LEVELS.map((level,i)=>{
-      const saved=raw.levels?.[i];if(!saved||typeof saved!=="object")return freshLevel();
-      const ids=level.objects.filter(o=>o.action!=="gate").map(o=>o.id);
-      const pickups=level.objects.filter(o=>o.action==="pickup").map(o=>o.id);
-      const found=Array.isArray(saved.found)?[...new Set(saved.found.filter(v=>ids.includes(v)))]:[];
-      const fernStage=i===6&&Number.isInteger(saved.fernStage)?clamp(saved.fernStage,0,2):0;
-      const consumed=new Set(level.objects.filter(o=>o.action==="use"&&found.includes(o.id)).map(o=>o.item));
-      if(i===6){if(fernStage>=1)consumed.add("water");if(fernStage>=2)consumed.add("fertilizer");}
-      const bag=pickups.filter(v=>found.includes(v)&&!consumed.has(v));
-      const notes=Array.isArray(saved.notes)?saved.notes.filter(n=>n&&typeof n.title==="string"&&typeof n.text==="string").slice(0,25).map(n=>({title:n.title.slice(0,100),text:n.text.slice(0,600)})):[];
-      return {found,bag,notes,fernStage,hint:Number.isInteger(saved.hint)?clamp(saved.hint,0,3):0};
-    });
-    return base;
-  }catch{return base;}
+function freshLevel(){return {found:[],bag:[],notes:[],fernStage:0,hint:0,puzzleDraft:null};}
+function freshSave(){return {version:SAVE_FORMAT,level:0,completed:[],muted:true,volume:.55,started:false,savedAt:0,levels:LEVELS.map(freshLevel)};}
+function validateDraft(puzzle,draft){
+ if(!draft||typeof draft!=="object"||draft.type!==puzzle.type||!Array.isArray(draft.values))return null;
+ const values=draft.values;
+ if(puzzle.type==="code"){return {type:puzzle.type,values:values.filter(v=>typeof v==="string"&&puzzle.symbols.includes(v)).slice(0,puzzle.answer.length)};}
+ if(puzzle.type==="sequence"){return {type:puzzle.type,values:values.filter(v=>typeof v==="string"&&puzzle.items.includes(v)).slice(0,puzzle.answer.length)};}
+ if(puzzle.type==="order"){return values.length===puzzle.items.length&&new Set(values).size===values.length&&values.every(v=>puzzle.items.includes(v))?{type:puzzle.type,values:[...values]}:null;}
+ if(puzzle.type==="toggle"){return {type:puzzle.type,values:[...new Set(values.filter(v=>puzzle.items.includes(v)))]};}
+ return null;
 }
+// Migra automáticamente las partidas de v1 y v2; no elimina descubrimientos ni cartas.
+function normalizeSave(raw){
+ if(!raw||raw.version!==SAVE_FORMAT||!Array.isArray(raw.levels)||raw.levels.length!==LEVELS.length||!Array.isArray(raw.completed))return null;
+ const base=freshSave();const completed=raw.completed;
+ for(let i=0;i<10&&completed.includes(i);i++)base.completed.push(i);
+ base.level=Number.isInteger(raw.level)?clamp(raw.level,0,Math.min(9,base.completed.length)):Math.min(9,base.completed.length);
+ base.muted=typeof raw.muted==="boolean"?raw.muted:true;base.volume=typeof raw.volume==="number"&&Number.isFinite(raw.volume)?clamp(raw.volume,0,1):.55;
+ base.started=raw.started===true||base.completed.length>0;
+ base.savedAt=Number.isFinite(raw.savedAt)&&raw.savedAt>=0?raw.savedAt:0;
+ base.levels=LEVELS.map((chapter,i)=>{
+  const saved=raw.levels[i];if(!saved||typeof saved!=="object")return freshLevel();
+  const ids=chapter.objects.filter(o=>o.action!=="gate").map(o=>o.id),pickups=chapter.objects.filter(o=>o.action==="pickup").map(o=>o.id);
+  const found=Array.isArray(saved.found)?[...new Set(saved.found.filter(v=>ids.includes(v)))]:[];
+  const fernStage=i===6&&Number.isInteger(saved.fernStage)?clamp(saved.fernStage,0,2):0;
+  const consumed=new Set(chapter.objects.filter(o=>o.action==="use"&&found.includes(o.id)).map(o=>o.item));
+  if(i===6){if(fernStage>=1)consumed.add("water");if(fernStage>=2)consumed.add("fertilizer");}
+  const bag=pickups.filter(v=>found.includes(v)&&!consumed.has(v));
+  const notes=Array.isArray(saved.notes)?saved.notes.filter(n=>n&&typeof n.title==="string"&&typeof n.text==="string").slice(0,25).map(n=>({title:n.title.slice(0,100),text:n.text.slice(0,600)})):[];
+  return {found,bag,notes,fernStage,hint:Number.isInteger(saved.hint)?clamp(saved.hint,0,3):0,puzzleDraft:base.completed.includes(i)?null:validateDraft(chapter.puzzle,saved.puzzleDraft)};
+ });
+ return base;
+}
+function readStored(key){try{return normalizeSave(JSON.parse(localStorage.getItem(key)||"null"));}catch{return null;}}
+function loadSave(){return readStored(SAVE_KEY)||readStored(SAVE_BACKUP_KEY)||freshSave();}
 let state=loadSave(), selected=null, modalOpen=false, modalKind="", previousFocus=null, hovered=null, pending=null, target=null, toastTimer=0, lastTime=0, t=0, jump=0, digFlash=0, lastBubble="", bubbleTime=0;
 let player={x:490,y:540,dir:1,step:0,walking:false}, loki={x:425,y:564,dir:1}, grenas={x:550,y:575,dir:1};
 const keys=new Set(), joystick={x:0,y:0,id:null};
 const level=()=>LEVELS[state.level], current=()=>state.levels[state.level], hasFound=id=>current().found.includes(id);
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));$("savedStatus").textContent="✓ Guardado";}catch{$("savedStatus").textContent="⚠ Guardado no disponible";}}
+let storageAvailable=true;
+function save(){
+ state.savedAt=Date.now();const serialized=JSON.stringify(state);
+ try{localStorage.setItem(SAVE_KEY,serialized);storageAvailable=true;$("savedStatus").textContent="✓ Guardado";}catch{storageAvailable=false;$("savedStatus").textContent="⚠ No se pudo guardar";}
+ if(storageAvailable){try{localStorage.setItem(SAVE_BACKUP_KEY,serialized);}catch{}}
+ return storageAvailable;
+}
 function addFound(id){if(!hasFound(id))current().found.push(id);}
 function note(title,text){if(!current().notes.some(n=>n.title===title&&n.text===text))current().notes.push({title,text});}
 function speak(name,text,icon="🐾"){$("speakerName").textContent=name;$("speakerText").textContent=text;$("speakerIcon").textContent=icon;}
@@ -268,6 +382,7 @@ function updateUI(){
   const inv=$("inventory");inv.replaceChildren();for(const id of s.bag){const obj=l.objects.find(o=>o.id===id);if(!obj)continue;const b=document.createElement("button");b.className="slot item"+(selected===id?" selected":"");b.setAttribute("aria-pressed",String(selected===id));const emoji=document.createElement("span");emoji.className="emoji";emoji.textContent=obj.icon;const text=document.createElement("span");text.textContent=obj.name;b.append(emoji,text);b.onclick=()=>{selected=selected===id?null:id;updateUI();if(selected)toast("Seleccionaste "+obj.name+". Toca el objeto donde encaja.");};inv.append(b);}
   for(let i=s.bag.length;i<3;i++){const e=document.createElement("div");e.className="slot empty";e.textContent="·";e.setAttribute("aria-hidden","true");inv.append(e);}
   $("inventoryHelp").textContent=selected?"Seleccionado: "+l.objects.find(o=>o.id===selected).name+". Toca su destino.":"Recoge objetos y selecciónalos para usarlos.";
+  const quick=$("quickObjects");quick.replaceChildren();visibleObjects().forEach(o=>{const b=document.createElement("button");b.type="button";const icon=el("span","quick-icon",o.icon),name=el("span","quick-name",o.name),status=el("span","quick-status",hasFound(o.id)?"✓":o.action==="gate"?(ready()?"!":"🔒"):"·");b.setAttribute("aria-label",o.name+(hasFound(o.id)?", descubierto":""));b.append(icon,name,status);b.onclick=()=>{startMusic();moveTo(o);};quick.append(b);});
   const notes=$("notes");notes.replaceChildren();if(!s.notes.length){const p=document.createElement("p");p.textContent="Tus descubrimientos aparecerán aquí.";notes.append(p);}else s.notes.forEach(n=>{const d=document.createElement("div");d.className="note";const strong=document.createElement("strong");strong.textContent=n.title;d.append(strong,document.createTextNode(n.text));notes.append(d);});
   save();
 }
@@ -685,7 +800,7 @@ function tick(now){
  draw();requestAnimationFrame(tick);
 }
 function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,3);const w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}}
-if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);window.addEventListener("resize",resize);
+if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);window.addEventListener("resize",resize);window.addEventListener("orientationchange",()=>setTimeout(resize,120));
 function point(event){const r=canvas.getBoundingClientRect();return {x:(event.clientX-r.left)*WIDTH/r.width,y:(event.clientY-r.top)*HEIGHT/r.height};}
 function hit(p){return visibleObjects().filter(o=>Math.abs(p.x-o.x)<=o.w/2+10&&p.y>=o.y-o.h/2-9&&p.y<=o.y+o.h/2+26).sort((a,b)=>distance(a,p)-distance(b,p))[0]||null;}
 canvas.addEventListener("pointermove",e=>{if(modalOpen)return;const o=hit(point(e));hovered=o?.id||null;canvas.style.cursor=o?"pointer":"crosshair";});
@@ -718,7 +833,7 @@ function closeModal(){
 $("overlay").addEventListener("pointerdown",e=>{if(e.target===$("overlay"))closeModal();});
 window.addEventListener("keydown",e=>{
  if(!modalOpen)return;if(e.key==="Escape"){e.preventDefault();closeModal();}
- if(e.key==="Tab"){const controls=[...$("dialog").querySelectorAll("button:not([disabled]), input:not([disabled]), [tabindex='0']")];if(!controls.length)return;const first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+ if(e.key==="Tab"){const controls=[...$("dialog").querySelectorAll("button:not([disabled]), input:not([disabled]):not([hidden]), [tabindex='0']")];if(!controls.length)return;const first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
 });
 function modalActions(d,...buttons){const bar=el("div","modal-actions");bar.append(...buttons);d.append(bar);return bar;}
 function openInspect(icon,title,text){const d=openModal("inspect","Descubrimiento",title,icon);d.append(el("p","",text));modalActions(d,button("Seguir explorando",closeModal,"primary"));}
@@ -731,7 +846,9 @@ function openObjects(){
 function openPuzzle(){
  const p=level().puzzle,d=openModal("puzzle","Desafío final · Capítulo "+(state.level+1),p.title,"🔐");d.append(el("p","",p.instruction));
  const body=el("div","puzzle-body"),feedback=el("div","feedback");feedback.setAttribute("role","status");d.append(body,feedback);
- let input=[],ordered=p.items?[...p.items]:[],toggled=new Set(),won=false;
+ const draft=validateDraft(p,current().puzzleDraft),values=draft?.values||[];
+ let input=["code","sequence"].includes(p.type)?[...values]:[],ordered=p.type==="order"&&draft?[...values]:p.items?[...p.items]:[],toggled=new Set(p.type==="toggle"?values:[]),won=false;
+ function rememberDraft(){current().puzzleDraft={type:p.type,values:p.type==="order"?[...ordered]:p.type==="toggle"?[...toggled]:[...input]};save();}
  const correct=()=>{
    if(p.type==="code")return input.join("")===p.answer;
    if(p.type==="sequence")return input.length===p.answer.length&&input.every((v,i)=>v===p.answer[i]);
@@ -744,19 +861,19 @@ function openPuzzle(){
    if(p.type==="code"||p.type==="sequence"){
      const needed=p.answer.length;const buffer=el("div","buffer");
      for(let i=0;i<needed;i++){const value=input[i];buffer.append(el("div","digit",value===undefined?"·":p.type==="sequence"?value.split(" ")[0]:value));}body.append(buffer);
-     const grid=el("div","choice-grid");for(const v of p.type==="code"?p.symbols:p.items){const b=button(v,()=>{if(input.length>=needed)return;input.push(v);feedback.textContent="";playSound("tap");render();});b.disabled=input.length>=needed;grid.append(b);}body.append(grid);
-     const edits=el("div","modal-actions");edits.append(button("⌫ Borrar",()=>{input.pop();feedback.textContent="";render();}),button("Limpiar",()=>{input=[];feedback.textContent="";render();}));body.append(edits);
+     const grid=el("div","choice-grid");for(const v of p.type==="code"?p.symbols:p.items){const b=button(v,()=>{if(input.length>=needed)return;input.push(v);feedback.textContent="";playSound("tap");rememberDraft();render();});b.disabled=input.length>=needed;grid.append(b);}body.append(grid);
+     const edits=el("div","modal-actions");edits.append(button("⌫ Borrar",()=>{input.pop();feedback.textContent="";rememberDraft();render();}),button("Limpiar",()=>{input=[];feedback.textContent="";rememberDraft();render();}));body.append(edits);
    }else if(p.type==="order"){
-     const list=el("div","order-list");ordered.forEach((v,i)=>{const row=el("div","order-row"),word=el("span","",String(i+1)+". "+v);const up=button("↑",()=>{[ordered[i-1],ordered[i]]=[ordered[i],ordered[i-1]];feedback.textContent="";render();}),down=button("↓",()=>{[ordered[i+1],ordered[i]]=[ordered[i],ordered[i+1]];feedback.textContent="";render();});up.disabled=i===0;down.disabled=i===ordered.length-1;up.setAttribute("aria-label","Subir "+v);down.setAttribute("aria-label","Bajar "+v);row.append(word,up,down);list.append(row);});body.append(list);
+     const list=el("div","order-list");ordered.forEach((v,i)=>{const row=el("div","order-row"),word=el("span","",String(i+1)+". "+v);const up=button("↑",()=>{[ordered[i-1],ordered[i]]=[ordered[i],ordered[i-1]];feedback.textContent="";rememberDraft();render();}),down=button("↓",()=>{[ordered[i+1],ordered[i]]=[ordered[i],ordered[i+1]];feedback.textContent="";rememberDraft();render();});up.disabled=i===0;down.disabled=i===ordered.length-1;up.setAttribute("aria-label","Subir "+v);down.setAttribute("aria-label","Bajar "+v);row.append(word,up,down);list.append(row);});body.append(list);
    }else if(p.type==="toggle"){
-     const grid=el("div","toggle-grid");for(const v of p.items){const b=button(v,()=>{if(toggled.has(v))toggled.delete(v);else toggled.add(v);feedback.textContent="";playSound("tap");render();},toggled.has(v)?"on":"");b.setAttribute("aria-pressed",String(toggled.has(v)));grid.append(b);}body.append(grid);
+     const grid=el("div","toggle-grid");for(const v of p.items){const b=button(v,()=>{if(toggled.has(v))toggled.delete(v);else toggled.add(v);feedback.textContent="";playSound("tap");rememberDraft();render();},toggled.has(v)?"on":"");b.setAttribute("aria-pressed",String(toggled.has(v)));grid.append(b);}body.append(grid);
    }
  }
  render();modalActions(d,button("Volver",closeModal),button("Comprobar respuesta",check,"primary"));
 }
 function completeLevel(){
  const i=state.level;if(!state.completed.includes(i)){if(i!==state.completed.length||!ready())return;state.completed.push(i);}
- jump=.6;playSound("win");updateUI();speak("Greñas",i===9?"¡Guau! Juntos encontramos las diez cartas.":"¡Guau! ¡Encontramos otra carta!","🐶");openLetter(i,true,true);
+ current().puzzleDraft=null;jump=.6;playSound("win");updateUI();speak("Greñas",i===9?"¡Guau! Juntos encontramos las diez cartas.":"¡Guau! ¡Encontramos otra carta!","🐶");openLetter(i,true,true);
 }
 function openLetter(i,fromLevel=false,justUnlocked=false){
  if(!state.completed.includes(i))return;
@@ -774,18 +891,41 @@ function openMap(){
 }
 function openHelp(){
  const d=openModal("help","Cómo jugar","Explora y descubre","✨");
- d.append(el("p","","• Toca o haz clic en el escenario para caminar.\n• Toca cualquier objeto para acercarte e inspeccionarlo.\n• En computadora, usa WASD o las flechas y Espacio/Enter para interactuar con un objeto cercano.\n• En celular, puedes usar el joystick.\n• Los objetos recogidos van al inventario. Selecciónalos y toca el lugar donde encajan.\n• El botón Pista da tres ayudas progresivas por capítulo.\n• Resuelve el reto final para descubrir una carta. El guardado es automático en este navegador."));
+ d.append(el("p","","• Toca o haz clic en el escenario para caminar.\n• Toca cualquier objeto para acercarte e inspeccionarlo.\n• En computadora, usa WASD o las flechas y Espacio/Enter para interactuar con un objeto cercano.\n• En celular, puedes usar el joystick.\n• Los objetos recogidos van al inventario. Selecciónalos y toca el lugar donde encajan.\n• El botón Pista da tres ayudas progresivas por capítulo.\n• Resuelve el reto final para descubrir una carta. El guardado es automático en este navegador. Usa Mi partida si quieres descargar una copia o continuar en otro dispositivo."));
  modalActions(d,button("¡A explorar!",closeModal,"primary"));
 }
 function openWelcome(){
  const d=openModal("welcome","Un regalo hecho con cariño","Un universo para ti");const art=el("div","welcome-art");art.append(el("div","","🐾 🌷 💌"),el("small","","Diez caminos hacia un mismo corazón"));d.append(art,el("p","","Acompaña a Nube, Loki y Greñas por jardines, bibliotecas, ciudades de héroes y cielos llenos de estrellas. Cada pequeño acertijo abre una nueva parte de tu historia."));
  modalActions(d,button("Comenzar aventura ♥",()=>{state.started=true;updateUI();closeModal();speak("Nube",level().intro);},"primary"));
 }
+function saveDescription(data){return "Capítulo "+(data.level+1)+" de 10 · "+data.completed.length+" carta"+(data.completed.length===1?"":"s")+" desbloqueada"+(data.completed.length===1?"":"s");}
+function downloadProgress(){
+ save();
+ const payload={game:"WEB-NOVI",format:1,progress:state};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob);
+ const link=document.createElement("a");link.href=url;link.download="WEB-NOVI-partida.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ toast("Copia de tu partida preparada.");
+}
+function confirmRestore(imported){
+ const d=openModal("restore","Continuar en otro dispositivo","¿Restaurar esta partida?","💾");
+ const card=el("div","save-card");card.append(el("strong","","Copia seleccionada"),el("div","save-summary",saveDescription(imported)),el("small","","Partida actual: "+saveDescription(state)));d.append(card,el("p","","La copia reemplazará la partida guardada en este navegador. Puedes cancelar y descargar una copia de tu progreso actual primero."));
+ modalActions(d,button("Cancelar",openSaveMenu),button("Restaurar partida",()=>{stopMusic();state=imported;save();goLevel(state.level);toast("Partida restaurada. ¡Continúa tu aventura!");},"primary"));
+}
+function openSaveMenu(){
+ const success=save(),d=openModal("save","Tu aventura","Mi partida","💾");
+ const card=el("div","save-card");card.append(el("strong","",success?"✓ Guardada en este navegador":"⚠ El navegador no permite guardar"),el("div","save-summary",saveDescription(state)),el("small","",success?"Puedes cerrar esta página y volver por el mismo enlace.":"Descarga una copia antes de cerrar esta página."));d.append(card);
+ d.append(el("p","","Si deseas continuar en otro celular, tablet o computadora, descarga una copia y restáurala en el nuevo dispositivo. El archivo guarda el avance, las pistas, los objetos y las cartas desbloqueadas; no se envía a ningún servidor."));
+ const input=document.createElement("input");input.type="file";input.accept=".json,application/json";input.hidden=true;d.append(input);
+ const error=el("p","feedback","");error.setAttribute("role","status");d.append(error);
+ input.onchange=async()=>{const file=input.files?.[0];if(!file)return;try{if(file.size>250000)throw Error("Archivo demasiado grande");const payload=JSON.parse(await file.text());if(payload.game!=="WEB-NOVI"||payload.format!==1)throw Error("Copia incompatible");const data=normalizeSave(payload.progress);if(!data)throw Error("Copia inválida");confirmRestore(data);}catch{error.textContent="No se pudo restaurar. Selecciona una copia WEB-NOVI-partida.json válida.";}finally{input.value="";}};
+ modalActions(d,button("Descargar copia",downloadProgress),button("Restaurar copia",()=>input.click()));
+ modalActions(d,button("Guardar y continuar",()=>{save();closeModal();toast("Tu partida está guardada.");},"primary"));
+}
 function openReset(){
  const d=openModal("reset","Configuración","¿Reiniciar la aventura?","↻");d.append(el("p","","Se borrarán las cartas desbloqueadas, las pistas y el inventario de este dispositivo. Las cartas personalizadas no se modificarán."));
  modalActions(d,button("Cancelar",closeModal),button("Sí, reiniciar",()=>{const muted=state.muted,volume=state.volume;state=freshSave();state.muted=muted;state.volume=volume;state.started=true;save();goLevel(0);toast("Aventura reiniciada.");},"primary"));
 }
-$("hintButton").onclick=showHint;$("albumButton").onclick=openAlbum;$("audioButton").onclick=toggleAudio;$("musicSettingsButton").onclick=openMusicSettings;$("helpButton").onclick=openHelp;$("mapButton").onclick=openMap;$("objectsButton").onclick=openObjects;$("actionButton").onclick=act;$("resetButton").onclick=openReset;
+$("hintButton").onclick=showHint;$("albumButton").onclick=openAlbum;$("audioButton").onclick=toggleAudio;$("musicSettingsButton").onclick=openMusicSettings;$("helpButton").onclick=openHelp;$("mapButton").onclick=openMap;$("objectsButton").onclick=openObjects;$("actionButton").onclick=act;$("resetButton").onclick=openReset;$("saveButton").onclick=openSaveMenu;
 window.addEventListener("pagehide",save);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();resetJoystick();save();}});
 resize();rebuildBackdrop();updateUI();speak("Nube",level().intro);requestAnimationFrame(tick);
