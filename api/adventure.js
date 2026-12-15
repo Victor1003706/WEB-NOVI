@@ -1,7 +1,8 @@
 "use strict";
-// Las cartas viven exclusivamente en NOVI_LETTERS_JSON (entorno de producción).
+// Las cartas viven exclusivamente en NOVI_LETTERS_JSON y NOVI_CHRISTMAS_LETTER (producción).
 // No se usa ninguna fecha enviada por el navegador.
 const START = "2026-12-14";
+const CHRISTMAS_RELEASE = "2026-12-25T05:00:00.000Z"; // Medianoche de Navidad en Perú.
 const SCHEDULE = Object.freeze(Array.from({length:10},(_,i)=>"2026-12-"+String(14+i)));
 const IDS = Object.freeze(["1","2","2.1","2.2","3","4","5","6","7","8","9","10"]);
 function limaDate(now) {
@@ -11,11 +12,17 @@ function limaDate(now) {
   const get = type => parts.find(p=>p.type===type).value;
   return get("year")+"-"+get("month")+"-"+get("day");
 }
-function makeResponse(letterId, now=new Date(), source=process.env.NOVI_LETTERS_JSON) {
+function makeResponse(letterId, now=new Date(), source=process.env.NOVI_LETTERS_JSON, christmasText=process.env.NOVI_CHRISTMAS_LETTER) {
   const date=limaDate(now), openThrough=SCHEDULE.filter(d=>d<=date).length;
-  const result={date,openThrough,timezone:"America/Lima",start:START,end:SCHEDULE.at(-1)};
+  const christmasOpen=now.getTime()>=Date.parse(CHRISTMAS_RELEASE);
+  const result={date,openThrough,timezone:"America/Lima",start:START,end:SCHEDULE.at(-1),christmasRelease:CHRISTMAS_RELEASE,christmasOpen};
   if(!letterId) return {status:200,body:result};
   const id=String(letterId);
+  if(id==="christmas"){
+    if(!christmasOpen)return {status:403,body:{...result,error:"La carta de Navidad todavía no está disponible",release:CHRISTMAS_RELEASE}};
+    if(typeof christmasText!=="string"||!christmasText.trim())return {status:503,body:{...result,error:"La carta de Navidad aún no está preparada"}};
+    return {status:200,body:{...result,letter:{id,text:christmasText}}};
+  }
   if(!IDS.includes(id)) return {status:404,body:{...result,error:"Carta no encontrada"}};
   const chapter=Number(id.split(".")[0]);
   if(chapter>openThrough) return {status:403,body:{...result,error:"Esta carta todavía no está disponible",release:SCHEDULE[chapter-1]}};
