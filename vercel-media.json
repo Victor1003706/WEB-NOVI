@@ -1,0 +1,30 @@
+{
+  "note": "Media supplied by the user, uploaded separately to Vercel; personal media is not committed to public GitHub. Future production deployments should include these source file references.",
+  "assets": [
+    {
+      "file": "public/music/track-2.m4a",
+      "sha": "6559e7cdbee41e07b2f79377c5d32ce04d48be64",
+      "size": 968440
+    },
+    {
+      "file": "public/music/track-3.m4a",
+      "sha": "652ede69f303020ae4a0141c14f83cdbc2828aa3",
+      "size": 1085700
+    },
+    {
+      "file": "public/music/track-4.m4a",
+      "sha": "e4735b8126e8c9b772d074db9e225224faaea6f1",
+      "size": 1356073
+    },
+    {
+      "file": "private/christmas.m4a",
+      "sha": "faeb45e3011f12ca4c8ea2947c0f4feaa239e789",
+      "size": 901501
+    },
+    {
+      "file": "private/christmas-photo.webp",
+      "sha": "79e90f818fb34b60d36ae16771c5a217981e1424",
+      "size": 52160
+    }
+  ]
+}
