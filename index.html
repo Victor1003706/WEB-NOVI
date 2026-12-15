@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7eee4">
+<link rel="icon" href="data:,♥">
+<title>WEB NOVI · Un universo para ti</title>
+<style>
+:root{--ink:#3e343b;--muted:#776b71;--paper:#fffaf1;--line:#e6d6cb;--rose:#a74d67;--rose2:#883c53;--sage:#527767;--shadow:0 12px 30px #5e344011;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{min-height:100%;background:#f9f3eb}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 15%,#fce4e0 0,transparent 40%),radial-gradient(ellipse at 95% 60%,#e4eedf 0,transparent 43%),#f9f3eb;min-height:100vh}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fffaf4;color:var(--ink);padding:10px 14px;border-radius:12px;transition:background .18s,transform .18s;min-height:42px}button:hover{background:#f8e5e9;transform:translateY(-1px)}button:focus-visible{outline:3px solid #bc6f8a;outline-offset:2px}button:disabled{opacity:.48;cursor:not-allowed;transform:none}.primary{background:var(--rose);border-color:var(--rose);color:white;font-weight:700}.primary:hover{background:var(--rose2)}.quiet{background:transparent}.shell{max-width:1500px;margin:auto;padding:20px clamp(12px,3vw,42px) 32px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:13px}.brand-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:17px;background:#f2d5d9;color:var(--rose);font-size:25px;border:1px solid #e3bbc3;box-shadow:0 7px 14px #a74d6718}.brand strong{display:block;font-family:var(--serif);font-size:clamp(20px,3vw,28px);font-weight:normal;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:3px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.toolbar button{font-size:13px;background:#fffaf3b8;white-space:nowrap}.toolbar button strong{font-weight:600}.desktop-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
+.adventure{background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:13px;box-shadow:var(--shadow);overflow:hidden}.chapter-head{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 15px;gap:14px}.chapter-head small{font-size:10px;color:var(--rose);text-transform:uppercase;font-weight:800;letter-spacing:1.6px}.chapter-head h1{margin:3px 0 0;font-family:var(--serif);font-size:clamp(24px,3.1vw,40px);font-weight:normal;line-height:1.03;letter-spacing:-1.2px}.chapter-head .map-button{border-radius:999px;white-space:nowrap;font-size:12px}.scene{position:relative;background:#dcead6;border-radius:15px;overflow:hidden;isolation:isolate;box-shadow:inset 0 1px 10px #684f4b22;aspect-ratio:1000/640}.scene canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}.scene-overlay{position:absolute;top:12px;left:12px;pointer-events:none;background:#fff9eddd;border:1px solid #ffffffa0;border-radius:12px;padding:8px 12px;box-shadow:0 4px 12px #48332c18;font-size:12px;color:#62524e;max-width:70%}.scene-overlay strong{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--rose);margin-bottom:2px}.scene-tools{position:absolute;bottom:10px;right:10px;display:flex;gap:8px}.scene-tools button{background:#fffbf0e8;box-shadow:0 3px 10px #423b3625;min-height:42px;border-color:#fff9ef;font-size:12px;font-weight:700}.scene-tools #actionButton{background:#9a4560;color:white}.joystick{display:none;position:absolute;bottom:10px;left:10px;width:81px;height:81px;border:1px solid #fff9f0b8;border-radius:50%;background:#fffaf1a5;box-shadow:0 4px 12px #49383b2c;touch-action:none;pointer-events:auto} .joystick .knob{position:absolute;width:35px;height:35px;border-radius:50%;background:#a75f76dd;border:2px solid #fffaf1;box-shadow:0 3px 9px #5a364955;left:22px;top:22px;pointer-events:none}
+@media(pointer:coarse),(max-width:780px){.joystick{display:block}}
+.caption{display:flex;gap:12px;align-items:center;padding:13px 8px 4px;min-height:55px}.caption .portrait{flex:none;width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#e9e0d7;font-size:19px}.caption p{margin:0;color:#62535c;font-size:14px;line-height:1.46}.caption strong{color:var(--ink)}.sidebar{display:grid;gap:12px}.panel{background:#fffaf4bd;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.panel h2{font-family:var(--serif);font-size:22px;font-weight:normal;margin:0 0 12px}.panel h3{margin:0;font-size:13px}.panel p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}.progress-label{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;margin:0 0 9px}.progress-track{height:8px;background:#eadfd9;border-radius:20px;overflow:hidden}.progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#ad5c75,#e2a795);transition:width .4s}.chapters{margin-top:13px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.chapter-dot{min-height:34px;padding:0;display:grid;place-items:center;font-size:12px;border-radius:10px;background:#f7ede5;border-color:#e6d6cb}.chapter-dot.current{border:1.5px solid var(--rose);background:#f4d7df;color:var(--rose);font-weight:800}.chapter-dot.done{background:#e0efdf;color:#446c55;border-color:#d2e2d0}.chapter-dot:disabled{opacity:.55}.goal-list{display:grid;gap:10px;margin-top:13px}.goal{display:flex;align-items:start;gap:9px;font-size:13px;color:#665962;line-height:1.35}.goal .check{height:19px;flex:0 0 19px;display:grid;place-items:center;border-radius:50%;border:1px solid #d7b7bf;background:#fff9f2;font-size:11px;color:#b16079}.goal.done .check{background:#e5eee0;border-color:#b1cba9;color:#527767}.goal.done span:last-child{text-decoration:line-through;color:#8b8b80}.inventory-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.inventory-title h2{margin:0}.inventory-title span{font-size:11px;color:var(--muted)}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.slot{border:1px dashed #dccac1;background:#faf1e9;border-radius:12px;min-height:66px;padding:5px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;font-size:10px;line-height:1.1;text-align:center;color:#76636a}.slot.empty{color:#d6c3bb;font-size:23px}.slot.item{border-style:solid;background:#fff7ea}.slot.item.selected{border:2px solid var(--rose);background:#f6e1e7;color:#9a4560}.slot .emoji{font-size:22px}.notes{max-height:160px;overflow:auto;padding-right:3px;display:grid;gap:8px}.note{border-left:2px solid #d7aabe;padding-left:10px;font-size:12px;line-height:1.45;color:#685b62}.note strong{display:block;color:#9a4560;font-size:11px;margin-bottom:2px}.foot{display:flex;justify-content:space-between;align-items:center;color:#947d83;margin-top:20px;font-size:11px;gap:10px;flex-wrap:wrap}.foot button{min-height:28px;font-size:11px;padding:4px 9px}.toast{position:fixed;z-index:12;left:50%;bottom:24px;transform:translate(-50%,25px);opacity:0;pointer-events:none;background:#473845;color:white;padding:12px 17px;border-radius:14px;font-size:13px;max-width:calc(100% - 30px);width:max-content;text-align:center;box-shadow:0 7px 30px #39263042;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:#3d303d88;backdrop-filter:blur(5px);z-index:20;display:grid;place-items:center;padding:18px;overflow:auto}.overlay[hidden]{display:none}.dialog{position:relative;max-width:560px;width:100%;max-height:calc(100dvh - 36px);overflow:auto;border-radius:24px;background:#fffaf1;border:1px solid #ebd5ce;box-shadow:0 24px 100px #38263376;padding:clamp(18px,4vw,32px);animation:arrive .2s ease-out}.dialog.wide{max-width:850px}.dialog h2{font-family:var(--serif);font-weight:normal;font-size:clamp(26px,4vw,38px);line-height:1.05;letter-spacing:-.7px;margin:7px 35px 12px 0}.dialog .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;font-weight:800;color:var(--rose)}.dialog p{color:#6b5c65;line-height:1.6;font-size:14px;white-space:pre-wrap}.close{position:absolute;top:15px;right:15px;border-radius:50%;width:40px;height:40px;padding:0;font-size:20px}.modal-icon{font-size:38px;margin-top:5px}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:21px}.modal-actions button{flex:1;min-width:100px}.puzzle-body{margin-top:17px;background:#f7eee5;border:1px solid #e8d8cd;border-radius:16px;padding:16px}.buffer{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:9px 0 14px}.digit{display:grid;place-items:center;background:#fffaf3;border:1px solid #e0c5cb;border-radius:12px;min-width:42px;height:50px;font-weight:800;font-size:20px;color:#a34e69}.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice-grid button{font-size:15px;min-height:48px;background:#fffaf3}.choice-grid button:hover{background:#f1dce5}.feedback{min-height:24px;color:#a3435c;font-size:13px;margin:10px 0 0;font-weight:600}.order-list{display:grid;gap:8px}.order-row{display:flex;align-items:center;gap:6px;background:#fffaf3;border:1px solid #e1d0c6;border-radius:12px;padding:6px 6px 6px 13px}.order-row span{flex:1;font-weight:600;font-size:13px}.order-row button{padding:1px 10px;min-height:35px}.toggle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.toggle-grid button{min-height:65px;font-size:15px}.toggle-grid button.on{color:#8f3452;background:#f2cbdc;border-color:#c17491;box-shadow:0 0 0 2px #fff4f9 inset}.album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.letter-tile{display:flex;text-align:left;gap:10px;align-items:center;padding:12px;border-radius:13px;min-height:72px}.letter-tile .symbol{font-size:24px;flex:none}.letter-tile b{font-size:13px;display:block}.letter-tile small{color:var(--muted);font-size:11px}.letter-paper{position:relative;background:repeating-linear-gradient(#fff7ea,#fff7ea 29px,#f4e4d8 30px);padding:24px 20px;border:1px solid #e4d4c1;border-radius:14px;min-height:155px;box-shadow:0 6px 12px #5f493510;margin-top:15px}.letter-paper p{font-family:var(--serif);font-size:19px;color:#775568;line-height:30px;margin:0;overflow-wrap:anywhere}.letter-paper .pending{color:#998087;font-style:italic;font-size:16px}.letter-paper:before{content:"♡";position:absolute;right:12px;bottom:7px;color:#cf91a335;font-size:55px}.welcome-art{position:relative;overflow:hidden;background:linear-gradient(125deg,#fbe1df,#e4efd9);border:1px solid #e8d1ce;border-radius:20px;padding:22px;text-align:center;min-height:145px;display:grid;place-items:center}.welcome-art div{font-size:52px;letter-spacing:4px}.welcome-art small{color:#96556a;font:italic 18px var(--serif)}.map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.map-chapter{text-align:left;min-height:72px}.map-chapter strong{display:block;font-size:13px}.map-chapter span{font-size:11px;color:#8b7580}.hint-box{background:#fff0d7;padding:14px;border:1px solid #e6cca1;border-radius:14px;color:#775a32;line-height:1.5}.saved{color:#577962}.key{font-size:11px;font-family:monospace;color:#735f6d;background:#f1e8e4;border:1px solid #ddd0cb;border-radius:5px;padding:1px 5px}
+@media(max-width:960px){.desktop-grid{grid-template-columns:minmax(0,1fr) 255px}.panel{padding:14px}.shell{padding:14px 12px 24px}}
+@media(max-width:760px){.desktop-grid{grid-template-columns:1fr;gap:12px}.topbar{align-items:flex-start;gap:9px;flex-direction:column;margin-bottom:12px}.toolbar{justify-content:flex-start;width:100%;flex-wrap:nowrap}.toolbar button{flex:1;padding:8px 6px;font-size:12px}.brand-mark{height:39px;width:39px}.brand small{font-size:10px}.adventure{padding:8px;border-radius:17px}.chapter-head{padding:6px 4px 12px}.chapter-head h1{font-size:28px}.chapter-head .map-button{min-height:35px;padding:6px 10px}.scene{border-radius:12px}.scene-overlay{top:6px;left:6px;padding:5px 8px;font-size:10px}.scene-overlay strong{font-size:9px}.scene-tools{bottom:6px;right:6px}.scene-tools button{padding:7px 9px;min-height:36px;font-size:11px}.joystick{bottom:6px;left:6px;width:65px;height:65px}.joystick .knob{left:16px;top:16px;width:33px;height:33px}.caption{padding:8px 4px 3px}.caption p{font-size:12px}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.panel h2{font-size:19px}.panel p{font-size:12px}.panel.notes-panel{grid-column:1/-1}.goal-list{gap:7px}.goal{font-size:11px}.slot{min-height:55px}.slot .emoji{font-size:19px}.chapters{gap:4px}.chapter-dot{min-height:29px}.foot{margin-top:15px}.scene:focus-within{outline:2px solid #b8798c}.scene-overlay{max-width:82%}}
+@media(max-width:390px){.scene-overlay{display:none}.sidebar{grid-template-columns:1fr}.panel{padding:13px}.album-grid,.map-grid{grid-template-columns:1fr}.toolbar button{font-size:11px}.chapter-head h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes arrive{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+
+/* V2 · dirección de arte por capítulo */
+:root{--chapter-accent:#b84472;--chapter-soft:#fce3eb;--chapter-wash:#f5d4dc;--chapter-deep:#8a3157}
+body{background:radial-gradient(ellipse at 12% 10%,var(--chapter-wash) 0,transparent 43%),radial-gradient(ellipse at 95% 60%,var(--chapter-soft) 0,transparent 46%),#fff8f1;transition:background .6s}
+.brand-mark{background:var(--chapter-soft);color:var(--chapter-accent);border-color:color-mix(in srgb,var(--chapter-accent) 25%,white)}
+.chapter-head small{color:var(--chapter-accent)}
+.chapter-head h1{color:var(--chapter-deep)}
+.chapter-dot.current{background:var(--chapter-soft);border-color:var(--chapter-accent);color:var(--chapter-deep)}
+.progress-fill{background:linear-gradient(90deg,var(--chapter-accent),var(--chapter-wash))}
+.primary,.scene-tools #actionButton{background:var(--chapter-accent);border-color:var(--chapter-accent)}
+.primary:hover{background:var(--chapter-deep)}
+.adventure{border-color:color-mix(in srgb,var(--chapter-accent) 17%,#edddd1);box-shadow:0 18px 50px #5e344019}
+.scene{border:1px solid #fff9ef;box-shadow:0 6px 25px #55334a1c}
+.scene-overlay{background:#fff9f1e8;border-color:#ffffffb0}
+.scene-overlay strong{color:var(--chapter-deep)}
+.music-caption{display:flex;gap:7px;align-items:center;font-size:11px;color:var(--chapter-deep);padding:2px 8px 7px}
+.music-caption .music-glyph{font-size:15px}.music-caption span:last-child{white-space:normal}
+.audio-volume{display:grid;gap:12px;margin:20px 0}.audio-volume input{width:100%;accent-color:var(--chapter-accent)}.audio-volume label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+#musicSettingsButton{min-height:28px;padding:4px 9px;font-size:11px;margin-left:auto;background:#fff9f0b0}
+@media(max-width:760px){.music-caption{padding:2px 4px 6px;font-size:10px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="topbar">
+<div class="brand"><div class="brand-mark" aria-hidden="true">♥</div><div><strong>Un universo para ti</strong><small>WEB NOVI · Una aventura de amor</small></div></div>
+<nav class="toolbar" aria-label="Herramientas del juego">
+<button id="hintButton">💡 <strong>Pista</strong></button><button id="albumButton">💌 <strong>Álbum</strong> <span id="albumCount">0/10</span></button><button id="audioButton" aria-label="Activar o silenciar audio">🔇 Audio</button><button id="helpButton" aria-label="Ayuda">?</button>
+</nav>
+</header>
+<div class="desktop-grid">
+<section class="adventure" aria-label="Escenario de juego">
+<div class="chapter-head"><div><small id="chapterNumber">Capítulo 01 · 10</small><h1 id="chapterTitle">El invernadero de las peonías</h1></div><button class="map-button" id="mapButton">🗺 Ruta</button></div>
+<div class="scene" id="scene">
+<canvas id="gameCanvas" tabindex="0" aria-label="Escenario interactivo. Usa el toque, el ratón o las flechas para caminar."></canvas>
+<div class="scene-overlay"><strong>Explorar</strong><span id="sceneStatus">Toca un objeto para acercarte</span></div>
+<div class="joystick" id="joystick" aria-label="Joystick táctil" role="application"><div class="knob" id="knob"></div></div>
+<div class="scene-tools"><button id="objectsButton" title="Inspeccionar objetos accesibles">🔎 Objetos</button><button id="actionButton" title="Interactuar con el objeto cercano">✦ Acción</button></div>
+</div>
+<div class="music-caption"><span class="music-glyph" aria-hidden="true">♫</span><span id="musicTrackName">Música ambiental</span><button id="musicSettingsButton" title="Ajustes de música" type="button">Volumen</button></div>
+<div class="caption" aria-live="polite"><div class="portrait" id="speakerIcon">🐾</div><p><strong id="speakerName">Nube</strong> · <span id="speakerText">Empieza la aventura. Cada rincón guarda una sorpresa.</span></p></div>
+</section>
+<aside class="sidebar">
+<section class="panel"><h2>Tu historia</h2><div class="progress-label"><span>Cartas encontradas</span><strong id="progressText">0 de 10</strong></div><div class="progress-track" role="progressbar" aria-label="Progreso" aria-valuemax="10" aria-valuemin="0" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><div class="chapters" id="chapters"></div></section>
+<section class="panel"><h2>Misiones</h2><p id="goalIntro">Explora el escenario y descubre las pistas del capítulo.</p><div class="goal-list" id="goals"></div></section>
+<section class="panel"><div class="inventory-title"><h2>Inventario</h2><span id="inventoryCount">0 objetos</span></div><div class="slots" id="inventory"></div><p id="inventoryHelp" style="margin-top:10px">Recoge objetos y selecciónalos para usarlos.</p></section>
+<section class="panel notes-panel"><h2>Cuaderno de pistas</h2><div class="notes" id="notes"><p>Tus descubrimientos aparecerán aquí.</p></div></section>
+</aside>
+</div>
+<footer class="foot"><span>Hecho con cariño · El progreso se guarda en este dispositivo. <span class="saved" id="savedStatus">✓ Guardado</span></span><button id="resetButton" class="quiet">Reiniciar aventura</button></footer>
+</main>
+<div class="overlay" id="overlay" hidden><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+// EDITA ÚNICAMENTE LOS TÍTULOS Y TEXTOS DE ESTE BLOQUE PARA PERSONALIZAR LAS DIEZ CARTAS.
+const CARTAS_ROMANTICAS = {
+  1: { titulo: "Carta 1 · El inicio en el invernadero", texto: "" },
+  2: { titulo: "Carta 2 · Entre páginas y sueños", texto: "" },
+  3: { titulo: "Carta 3 · Las huellas del corazón", texto: "" },
+  4: { titulo: "Carta 4 · Bajo el cielo de la ciudad", texto: "" },
+  5: { titulo: "Carta 5 · El poder de estar juntos", texto: "" },
+  6: { titulo: "Carta 6 · Los colores del infinito", texto: "" },
+  7: { titulo: "Carta 7 · La pequeña Love Fern", texto: "" },
+  8: { titulo: "Carta 8 · Cada recuerdo contigo", texto: "" },
+  9: { titulo: "Carta 9 · Entre todas las estrellas", texto: "" },
+  10: { titulo: "Carta 10 · Nuestro universo", texto: "" }
+};
+const WIDTH=1000, HEIGHT=640, SAVE_KEY="web-novi-aventura-v1";
+const $=id=>document.getElementById(id);
+const canvas=$("gameCanvas"), ctx=canvas.getContext("2d");
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const makeObject=(id,name,icon,kind,x,y,w,h,extra={})=>({id,name,icon,kind,x,y,w,h,...extra});
+const pickup=(id,name,icon,kind,x,y,w,h,description)=>makeObject(id,name,icon,kind,x,y,w,h,{action:"pickup",description});
+const clue=(id,name,icon,kind,x,y,w,h,description)=>makeObject(id,name,icon,kind,x,y,w,h,{action:"clue",description});
+const use=(id,name,icon,kind,x,y,w,h,item,description,doneDescription)=>makeObject(id,name,icon,kind,x,y,w,h,{action:"use",item,description,doneDescription});
+const gate=(name,kind,x,y,w,h)=>makeObject("gate",name,"🔒",kind,x,y,w,h,{action:"gate"});
+const LEVELS=[
+{
+title:"El invernadero de las peonías",symbol:"🌸",scene:"greenhouse",mood:"Una mañana entre flores",palette:["#f9e5d7","#c7e0c0","#8da88b"],intro:"Loki huele las peonías. La primera carta duerme en una caja junto al arco de flores.",
+objects:[
+pickup("can","Regadera","🪴","watering",200,410,100,85,"Una pequeña regadera llena de agua. Selecciónala y úsala en las peonías."),
+use("blooms","Peonías sedientas","🌸","peonies",430,345,142,132,"can","Las flores necesitan agua. Busca una regadera y selecciónala.","Las peonías se abren: tres flores rosas, una blanca y cuatro coral. El orden de colores lo guarda el cartel."),
+clue("sign","Cartel de cultivo","📋","sign",710,245,128,86,"Las flores hablan en este orden: rosa → blanca → coral. Cuenta cuántas hay de cada color."),
+gate("Cofre de las flores","chest",810,435,118,90)],
+goals:[["can","Encontrar la regadera"],["blooms","Regar las peonías"],["sign","Leer el cartel de cultivo"]],
+hints:["La regadera está en el lado izquierdo; recógela y selecciónala en el inventario.","Usa la regadera en las peonías del centro. Después lee el cartel a la derecha.","El cartel indica rosa, blanca, coral. Tras regarlas, cuenta 3, 1 y 4. El código es 314."],
+puzzle:{type:"code",title:"El candado de pétalos",instruction:"Introduce las cantidades de flores siguiendo el orden del cartel.",answer:"314",symbols:"0123456789".split("")}
+},
+{
+title:"La biblioteca encantada",symbol:"📚",scene:"library",mood:"Una tarde de historias",palette:["#ecd8bb","#d9b89d","#a4887c"],intro:"Una luz cálida cae sobre las páginas. Greñas busca una pista entre los libros.",
+objects:[
+clue("catalog","Catálogo","📜","scroll",174,327,116,90,"La historia comienza con la aurora, sueña con la luna, llega a las estrellas y termina en el corazón."),
+pickup("bookmark","Marcapáginas","🔖","ticket",400,462,85,82,"Un marcapáginas bordado. Úsalo en el libro abierto para descubrir su clave."),
+use("book","Libro de cuentos","📖","book",566,304,138,86,"bookmark","Coloca el marcapáginas en el libro.","Las imágenes del libro confirman: amanecer, luna, estrella y corazón, de izquierda a derecha."),
+gate("Estante secreto","bookcase",822,332,128,160)],
+goals:[["catalog","Leer el catálogo"],["bookmark","Recoger el marcapáginas"],["book","Abrir el libro con el marcapáginas"]],
+hints:["Lee el catálogo de la izquierda y busca el marcapáginas sobre la alfombra.","Selecciona el marcapáginas y úsalo en el libro abierto.","Ordena los libros: Aurora, Luna, Estrella, Corazón."],
+puzzle:{type:"order",title:"Los cuatro libros",instruction:"Reordena los libros con las flechas hasta reconstruir la historia.",items:["💗 Corazón","⭐ Estrella","🌙 Luna","🌅 Aurora"],answer:["🌅 Aurora","🌙 Luna","⭐ Estrella","💗 Corazón"]}
+},
+{
+title:"El jardín de Loki y Greñas",symbol:"🐾",scene:"garden",mood:"Huellas entre margaritas",palette:["#e5ecca","#a6cc96","#6e9b74"],intro:"Los schnauzer han descubierto rincones de tierra removida. Ayúdales a buscar.",
+objects:[
+clue("map","Mapa de huellas","🗺","map",182,258,128,90,"Tres montículos esconden las huellas. La clave sigue: huella pequeña, mediana y grande."),
+makeObject("digA","Tierra junto al árbol","🐾","mound",370,400,132,75,{action:"dig",description:"¡Loki excava! Descubre una huella pequeña con el número 6."}),
+makeObject("digB","Tierra entre flores","🐾","mound",615,462,132,75,{action:"dig",description:"¡Greñas encuentra una huella grande marcada con un 2!"}),
+makeObject("digC","Tierra junto al banco","🐾","mound",744,300,132,75,{action:"dig",description:"¡Los dos juntan sus patas! La huella mediana tiene un 9."}),
+gate("Casita de las huellas","doghouse",873,446,136,128)],
+goals:[["map","Leer el mapa de huellas"],["digA","Excavar junto al árbol"],["digB","Excavar entre flores"],["digC","Excavar junto al banco"]],
+hints:["Inspecciona el mapa y toca los tres montículos. Los perros cavarán por ti.","Las huellas tienen tamaños distintos: pequeña 6, mediana 9, grande 2.","La combinación de la casita es 692."],
+puzzle:{type:"code",title:"El código de las patitas",instruction:"Introduce el número de cada huella de menor a mayor tamaño.",answer:"692",symbols:"0123456789".split("")}
+},
+{
+title:"La ciudad entre tejados",symbol:"🕸️",scene:"city",mood:"Un balanceo bajo el atardecer",palette:["#e5b8b8","#9caac6","#777a9e"],intro:"En los tejados brillan señales de una heroína arácnida. Hay una ruta de telarañas que reconstruir.",
+objects:[
+clue("route","Plano de azoteas","🗺","map",164,365,126,88,"La ruta empieza al norte, cruza al este, desciende al sur y termina al oeste."),
+pickup("spool","Carrete de hilo","🧵","spool",422,480,98,80,"Un hilo resistente y luminoso. Selecciónalo y úsalo en la telaraña rota."),
+use("web","Telaraña rota","🕸️","web",618,286,150,140,"spool","Falta hilo para reconstruir la telaraña.","El hilo une los puntos: N, E, S, O. Se encienden en ese orden."),
+gate("Baliza de la azotea","beacon",842,420,105,128)],
+goals:[["route","Examinar el plano de azoteas"],["spool","Recoger el hilo"],["web","Reparar la telaraña"]],
+hints:["En la izquierda hay un plano y en el suelo un carrete de hilo.","Selecciona el hilo y toca la telaraña rota.","Pulsa Norte → Este → Sur → Oeste en la baliza."],
+puzzle:{type:"sequence",title:"El circuito arácnido",instruction:"Toca los nodos en el orden de la ruta reconstruida.",items:["⬆ Norte","⬇ Sur","⬅ Oeste","➡ Este"],answer:["⬆ Norte","➡ Este","⬇ Sur","⬅ Oeste"]}
+},
+{
+title:"La torre de los héroes",symbol:"⚡",scene:"tower",mood:"Un equipo, un corazón",palette:["#bccbd5","#8daab6","#626f8b"],intro:"Una torre de guardianes necesita recuperar su energía. Cada símbolo representa un valor.",
+objects:[
+clue("message","Mensaje de la torre","📡","console",173,316,142,112,"La valentía abre camino, la esperanza ilumina, la unión protege. Activa solo los símbolos que representan esos tres valores."),
+pickup("battery","Núcleo de energía","🔋","gem",424,455,90,88,"El núcleo encaja en el panel apagado."),
+use("panel","Panel de guardianes","⚙️","console",606,304,148,112,"battery","El panel necesita energía.","El panel revela que rayo = valentía, estrella = esperanza y escudo = unión. Los otros símbolos son distractores."),
+gate("Cámara de los valores","vault",843,388,146,165)],
+goals:[["message","Leer la transmisión"],["battery","Recoger el núcleo de energía"],["panel","Energizar el panel"]],
+hints:["Lee la consola de la izquierda y recoge el núcleo del suelo.","Selecciona el núcleo y toca el panel central.","Enciende solamente Rayo, Estrella y Escudo. Deja los otros símbolos apagados."],
+puzzle:{type:"toggle",title:"El emblema del equipo",instruction:"Enciende los tres símbolos de los valores compartidos.",items:["⚡ Rayo","🌙 Luna","⭐ Estrella","🔥 Fuego","🛡 Escudo","💎 Diamante"],answer:["⚡ Rayo","⭐ Estrella","🛡 Escudo"]}
+},
+{
+title:"El bosque de las gemas",symbol:"💎",scene:"forest",mood:"Cristales de colores infinitos",palette:["#c9dfc6","#82ad99","#4d8278"],intro:"Los cristales reflejan pequeñas constelaciones. Una gema escondida espera ser colocada.",
+objects:[
+clue("stone","Piedra con inscripciones","🗿","stone",181,282,123,105,"Primero el color del rubí, luego el del bosque, después el del cielo y por último el del amanecer."),
+pickup("crystal","Cristal prismático","💎","gem",396,455,87,90,"Un cristal transparente, listo para el pedestal."),
+use("pedestal","Pedestal de colores","🌈","pedestal",614,315,143,145,"crystal","El pedestal tiene una cavidad vacía.","El cristal separa la luz: rojo, verde, azul y amarillo."),
+gate("Arco de las gemas","portal",836,363,136,172)],
+goals:[["stone","Leer las inscripciones"],["crystal","Recoger el cristal"],["pedestal","Colocar el cristal"]],
+hints:["Inspecciona la piedra antigua y recoge el cristal entre los helechos.","Usa el cristal seleccionado en el pedestal de colores.","El orden del arco es rojo, verde, azul, amarillo."],
+puzzle:{type:"sequence",title:"La clave cromática",instruction:"Pulsa las cuatro gemas en el orden que revela el prisma.",items:["🔵 Azul","🟣 Violeta","🟢 Verde","🟡 Amarillo","🔴 Rojo","🟠 Naranja"],answer:["🔴 Rojo","🟢 Verde","🔵 Azul","🟡 Amarillo"]}
+},
+{
+title:"La pequeña Love Fern",symbol:"🌿",scene:"fern",mood:"Cuidar lo que crece",palette:["#f5dfb9","#c6d9b3","#8db28f"],intro:"Una planta especial debe florecer. El amor crece con cuidado, paciencia y luz.",
+objects:[
+pickup("water","Agua fresca","💧","watering",155,438,100,90,"Agua para recuperar el helecho."),
+pickup("fertilizer","Fertilizante","🌱","bag",302,308,95,90,"Nutrientes suaves para la Love Fern."),
+clue("guide","Guía del jardinero","📋","sign",759,271,130,90,"Cuida el helecho en dos pasos: primero agua, después nutrientes. Sus tres etiquetas dicen agua, luz, paciencia."),
+makeObject("littleFern","Love Fern","🌿","fern",483,337,150,158,{action:"fern",description:"Primero necesita agua; después fertilizante."}),
+gate("Caja de semillas","chest",837,453,116,88)],
+goals:[["water","Recoger agua"],["fertilizer","Recoger fertilizante"],["guide","Leer la guía"],["littleFern","Cuidar la Love Fern con ambos objetos"]],
+hints:["Recoge el agua y el fertilizante, y lee la guía del jardinero.","Selecciona el agua y úsala en la Love Fern; a continuación selecciona el fertilizante y úsalo en la misma planta.","Abre la caja pulsando Agua, Luz y Paciencia en ese orden."],
+puzzle:{type:"sequence",title:"El jardín del cariño",instruction:"Recuerda las tres etiquetas de la planta.",items:["☀ Luz","🕰 Paciencia","💧 Agua","🌬 Viento"],answer:["💧 Agua","☀ Luz","🕰 Paciencia"]}
+},
+{
+title:"El universo de los recuerdos",symbol:"📷",scene:"memories",mood:"Pequeños momentos, grandes memorias",palette:["#ebd0c7","#d4b3ca","#b495c5"],intro:"Una galería guarda fotos soñadas, no imágenes reales. Reconstruye la secuencia de un día feliz.",
+objects:[
+clue("ribbon","Cinta de momentos","🎀","scroll",168,278,132,82,"El día empieza con café y palabras; luego caminamos entre flores; al caer el sol, miramos el cielo; por último, abrazos."),
+pickup("frame","Marco de recuerdo","🖼️","frame",380,470,96,90,"Un marco vacío, perfecto para las fotos dispersas."),
+use("photos","Fotos dispersas","📷","photos",595,321,138,110,"frame","Las fotos necesitan el marco.","El marco reúne cuatro recuerdos: desayuno, paseo, atardecer, abrazo."),
+gate("Álbum de memorias","album",830,421,142,110)],
+goals:[["ribbon","Leer la cinta de momentos"],["frame","Recoger el marco"],["photos","Reunir las fotos"]],
+hints:["Lee la cinta de momentos y recoge el marco vacío.","Usa el marco en las fotos dispersas del centro.","Ordena: Café, Flores, Atardecer, Abrazo."],
+puzzle:{type:"order",title:"La historia de un día",instruction:"Organiza los recuerdos en orden cronológico.",items:["🤍 Abrazo","🌇 Atardecer","☕ Café","🌷 Flores"],answer:["☕ Café","🌷 Flores","🌇 Atardecer","🤍 Abrazo"]}
+},
+{
+title:"La noche de las estrellas",symbol:"🌙",scene:"stars",mood:"Todas las estrellas nos miran",palette:["#50557e","#343d6b","#243653"],intro:"En el observatorio, tres estrellas forman una pista. Nube quiere encontrar la constelación del corazón.",
+objects:[
+clue("chart","Carta celeste","🗺","map",181,290,137,88,"La constelación del corazón se dibuja con tres puntos: izquierda arriba, centro abajo y derecha arriba."),
+pickup("lens","Lente del telescopio","🔍","lens",402,471,96,86,"Una pequeña lente que encaja en el telescopio."),
+use("scope","Telescopio","🔭","telescope",612,308,146,150,"lens","El telescopio no enfoca. Necesita su lente.","Aparecen tres puntos brillantes: 1, 5 y 3 en una cuadrícula de seis estrellas."),
+gate("Observatorio lunar","moonGate",839,394,132,166)],
+goals:[["chart","Leer la carta celeste"],["lens","Recoger la lente"],["scope","Enfocar el telescopio"]],
+hints:["Consulta la carta celeste y recoge la lente.","Selecciona la lente y úsala en el telescopio. Verás tres números de estrella.","Enciende las estrellas 1, 3 y 5; las otras deben permanecer apagadas."],
+puzzle:{type:"toggle",title:"La constelación secreta",instruction:"Enciende los tres puntos de la constelación del corazón.",items:["☆ 1","☆ 2","☆ 3","☆ 4","☆ 5","☆ 6"],answer:["☆ 1","☆ 3","☆ 5"]}
+},
+{
+title:"Nuestro universo",symbol:"💗",scene:"universe",mood:"Una última puerta, infinitas historias",palette:["#f0bdcb","#b5a8da","#737ea9"],intro:"Las nueve cartas abrieron un sendero. Ahora quedan tres símbolos y el último secreto.",
+objects:[
+clue("memory","Recuerdos de la aventura","💌","album",170,296,138,106,"El viaje comenzó con una flor; encontró amigos de cuatro patas; terminó mirando las estrellas. El corazón lo reúne todo."),
+pickup("heart","Llave del corazón","🗝️","key",408,467,102,90,"Una llave dorada con forma de corazón."),
+use("finalDoor","Puerta del amor","💗","portal",593,307,150,170,"heart","La puerta necesita la llave del corazón.","Las cuatro marcas brillan: flor, huella, estrella y corazón."),
+gate("Cofre de la décima carta","chest",839,441,128,97)],
+goals:[["memory","Recordar las pistas de las nueve cartas"],["heart","Encontrar la llave del corazón"],["finalDoor","Abrir la puerta del amor"]],
+hints:["Lee los recuerdos de la aventura y recoge la llave del corazón.","Usa la llave en la puerta del amor.","La secuencia final es Flor, Huella, Estrella y Corazón."],
+puzzle:{type:"sequence",title:"El último secreto",instruction:"Une los cuatro símbolos que cuentan vuestra aventura.",items:["🌸 Flor","⭐ Estrella","💗 Corazón","🐾 Huella","🌙 Luna","⚡ Rayo"],answer:["🌸 Flor","🐾 Huella","⭐ Estrella","💗 Corazón"]}
+}
+];
+// GUARDADO: las claves y los identificadores se validan al restaurar para no bloquear una partida.
+function freshLevel(){return {found:[],bag:[],notes:[],fernStage:0,hint:0};}
+function freshSave(){return {version:1,level:0,completed:[],muted:true,volume:.55,started:false,levels:LEVELS.map(freshLevel)};}
+function loadSave(){
+  const base=freshSave();try{
+    const raw=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!raw||raw.version!==1)return base;
+    const completed=Array.isArray(raw.completed)?raw.completed:[];for(let i=0;i<10&&completed.includes(i);i++)base.completed.push(i);
+    base.level=Number.isInteger(raw.level)?clamp(raw.level,0,Math.min(9,base.completed.length)):Math.min(9,base.completed.length);
+    base.muted=typeof raw.muted==="boolean"?raw.muted:true;base.volume=typeof raw.volume==="number"&&Number.isFinite(raw.volume)?clamp(raw.volume,0,1):.55;base.started=raw.started===true;
+    base.levels=LEVELS.map((level,i)=>{
+      const saved=raw.levels?.[i];if(!saved||typeof saved!=="object")return freshLevel();
+      const ids=level.objects.filter(o=>o.action!=="gate").map(o=>o.id);
+      const pickups=level.objects.filter(o=>o.action==="pickup").map(o=>o.id);
+      const found=Array.isArray(saved.found)?[...new Set(saved.found.filter(v=>ids.includes(v)))]:[];
+      const fernStage=i===6&&Number.isInteger(saved.fernStage)?clamp(saved.fernStage,0,2):0;
+      const consumed=new Set(level.objects.filter(o=>o.action==="use"&&found.includes(o.id)).map(o=>o.item));
+      if(i===6){if(fernStage>=1)consumed.add("water");if(fernStage>=2)consumed.add("fertilizer");}
+      const bag=pickups.filter(v=>found.includes(v)&&!consumed.has(v));
+      const notes=Array.isArray(saved.notes)?saved.notes.filter(n=>n&&typeof n.title==="string"&&typeof n.text==="string").slice(0,25).map(n=>({title:n.title.slice(0,100),text:n.text.slice(0,600)})):[];
+      return {found,bag,notes,fernStage,hint:Number.isInteger(saved.hint)?clamp(saved.hint,0,3):0};
+    });
+    return base;
+  }catch{return base;}
+}
+let state=loadSave(), selected=null, modalOpen=false, modalKind="", previousFocus=null, hovered=null, pending=null, target=null, toastTimer=0, lastTime=0, t=0, jump=0, digFlash=0, lastBubble="", bubbleTime=0;
+let player={x:490,y:540,dir:1,step:0,walking:false}, loki={x:425,y:564,dir:1}, grenas={x:550,y:575,dir:1};
+const keys=new Set(), joystick={x:0,y:0,id:null};
+const level=()=>LEVELS[state.level], current=()=>state.levels[state.level], hasFound=id=>current().found.includes(id);
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));$("savedStatus").textContent="✓ Guardado";}catch{$("savedStatus").textContent="⚠ Guardado no disponible";}}
+function addFound(id){if(!hasFound(id))current().found.push(id);}
+function note(title,text){if(!current().notes.some(n=>n.title===title&&n.text===text))current().notes.push({title,text});}
+function speak(name,text,icon="🐾"){$("speakerName").textContent=name;$("speakerText").textContent=text;$("speakerIcon").textContent=icon;}
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2800);}
+function isCompleted(){return state.completed.includes(state.level);}
+function ready(){return level().goals.every(([id])=>hasFound(id));}
+function visibleObjects(){return level().objects.filter(o=>o.action!=="pickup"||!hasFound(o.id));}
+function updateUI(){
+  const l=level(), s=current();$("chapterNumber").textContent="Capítulo "+String(state.level+1).padStart(2,"0")+" · 10";
+  $("chapterTitle").textContent=l.title;$("progressText").textContent=state.completed.length+" de 10";
+  $("albumCount").textContent=state.completed.length+"/10";$("progressFill").style.width=state.completed.length*10+"%";
+  document.querySelector(".progress-track").setAttribute("aria-valuenow",state.completed.length);
+  $("audioButton").textContent=state.muted?"🔇 Audio":"🔊 Audio";
+  applyChapterTheme();updateMusicLabel();
+  $("goalIntro").textContent=isCompleted()?"Capítulo resuelto. Puedes releer la carta.":ready()?"¡Todo listo! Busca el cierre del capítulo.":"Descubre las pistas y resuelve el reto.";
+  const chap=$("chapters");chap.replaceChildren();
+  LEVELS.forEach((item,i)=>{const b=document.createElement("button");b.className="chapter-dot"+(i===state.level?" current":"")+(state.completed.includes(i)?" done":"");b.textContent=state.completed.includes(i)?"✓":String(i+1).padStart(2,"0");b.title=item.title;b.setAttribute("aria-label","Capítulo "+(i+1)+": "+item.title);b.disabled=i>state.completed.length;b.onclick=()=>goLevel(i);chap.append(b);});
+  const goals=$("goals");goals.replaceChildren();l.goals.forEach(([id,label])=>{
+    const d=document.createElement("div");d.className="goal"+(hasFound(id)?" done":"");
+    const mark=document.createElement("span");mark.className="check";mark.textContent=hasFound(id)?"✓":"·";
+    const words=document.createElement("span");words.textContent=label;d.append(mark,words);goals.append(d);
+  });
+  const finale=document.createElement("div");finale.className="goal"+(isCompleted()?" done":"");const check=document.createElement("span");check.className="check";check.textContent=isCompleted()?"✓":"·";const label=document.createElement("span");label.textContent="Resolver "+l.puzzle.title.toLowerCase();finale.append(check,label);goals.append(finale);
+  if(selected&&!s.bag.includes(selected))selected=null;$("inventoryCount").textContent=s.bag.length+" objeto"+(s.bag.length===1?"":"s");
+  const inv=$("inventory");inv.replaceChildren();for(const id of s.bag){const obj=l.objects.find(o=>o.id===id);if(!obj)continue;const b=document.createElement("button");b.className="slot item"+(selected===id?" selected":"");b.setAttribute("aria-pressed",String(selected===id));const emoji=document.createElement("span");emoji.className="emoji";emoji.textContent=obj.icon;const text=document.createElement("span");text.textContent=obj.name;b.append(emoji,text);b.onclick=()=>{selected=selected===id?null:id;updateUI();if(selected)toast("Seleccionaste "+obj.name+". Toca el objeto donde encaja.");};inv.append(b);}
+  for(let i=s.bag.length;i<3;i++){const e=document.createElement("div");e.className="slot empty";e.textContent="·";e.setAttribute("aria-hidden","true");inv.append(e);}
+  $("inventoryHelp").textContent=selected?"Seleccionado: "+l.objects.find(o=>o.id===selected).name+". Toca su destino.":"Recoge objetos y selecciónalos para usarlos.";
+  const notes=$("notes");notes.replaceChildren();if(!s.notes.length){const p=document.createElement("p");p.textContent="Tus descubrimientos aparecerán aquí.";notes.append(p);}else s.notes.forEach(n=>{const d=document.createElement("div");d.className="note";const strong=document.createElement("strong");strong.textContent=n.title;d.append(strong,document.createTextNode(n.text));notes.append(d);});
+  save();
+}
+function goLevel(i){if(!Number.isInteger(i)||i<0||i>9||i>state.completed.length)return;const changed=i!==state.level;closeModal();state.level=i;selected=null;pending=null;target=null;hovered=null;player={x:490,y:545,dir:1,step:0,walking:false};loki={x:425,y:564,dir:1};grenas={x:552,y:568,dir:1};jump=0;bubbleTime=0;keys.clear();resetJoystick();updateUI();speak("Nube",level().intro);rebuildBackdrop();if(changed||musicLevel!==i)changeMusic();canvas.focus({preventScroll:true});}
+function resetJoystick(){joystick.x=0;joystick.y=0;joystick.id=null;$("knob").style.transform="translate(0,0)";}
+function remember(o,description){note(o.name,description);speak("Nube",description);updateUI();}
+function consume(id){current().bag=current().bag.filter(v=>v!==id);selected=null;}
+function interact(o){
+  if(!o||modalOpen)return;
+  pending=null;target=null;player.walking=false;
+  if(o.action==="pickup"){if(hasFound(o.id))return;addFound(o.id);current().bag.push(o.id);selected=o.id;remember(o,o.description);playSound("pickup");toast("Recogiste "+o.name+" · seleccionado");return;}
+  if(o.action==="clue"){addFound(o.id);remember(o,o.description);openInspect(o.icon,o.name,o.description);playSound("tap");return;}
+  if(o.action==="dig"){if(!hasFound(o.id)){addFound(o.id);digFlash=1;lastBubble="¡Encontramos algo!";bubbleTime=3;playSound("pickup");}remember(o,o.description);openInspect("🐾",o.name,o.description);return;}
+  if(o.action==="use"){
+    if(hasFound(o.id)){openInspect(o.icon,o.name,o.doneDescription);return;}
+    if(selected!==o.item||!current().bag.includes(o.item)){speak("Nube",o.description);toast(o.description);return;}
+    consume(o.item);addFound(o.id);jump=.6;playSound("pickup");remember(o,o.doneDescription);openInspect(o.icon,o.name,o.doneDescription);return;
+  }
+  if(o.action==="fern"){
+    const s=current();
+    if(hasFound(o.id)){openInspect(o.icon,o.name,"La Love Fern está radiante. Sus etiquetas: agua, luz y paciencia.");return;}
+    const needed=s.fernStage===0?"water":"fertilizer";
+    if(selected!==needed||!s.bag.includes(needed)){const msg=s.fernStage===0?"Selecciona el agua primero.":"Ahora selecciona el fertilizante.";speak("Nube",msg);toast(msg);return;}
+    consume(needed);s.fernStage++;if(s.fernStage===1){remember(o,"El helecho recupera color. ¡Ahora necesita fertilizante!");playSound("pickup");toast("¡Agua aplicada!");}
+    else{addFound(o.id);jump=.6;playSound("pickup");remember(o,"¡Floreció! Sus tres etiquetas son Agua, Luz y Paciencia.");openInspect("🌿",o.name,"La Love Fern sonríe: agua, luz y paciencia. ¡La caja de semillas se puede abrir!");}
+    return;
+  }
+  if(o.action==="gate"){
+    if(isCompleted()){openLetter(state.level,true);return;}
+    if(!ready()){const missing=level().goals.filter(([id])=>!hasFound(id)).map(([,title])=>"• "+title).join("\n");openInspect("🔒",o.name,"Antes de abrirlo necesitas completar estas misiones:\n"+missing);return;}
+    openPuzzle();playSound("tap");
+  }
+}
+function nearest(){return visibleObjects().map(o=>({o,d:Math.hypot(o.x-player.x,o.y+o.h*.33-player.y)})).filter(a=>a.d<110).sort((a,b)=>a.d-b.d)[0]?.o||null;}
+function moveTo(o){if(!o||modalOpen)return;keys.clear();resetJoystick();pending=o;target={x:clamp(o.x,55,945),y:clamp(o.y+o.h*.48+25,205,591)};if(distance(player,target)<17)interact(o);}
+function act(){if(modalOpen)return;const o=nearest();if(o)moveTo(o);else toast("Acércate a un objeto o toca uno directamente.");}
+// MÚSICA POR CAPÍTULO — coloca aquí los audios autorizados cuando estén disponibles.
+const MUSICAS_PERSONALIZADAS={
+  1:{titulo:"",src:""}, 2:{titulo:"",src:""}, 3:{titulo:"",src:""},
+  4:{titulo:"",src:""}, 5:{titulo:"",src:""}, 6:{titulo:"",src:""},
+  7:{titulo:"",src:""}, 8:{titulo:"",src:""}, 9:{titulo:"",src:""},10:{titulo:"",src:""}
+};
+// Diez temas instrumentales originales de transición, independientes entre sí.
+// notas MIDI: 0 = silencio; cada barra es una frase de ocho pulsos.
+const MUSICAS_PROVISIONALES=[
+ {titulo:"Pétalos al amanecer",tempo:92,voice:"piano",melody:[72,76,79,81,79,76,74,0,74,77,81,84,81,77,76,0,76,79,83,84,83,79,77,76,74,77,81,79,76,74,72,0],chords:[[48,55,64],[50,57,65],[52,59,67],[43,55,62]]},
+ {titulo:"Entre páginas",tempo:76,voice:"harp",melody:[67,71,74,79,78,74,71,0,69,72,76,81,79,76,72,0,66,69,74,78,76,74,71,69,67,71,74,76,74,71,67,0],chords:[[43,55,59],[45,57,60],[50,57,66],[43,55,62]]},
+ {titulo:"Huellitas de sol",tempo:116,voice:"pluck",melody:[67,69,72,74,72,69,67,0,69,72,76,79,76,72,69,0,65,69,72,74,76,74,72,69,67,72,76,74,72,69,67,0],chords:[[48,55,60],[53,60,65],[50,57,65],[43,55,62]]},
+ {titulo:"Tejados al atardecer",tempo:104,voice:"synth",melody:[69,72,76,79,76,74,72,0,67,71,74,76,74,71,69,0,65,69,72,76,79,76,72,69,67,71,74,79,76,74,72,0],chords:[[45,52,60],[43,55,59],[41,53,60],[43,55,62]]},
+ {titulo:"El poder de estar juntos",tempo:110,voice:"brass",melody:[62,69,74,76,78,76,74,0,64,71,76,79,81,79,76,0,67,74,79,81,83,81,79,76,69,76,81,83,81,78,74,0],chords:[[38,50,57],[40,52,59],[43,55,62],[45,57,64]]},
+ {titulo:"Cristales de luz",tempo:82,voice:"bell",melody:[74,81,86,84,81,78,74,0,76,83,88,86,83,79,76,0,72,79,84,86,84,79,76,72,74,81,86,88,86,81,74,0],chords:[[50,57,66],[52,59,67],[48,55,64],[50,57,69]]},
+ {titulo:"La planta que florece",tempo:88,voice:"piano",melody:[65,69,72,77,76,72,69,0,67,70,74,79,77,74,70,0,69,72,76,81,79,76,72,69,67,70,74,76,72,69,65,0],chords:[[41,53,57],[43,55,58],[45,57,60],[48,55,64]]},
+ {titulo:"Fotografías de un día bonito",tempo:74,voice:"harp",melody:[69,72,76,79,77,76,72,0,67,71,74,77,76,74,71,0,65,69,72,76,79,76,72,69,67,72,76,79,76,72,69,0],chords:[[45,57,60],[43,55,59],[41,53,60],[48,55,64]]},
+ {titulo:"A la luz de las estrellas",tempo:68,voice:"bell",melody:[71,74,78,83,81,78,74,0,69,73,76,81,79,76,73,0,67,71,74,79,78,74,71,67,69,74,78,81,78,74,71,0],chords:[[47,54,62],[45,52,61],[43,55,59],[50,57,66]]},
+ {titulo:"Nuestro infinito",tempo:84,voice:"piano",melody:[72,76,79,84,83,79,76,0,74,77,81,86,84,81,77,0,76,79,83,88,86,83,79,76,74,79,84,88,86,84,79,72],chords:[[48,55,64],[50,57,65],[52,59,67],[43,55,62]]}
+];
+const THEMES=[
+ ["#b93666","#fce6eb","#f7bacd","#873052"],["#98532e","#fff0d9","#f2ca9c","#66381f"],["#367e55","#e4f4d8","#b4dfa3","#255f41"],["#a64a7e","#f8e3ee","#d9bbea","#63376b"],["#286d87","#dcf3f5","#b4dae3","#23566d"],
+ ["#2c8c7c","#dcf8e3","#b3e7d0","#225c60"],["#64842f","#eff5cf","#e3e9a7","#496124"],["#b14d87","#fbe1f1","#e6b6dc","#773458"],["#5663a7","#e9e9fa","#c0c9f2","#393c83"],["#aa477e","#fce1ef","#e4b4da","#77376e"]
+];
+function applyChapterTheme(){const vals=THEMES[state.level],style=document.documentElement?.style;if(!style)return;["--chapter-accent","--chapter-soft","--chapter-wash","--chapter-deep"].forEach((key,i)=>style.setProperty(key,vals[i]));}
+let audioContext=null,musicTimer=null,musicStep=0,musicLevel=-1,mediaAudio=null,musicBus=null,fxBus=null,musicGeneration=0,mediaFailed=false;
+function trackTitle(){const custom=MUSICAS_PERSONALIZADAS[state.level+1];return custom.src&&!mediaFailed?(custom.titulo||"Música personalizada"):MUSICAS_PROVISIONALES[state.level].titulo;}
+function updateMusicLabel(){$("musicTrackName").textContent=(state.muted?"Silenciado · ":"En este capítulo · ")+trackTitle();}
+function getAudio(){if(state.muted)return null;try{if(!audioContext){audioContext=new (window.AudioContext||window.webkitAudioContext)();fxBus=audioContext.createGain();fxBus.connect(audioContext.destination);}if(!musicBus){musicBus=audioContext.createGain();musicBus.connect(audioContext.destination);}musicBus.gain.value=state.volume;fxBus.gain.value=Math.min(1,state.volume*1.35);if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});return audioContext;}catch{return null;}}
+const midi=n=>440*2**((n-69)/12);
+function tone(freq,duration,volume,type="sine",delay=0,bus=null,attack=.035){
+ const a=getAudio();if(!a||!Number.isFinite(freq)||freq<=0)return;const time=a.currentTime+delay,osc=a.createOscillator(),gain=a.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,time);gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),time+Math.min(attack,duration*.4));gain.gain.exponentialRampToValueAtTime(.0001,time+duration);osc.connect(gain);gain.connect(bus||fxBus);osc.start(time);osc.stop(time+duration+.04);osc.onended=()=>{try{gain.disconnect();osc.disconnect();}catch{}};
+}
+function instrument(n,duration,voice,volume=0.036,delay=0){if(!n)return;const f=midi(n),bus=musicBus;
+ if(voice==="piano"){tone(f,duration,volume,"triangle",delay,bus,.012);tone(f*2,duration*.45,volume*.17,"sine",delay,bus,.006);}
+ else if(voice==="harp"){tone(f,duration*.9,volume,"sine",delay,bus,.012);tone(f*2,duration*.45,volume*.22,"triangle",delay,bus,.007);}
+ else if(voice==="pluck"){tone(f,duration*.55,volume,"triangle",delay,bus,.009);tone(f*2,duration*.23,volume*.19,"sine",delay,bus,.005);}
+ else if(voice==="synth"){tone(f,duration,volume,"sine",delay,bus,.075);tone(f*2,duration*.7,volume*.14,"triangle",delay,bus,.09);}
+ else if(voice==="brass"){tone(f,duration,volume,"triangle",delay,bus,.08);tone(f/2,duration*.9,volume*.17,"sine",delay,bus,.06);}
+ else{tone(f,duration*1.4,volume,"sine",delay,bus,.025);tone(f*2.01,duration*.48,volume*.22,"sine",delay,bus,.01);}
+}
+function musicPulse(){
+ if(document.hidden||state.muted||musicLevel!==state.level)return;const p=MUSICAS_PROVISIONALES[state.level],beat=60/p.tempo/2,step=musicStep++;
+ if(!getAudio())return;const note=p.melody[step%p.melody.length],chord=p.chords[Math.floor(step/8)%p.chords.length];
+ instrument(note,beat*1.68,p.voice,.045);if(step%2===0)instrument(chord[(step/2)%3],beat*2.6,"harp",.024,.04);if(step%8===0){tone(midi(chord[0]-12),beat*7.2,.018,"sine",0,musicBus,.13);tone(midi(chord[1]),beat*6.8,.009,"sine",.09,musicBus,.19);}
+}
+function stopMusic(){musicGeneration++;clearInterval(musicTimer);musicTimer=null;if(musicBus&&audioContext){const old=musicBus;musicBus=null;try{old.gain.cancelScheduledValues(audioContext.currentTime);old.gain.setValueAtTime(old.gain.value,audioContext.currentTime);old.gain.linearRampToValueAtTime(0,audioContext.currentTime+.18);setTimeout(()=>{try{old.disconnect();}catch{}},240);}catch{try{old.disconnect();}catch{}}}if(mediaAudio){mediaAudio.pause();mediaAudio.removeAttribute("src");mediaAudio.load();mediaAudio=null;}musicLevel=-1;}
+function startSynth(){if(state.muted||musicTimer)return;const p=MUSICAS_PROVISIONALES[state.level];musicLevel=state.level;musicStep=0;getAudio();musicPulse();musicTimer=setInterval(musicPulse,60/p.tempo/2*1000);updateMusicLabel();}
+function startMusic(){if(state.muted||musicLevel===state.level)return;const custom=MUSICAS_PERSONALIZADAS[state.level+1];mediaFailed=false;getAudio();
+ if(custom.src&&typeof Audio==="function"){const generation=++musicGeneration,m=new Audio();mediaAudio=m;musicLevel=state.level;m.loop=true;m.preload="auto";m.volume=state.volume;m.src=custom.src;
+ const fallback=()=>{if(generation!==musicGeneration||state.muted||mediaAudio!==m)return;m.pause();mediaAudio=null;musicLevel=-1;mediaFailed=true;startSynth();};
+ m.addEventListener("error",fallback,{once:true});m.play().catch(fallback);updateMusicLabel();
+ }else startSynth();
+}
+function changeMusic(){stopMusic();mediaFailed=false;if(!state.muted)startMusic();updateMusicLabel();}
+function toggleAudio(){state.muted=!state.muted;if(state.muted){stopMusic();if(audioContext?.state==="running")audioContext.suspend().catch(()=>{});}else{startMusic();playSound("pickup");}updateUI();}
+function setVolume(value){state.volume=clamp(Number(value),0,1);if(mediaAudio)mediaAudio.volume=state.volume;if(musicBus)musicBus.gain.value=state.volume;if(fxBus)fxBus.gain.value=Math.min(1,state.volume*1.35);save();}
+function playSound(kind){if(state.muted)return;getAudio();if(kind==="win"){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.42,.055,"sine",i*.11));}else if(kind==="pickup"){tone(659.25,.25,.045,"sine");tone(880,.34,.035,"sine",.11);}else if(kind==="wrong"){tone(220,.24,.038,"triangle");}else tone(440,.16,.022);}
+function openMusicSettings(){const d=openModal("music","Música del capítulo","Tu banda sonora","🎵");d.append(el("p","",trackTitle()+(MUSICAS_PERSONALIZADAS[state.level+1].src&&!mediaFailed?" · canción personalizada":" · tema provisional original")));const box=el("div","audio-volume"),lab=el("label","","Volumen");const value=el("strong","",Math.round(state.volume*100)+"%"),slider=document.createElement("input");slider.type="range";slider.min="0";slider.max="100";slider.value=String(Math.round(state.volume*100));slider.setAttribute("aria-label","Volumen de audio");slider.oninput=()=>{setVolume(Number(slider.value)/100);value.textContent=slider.value+"%";};lab.append(value);box.append(lab,slider);d.append(box);const b=button(state.muted?"Activar música":"Silenciar música",()=>{toggleAudio();b.textContent=state.muted?"Activar música":"Silenciar música";});modalActions(d,b,button("Listo",closeModal,"primary"));}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(mediaAudio)mediaAudio.pause();}else if(!state.muted){if(mediaAudio)mediaAudio.play().catch(()=>{});else startMusic();}});
+// Pintura de escenarios con geometrías orgánicas, capa de papel, colores y efectos de luz.
+const backdrop=document.createElement("canvas");backdrop.width=WIDTH;backdrop.height=HEIGHT;
+let paint=ctx,artMode="flat";
+function fill(c){paint.fillStyle=c;}function stroke(c,w=1){paint.strokeStyle=c;paint.lineWidth=w;}
+function rgb(hex){if(typeof hex!=="string"||!/^#[0-9a-f]{6}$/i.test(hex))return null;return [parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];}
+function mix(c,other,amount){const a=rgb(c),b=rgb(other);if(!a||!b)return c;return "#"+a.map((v,i)=>Math.round(v+(b[i]-v)*amount).toString(16).padStart(2,"0")).join("");}
+function material(x,y,w,h,c,strength=1){if(artMode==="flat"||!rgb(c)||Math.min(w,h)<4)return c;
+ const g=paint.createLinearGradient(x-w*.12,y,x+w*.16,y+h);
+ const k=artMode==="prop"?strength:strength*.68;g.addColorStop(0,mix(c,"#fff0d8",.30*k));g.addColorStop(.34,mix(c,"#fff9e9",.13*k));g.addColorStop(.59,c);g.addColorStop(1,mix(c,"#302841",.32*k));return g;
+}
+function surface(c,x,y,w,h){fill(material(x,y,w,h,c));}
+function detailLight(points,c="#fff7df8f",w=1.4){line(points,c,w);}
+function shadeEllipse(x,y,rx,ry,c){const g=paint.createRadialGradient(x-rx*.25,y-ry*.35,Math.max(.1,rx*.06),x,y,Math.max(rx,ry));g.addColorStop(0,mix(c,"#fff6df",.35));g.addColorStop(.5,c);g.addColorStop(1,mix(c,"#3a2d50",.45));ellipse(x,y,rx,ry,g);}
+
+function ellipse(x,y,rx,ry,c,angle=0){const outline=typeof angle==="string"?angle:null;const rotation=typeof angle==="number"?angle:0;paint.beginPath();paint.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),rotation,0,Math.PI*2);surface(c,x-rx,y-ry,rx*2,ry*2);paint.fill();if(outline){stroke(outline,1.5);paint.stroke();}}
+function rounded(x,y,w,h,r,c,outline=null,lw=2){paint.beginPath();paint.roundRect(x,y,w,h,Math.min(r,w/2,h/2));surface(c,x,y,w,h);paint.fill();if(outline){stroke(outline,lw);paint.stroke();}}
+function line(points,c,w=2,closed=false){paint.beginPath();points.forEach(([x,y],i)=>i?paint.lineTo(x,y):paint.moveTo(x,y));if(closed)paint.closePath();stroke(c,w);paint.lineJoin="round";paint.lineCap="round";paint.stroke();}
+function poly(points,c,outline=null,w=2){paint.beginPath();points.forEach(([x,y],i)=>i?paint.lineTo(x,y):paint.moveTo(x,y));paint.closePath();const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);surface(c,Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));paint.fill();if(outline){stroke(outline,w);paint.lineJoin="round";paint.stroke();}}
+function label(x,y,text,size=14,color="#554856",align="center",weight=600){paint.font=weight+" "+size+"px system-ui, sans-serif";paint.textAlign=align;paint.textBaseline="middle";fill(color);paint.fillText(text,x,y);}
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
+function wash(x,y,r,c){const g=paint.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,"transparent");fill(g);paint.fillRect(x-r,y-r,r*2,r*2);}
+function star(x,y,r,c){const pts=[];for(let n=0;n<10;n++){const a=n*Math.PI/5-Math.PI/2;const k=n%2?r*.38:r;pts.push([x+Math.cos(a)*k,y+Math.sin(a)*k]);}poly(pts,c);}
+function heart(x,y,r,c){paint.beginPath();paint.moveTo(x,y+r*.8);paint.bezierCurveTo(x-r*1.35,y-r*.02,x-r,y-r*1.1,x,y-r*.48);paint.bezierCurveTo(x+r,y-r*1.1,x+r*1.35,y-r*.02,x,y+r*.8);fill(c);paint.fill();}
+function leaf(x,y,length,width,angle,color){paint.save();paint.translate(x,y);paint.rotate(angle);paint.beginPath();paint.moveTo(0,0);paint.bezierCurveTo(length*.25,-width,length*.7,-width,length,0);paint.bezierCurveTo(length*.72,width*.75,length*.25,width,0,0);surface(color,0,-width,length,width*2);paint.fill();line([[1,0],[length*.8,0]],"#fff7c53b",.8);paint.restore();}
+function flower(x,y,r,c,stem=true,leaves="#3f925f"){
+ if(stem){line([[x,y+5],[x-3,y+r*2],[x+2,y+r*3.4]],leaves,Math.max(1.3,r*.2));leaf(x-1,y+r*1.6,r*1.6,r*.34,-2.85,leaves);leaf(x,y+r*2.4,r*1.5,r*.34,-.48,mix(leaves,"#b1cd69",.27));}
+ const dark=mix(c,"#9b3a63",.27),light=mix(c,"#fff8e4",.45);
+ for(let i=0;i<9;i++){const a=i*Math.PI*2/9;ellipse(x+Math.cos(a)*r*.66,y+Math.sin(a)*r*.66,r*.59,r*.42,dark,a);}
+ for(let i=0;i<8;i++){const a=i*Math.PI/4+.2;ellipse(x+Math.cos(a)*r*.56,y+Math.sin(a)*r*.56,r*.59,r*.37,c,a);}
+ for(let i=0;i<6;i++){const a=i*Math.PI/3-.35;ellipse(x+Math.cos(a)*r*.31,y+Math.sin(a)*r*.31,r*.39,r*.26,light,a);}
+ ellipse(x,y,r*.23,r*.23,"#d99b52");for(let i=0;i<5;i++){const a=i*1.256;ellipse(x+Math.cos(a)*r*.16,y+Math.sin(a)*r*.16,r*.065,r*.065,"#fff3b0");}
+}
+function peony(x,y,r,c,stemColor){line([[x,y],[x-2,y+r*1.8],[x+2,y+r*3.2]],stemColor,2.4);leaf(x,y+r*1.2,r*1.4,r*.32,-2.6,stemColor);leaf(x,y+r*2.1,r*1.3,r*.3,-.55,stemColor);
+ for(let layer=0;layer<4;layer++){const count=12-layer*2,rr=r*(.79-layer*.18),col=layer===0?mix(c,"#782d53",.23):layer===1?c:mix(c,"#fff7ee",layer*.17);
+  for(let i=0;i<count;i++){const a=i*Math.PI*2/count+layer*.36;const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr*.84;ellipse(px,py,r*(.52-layer*.07),r*(.36-layer*.035),col,a);}}
+ ellipse(x,y,r*.13,r*.1,mix(c,"#cf9a53",.5));
+}
+function plant(x,y,s=1,color="#3e965e"){paint.save();paint.translate(x,y);paint.scale(s,s);
+ for(let i=0;i<7;i++){const a=-Math.PI/2+(i-3)*.28,ex=Math.cos(a)*(40-i%2*5),ey=Math.sin(a)*(55-i%2*3);line([[0,0],[ex,ey]],mix(color,"#4d683f",.18),2.7);
+  for(let j=1;j<=4;j++){const k=j/5,xx=ex*k,yy=ey*k,l=14*(1-k*.45);leaf(xx,yy,l,4.5,a-.9,mix(color,"#a6cd62",j*.07));leaf(xx,yy,l,4.5,a+.9,color);}
+  leaf(ex*.9,ey*.9,13,4,a,mix(color,"#c6d780",.2));}
+ paint.restore();}
+function shrub(x,y,s=1,colors=["#3a865c","#82b65b","#4e9d65"]){paint.save();paint.translate(x,y);paint.scale(s,s);ellipse(0,15,66,16,"#254f4333");
+ for(let layer=0;layer<3;layer++)for(let i=0;i<12;i++){const a=i*2.399+layer*.7,rad=52-layer*12;const xx=Math.cos(a)*rad,yy=-18+Math.sin(a)*(25-layer*6)-layer*9;ellipse(xx,yy,21-layer*4,17-layer*3,colors[(i+layer)%colors.length]);}
+ for(let i=0;i<24;i++){const a=i*2.399;leaf(Math.cos(a)*47,-20+Math.sin(a)*26,10,3.7,a,colors[i%colors.length]);}paint.restore();}
+function tree(x,y,s=1,colors=["#4c9471","#8abc65","#6aa879"]){paint.save();paint.translate(x,y);paint.scale(s,s);ellipse(0,43,55,12,"#3b573433");poly([[-17,42],[-9,-93],[8,-95],[17,42]],"#986650");line([[0,0],[-36,-60],[0,-35],[35,-75]],"#84573e",6);for(let i=0;i<4;i++)line([[-9+i*4,40],[-6+i*3,-60]],"#68493a66",1.5);
+ for(let layer=0;layer<3;layer++)for(let i=0;i<13;i++){const a=i*2.399+layer*.6;ellipse(Math.cos(a)*(56-layer*11),-86-layer*11+Math.sin(a)*(43-layer*6),35-layer*4,29-layer*3,colors[(i+layer)%3]);}
+ for(let i=0;i<25;i++){const a=i*2.399;leaf(Math.cos(a)*61,-100+Math.sin(a)*46,12,4,a,mix(colors[i%3],"#d6e6a5",.16));}paint.restore();}
+function fieldFlowers(y0,count,seed,colors){const r=rng(seed);for(let i=0;i<count;i++){const x=20+r()*960,y=y0+r()*(HEIGHT-y0-12),s=3+r()*5;flower(x,y,s,colors[i%colors.length],true,"#718c6c66");}}
+function horizon(c1,c2,c3){let g=paint.createLinearGradient(0,0,0,HEIGHT);g.addColorStop(0,c1);g.addColorStop(.56,c2);g.addColorStop(1,c3);fill(g);paint.fillRect(0,0,WIDTH,HEIGHT);}
+function floorTiles(y=330,c="#e9d4b8"){const g=paint.createLinearGradient(0,y,0,640);g.addColorStop(0,mix(c,"#615360",.16));g.addColorStop(.56,c);g.addColorStop(1,mix(c,"#fff6d9",.31));poly([[0,y],[1000,y],[1000,640],[0,640]],g);for(let i=-6;i<13;i++)line([[500+(i-3)*45,y],[500+(i-3)*170,640]],"#977d7034",2);for(const yy of [y+18,y+42,y+77,y+122,y+180,y+250])line([[0,yy],[1000,yy]],"#977d702b",2);}
+function stonePath(){paint.beginPath();paint.moveTo(397,640);paint.bezierCurveTo(290,520,630,445,520,296);paint.lineTo(585,294);paint.bezierCurveTo(715,450,491,513,641,640);paint.closePath();fill("#f4e4c994");paint.fill();stroke("#cab99b55",2);paint.stroke();}
+function cloud(x,y,s=1,c="#fff9ed99"){ellipse(x,y,60*s,17*s,c);ellipse(x-20*s,y-13*s,33*s,21*s,c);ellipse(x+20*s,y-9*s,45*s,20*s,c);}
+function arch(x,y,w,h,c,d=6){paint.beginPath();paint.moveTo(x,y+h);paint.lineTo(x,y+w*.5);paint.quadraticCurveTo(x,y,x+w/2,y);paint.quadraticCurveTo(x+w,y,x+w,y+w*.5);paint.lineTo(x+w,y+h);stroke(c,d);paint.stroke();}
+function windowFrame(x,y,w,h){const g=paint.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,"#f9f8d49a");g.addColorStop(.48,"#bce7d32d");g.addColorStop(1,"#74c1b641");rounded(x,y,w,h,6,g,"#ad9f845a",2);poly([[x+9,y+12],[x+w*.22,y+12],[x+w*.72,y+h-9],[x+w*.53,y+h-9]],"#ffffff2d");line([[x+w/2,y],[x+w/2,y+h]],"#e8e5cdba",5);line([[x,y+h*.55],[x+w,y+h*.55]],"#fff3dca9",5);line([[x+4,y+4],[x+w-4,y+4]],"#fffef0c0",2);}
+function vine(x,y,length,seed,color="#3c8d62",flowers=["#e65f95","#f8b0c5"]){const r=rng(seed);let last=[x,y];for(let i=1;i<length/11;i++){const xx=x+Math.sin(i*.49+seed)*12,yy=y+i*11;line([last,[xx,yy]],mix(color,"#2f6d47",.22),2.5);leaf(xx,yy,12+r()*9,5,i%2?-2.8:-.36,color);if(i%4===1)flower(xx+(i%2?-7:8),yy,5+r()*3,flowers[i%flowers.length],false);last=[xx,yy];}}
+
+function sceneGreenhouse(){
+ horizon("#ffe7ba","#b4dfbb","#76b58c");wash(500,130,350,"#fff4c4c5");cloud(240,105,1.7);cloud(760,77,1.2);
+ for(let i=0;i<8;i++){const x=42+i*133;windowFrame(x,40,120,260);}
+ for(const x of [25,168,833,975])vine(x,0,105+(x%3)*22,x,"#438a60");
+ poly([[0,0],[500,10],[1000,0],[1000,40],[500,90],[0,40]],"#c4b591a8");
+ for(let i=0;i<9;i++)line([[500,8],[i*125,310]],"#af9a7b73",7);
+ line([[0,310],[1000,310]],"#926f5f77",8);floorTiles(332,"#ebcf9f");
+ rounded(75,324,850,37,10,"#ba9b80");rounded(83,314,834,22,10,"#dac2a6");for(const x of [130,860])rounded(x,348,15,95,4,"#a68c72");
+ for(let i=0;i<9;i++){plant(110+i*98,311,.9,["#63966f","#8cac72","#789c78"][i%3]);ellipse(110+i*98,314,27,7,"#9e8065");}
+ for(let i=0;i<7;i++){shrub(35+i*153,575,.77,["#4d9863","#92c76b","#377950"]);}
+ for(let i=0;i<25;i++){let x=18+i*40;flower(x,585+(i%3)*12,7+i%5,["#db427b","#ff9aca","#f67a90","#ffe8d6"][i%4]);}
+ for(const x of [98,898]){for(let i=0;i<4;i++){const px=x-36+i*24;flower(px,300-(i%2)*22,9+i%3,["#ed5e98","#ffd1bf","#f0a14e","#f8accb"][i],true,"#44865b");}}
+ arch(840,94,103,230,"#b3a78c",10);for(let i=0;i<19;i++){let a=Math.PI+i*Math.PI/18;flower(892+Math.cos(a)*55,143+Math.sin(a)*50,9,["#d94d86","#f6a4c4","#f7b38f"][i%3],false);}for(let j=0;j<8;j++){leaf(838,153+j*19,15,5,j%2?2.6:.5,"#488e63");leaf(944,153+j*19,15,5,j%2?.4:2.65,"#488e63");if(j%2===0){flower(840,151+j*19,7,"#dc568b",false);flower(942,151+j*19,7,"#ffa8c6",false);}}
+}
+function sceneLibrary(){
+ horizon("#b76a49","#f4c887","#aa7359");wash(500,130,290,"#ffe7b7bc");floorTiles(330,"#bd8a62");
+ for(const x of [20,247,727]){rounded(x,30,220,300,9,"#936f63","#835b58",4);rounded(x+9,42,202,280,4,"#74534d");for(let j=0;j<4;j++){let y=55+j*67;rounded(x+8,y+57,206,9,3,"#bc957d");for(let k=0;k<12;k++){let w=12+(k%3)*2;rounded(x+16+k*16,y+8+(k%4)*4,w,47-(k%4)*4,2,["#a23f66","#358f86","#e1af46","#efc9ad","#7754a0"][k%5]);line([[x+19+k*16,y+30],[x+12+k*16+w,y+30]],"#eac9aa99",1);}}}
+ rounded(474,35,239,266,110,"#dddbc4","#957862",8);arch(484,46,219,250,"#f5e8c7",9);line([[594,42],[594,300]],"#f7eac8",8);line([[478,178],[710,178]],"#f7eac8",7);wash(585,139,90,"#f6d49b8f");
+ ellipse(510,500,426,129,"#9b637c35");ellipse(510,500,396,111,"#b77c8c75");ellipse(510,500,365,92,"#efd1b750");for(let i=0;i<18;i++){const a=i*Math.PI/9;heart(510+Math.cos(a)*330,500+Math.sin(a)*82,7,"#9c6b737a");}
+ line([[500,0],[500,50]],"#9e7560",3);ellipse(500,84,78,31,"#f7d796");wash(500,99,150,"#ffe0a47a");poly([[453,53],[547,53],[576,97],[424,97]],"#d4a879");ellipse(500,97,75,13,"#f8e0b1");
+}
+function sceneGarden(){
+ horizon("#d8f4b7","#9cdb87","#64a96d");cloud(240,85,1.6);cloud(740,112,1.2);wash(760,65,200,"#fff4bd9e");
+ for(let i=0;i<6;i++)tree(45+i*185,235,.9,["#459063","#95c762","#64af73"]);
+ poly([[0,295],[140,270],[340,304],[580,260],[800,300],[1000,265],[1000,640],[0,640]],"#9ed286");stonePath();
+ for(let i=0;i<10;i++)shrub(i*110,296,.65);fieldFlowers(386,60,301,["#f6c844","#fff5d9","#e75289"]);
+ rounded(672,220,180,19,6,"#b18a68");rounded(675,245,170,20,5,"#c29b79");for(const x of [691,821])rounded(x,250,10,57,3,"#806b5b");
+ for(let i=0;i<14;i++){let x=i*76;line([[x,290],[x,340]],"#e9d9b9",8);line([[x,311],[x+68,311]],"#e9d9b9",6);}
+}
+function sceneCity(){
+ horizon("#fbad9d","#d17eb4","#5c79b0");wash(770,162,225,"#ffe6b8b0");ellipse(740,140,69,69,"#ffd6b3b3");cloud(160,100,1.5,"#ffe5cf66");cloud(530,70,1.1,"#ffe5cf77");
+ const r=rng(404);for(let i=0;i<17;i++){const x=i*68-20,w=52+r()*40,h=65+r()*165,y=325-h;rounded(x,y,w,h,4,["#8571a6","#a395ca","#5f75a3","#7364a1"][i%4]);for(let a=0;a<3;a++)for(let b=0;b<4;b++){if(y+20+b*32<310)rounded(x+8+a*16,y+15+b*32,8,13,2,r()>.52?"#fbe5c98a":"#566c9264");}}
+ poly([[0,325],[1000,314],[1000,640],[0,640]],"#aaa0aa");floorTiles(337,"#b4a2c3");
+ rounded(0,317,1000,31,4,"#897f8f");rounded(0,311,1000,11,4,"#cfc0c3");for(const x of [15,115,215,315,415,515,615,715,815,915])line([[x,340],[x,391]],"#776f83",3);
+ for(let i=0;i<4;i++){const x=65+i*260;rounded(x,368,52,70,6,"#8e9ba5");rounded(x-6,358,65,11,4,"#b1b8bb");}
+ line([[15,100],[230,260],[475,87],[710,245],[985,73]],"#f6e8e980",2);
+}
+function sceneTower(){
+ horizon("#bcebdc","#62b5c6","#39728f");wash(500,140,270,"#c6f5e8a0");
+ for(let i=0;i<7;i++){const x=i*155-40;windowFrame(x,35,145,255);for(let j=0;j<3;j++)rounded(x+20+j*38,170-(j%2)*41,29,94,3,"#839dac5c");}
+ poly([[0,0],[1000,0],[1000,34],[500,88],[0,34]],"#7897a8");line([[0,30],[500,83],[1000,30]],"#cbe9e279",6);
+ floorTiles(310,"#8cbac8");ellipse(510,466,390,123,"#6d899a42");ellipse(510,466,350,104,"#d5e7e140");ellipse(510,466,205,61,"#6b9c9f35");
+ for(let i=0;i<7;i++){const x=66+i*146;rounded(x,300,80,20,7,"#587c8b");rounded(x+9,304,62,9,4,"#bde7ce");}
+ for(const x of [64,936]){rounded(x-15,62,30,259,8,"#8197a9");rounded(x-7,75,14,224,6,"#e3f2d5b0");}
+ star(500,159,40,"#f4d9a5a5");ellipse(500,159,63,63,"#fff5d319");
+}
+function sceneForest(){
+ horizon("#bbeab1","#49b5a0","#246e75");wash(500,145,245,"#f5efb5ba");const r=rng(616);
+ for(let i=0;i<10;i++)tree(i*115+10,260,.8+r()*.6,["#297d6f","#6fbd73","#43a28a"]);
+ for(let i=0;i<7;i++)line([[i*150,0],[i*150-15,330]],"#507e7355",25);
+ stonePath();for(let i=0;i<14;i++)plant(25+i*75,578+(i%3)*13,1.15,"#4e8a73");
+ for(let i=0;i<24;i++){const x=r()*1000,y=330+r()*260;ellipse(x,y,3,3,"#f6efb2cc");wash(x,y,17,"#f6efb255");}
+ for(let i=0;i<6;i++){const x=65+i*174,y=338+(i%2)*34;poly([[x-14,y+19],[x-20,y-8],[x,y-40],[x+18,y-3],[x+13,y+19]],["#ca95b5","#a6c3e4","#e2c17c"][i%3]+"c0","#e1f0d1aa",2);}
+}
+function sceneFern(){
+ horizon("#fff1ba","#b9dda0","#7bb76c");wash(830,100,225,"#fff5cae0");
+ for(let i=0;i<7;i++)windowFrame(30+i*140,36,125,230);line([[0,272],[1000,272]],"#b19a7a",8);
+ floorTiles(305,"#dfc38f");
+ for(let i=0;i<5;i++){const x=60+i*220;rounded(x-38,297,76,49,8,"#bc9d78");ellipse(x,299,38,8,"#a48b66");plant(x,287,1.2,"#68966e");}
+ for(const x of [45,950]){tree(x,310,1.1,["#89ad77","#b0c78e","#96b785"]);shrub(x,540,1.1);}
+ ellipse(500,515,360,115,"#e7d6af80");ellipse(500,515,327,90,"#f5e8c44a");fieldFlowers(481,22,708,["#f6e3a5","#f4cdc3"]);
+}
+function sceneMemories(){
+ horizon("#ffe0bd","#e89fc5","#ad77b8");wash(490,130,310,"#fff0cab8");floorTiles(320,"#c99bbf");
+ for(let i=0;i<6;i++){const x=72+i*170;const y=115+(i%2)*32;paint.save();paint.translate(x,y);paint.rotate((i%2?.08:-.07));rounded(-62,-72,124,146,5,"#aa879a");rounded(-57,-67,114,136,3,"#fff3e5");rounded(-45,-55,90,88,2,["#eac4b0","#b0cbb8","#c9c0db"][i%3]);ellipse(-15,4,20,13,"#f4e4cc");star(15,-14,16,"#fff2ca");heart(0,51,8,"#b96e87");paint.restore();}
+ line([[0,73],[160,100],[330,86],[510,110],[680,79],[850,103],[1000,68]],"#a6808b",2);
+ ellipse(500,491,390,117,"#efc7d462");ellipse(500,491,347,93,"#fce1df60");
+ for(let i=0;i<14;i++)heart(70+i*66,583+(i%2)*15,9,"#aa789d5c");
+}
+function sceneStars(){
+ horizon("#25356e","#4e68b0","#242f65");wash(790,123,170,"#e7d5b14a");ellipse(797,99,64,64,"#f6dfb4d9");ellipse(821,90,60,60,"#515982");
+ let r=rng(909);for(let i=0;i<125;i++){const x=r()*1000,y=r()*306;star(x,y,1+r()*3.2,"#fff4d4"+(r()>.5?"c0":"66"));}
+ poly([[0,318],[140,218],[268,314],[440,220],[550,297],[700,215],[850,305],[1000,220],[1000,640],[0,640]],"#30436f");poly([[0,350],[190,285],[340,352],[520,276],[710,350],[900,275],[1000,320],[1000,640],[0,640]],"#496e9f");
+ ellipse(510,482,465,150,"#a0aac57f");ellipse(510,482,415,126,"#b0bdd159");for(let i=0;i<6;i++){let x=60+i*176;ellipse(x,559,30,13,"#aab5c060");}
+ line([[25,320],[25,385],[975,385],[975,320]],"#b4c4d065",5);
+}
+function sceneUniverse(){
+ horizon("#f9a8bd","#b986d8","#637bc4");wash(500,143,325,"#fff0c9b5");wash(220,190,130,"#ffc3d390");wash(800,200,180,"#c9e2e99c");
+ const r=rng(1010);for(let i=0;i<120;i++)star(r()*1000,r()*335,1+r()*4,"#fff2d5"+(i%2?"bb":"66"));
+ ellipse(200,131,60,60,"#efd1ba80");ellipse(200,132,90,19,"#f7e3d49c",-.25);ellipse(825,137,48,48,"#b0c3dfb0");ellipse(813,129,48,45,"#c6d3e4a0");
+ poly([[0,346],[120,320],[300,345],[490,302],[720,342],[900,312],[1000,344],[1000,640],[0,640]],"#baa0d8");
+ stonePath();ellipse(510,531,408,112,"#f4d1cf45");for(let i=0;i<12;i++){const x=40+i*84;flower(x,582+(i%2)*18,9,["#e35491","#ffd5a1","#b77de4"][i%3]);}
+ for(let i=0;i<11;i++){const a=Math.PI+i*Math.PI/10;heart(590+Math.cos(a)*210,235+Math.sin(a)*172,13,"#f8e9d785");}
+}
+const scenePainters={greenhouse:sceneGreenhouse,library:sceneLibrary,garden:sceneGarden,city:sceneCity,tower:sceneTower,forest:sceneForest,fern:sceneFern,memories:sceneMemories,stars:sceneStars,universe:sceneUniverse};
+function rebuildBackdrop(){
+ paint=backdrop.getContext("2d");artMode="scene";paint.clearRect(0,0,WIDTH,HEIGHT);scenePainters[level().scene]();
+ const scene=level().scene;
+ // Warm beams and soft reflected highlights make the illustrated materials feel tactile.
+ if(["greenhouse","fern"].includes(scene)){poly([[282,0],[366,0],[616,640],[510,640]],"#fff5bd22");poly([[689,0],[728,0],[913,640],[851,640]],"#fff8da25");for(let i=0;i<15;i++){const x=27+i*68;leaf(x,625,22,6,-1.0+(i%3)*.25,"#3d895a");}}
+ if(scene==="library"){for(let i=0;i<6;i++){const x=504+i*19;line([[x,178],[x-150,491]],"#ffe0a312",10);}wash(595,230,137,"#ffd89945");}
+ if(scene==="city"){wash(742,158,195,"#ffdb9255");for(let i=0;i<34;i++){const x=15+i*30;ellipse(x,321,2.5,2.5,"#ffe6aa97");}}
+ if(scene==="tower"){for(let i=0;i<10;i++){const x=45+i*103;line([[x,350],[x+16,349]],"#e1fff7aa",4);}wash(500,145,164,"#c5f6de55");}
+ if(scene==="forest"){for(let i=0;i<8;i++){const x=75+i*125;wash(x,290,60,"#a5ffc43c");}vine(24,0,166,12,"#369975",["#d5b2ee","#b6ecae"]);vine(977,0,147,35,"#2d926e",["#d9b9ff","#ffe0a1"]);}
+ if(scene==="memories"){for(let i=0;i<12;i++){const x=20+i*89;ellipse(x,42+(i%2)*13,4,4,"#fff4c9");wash(x,42+(i%2)*13,15,"#fff1bfa0");}}
+ if(scene==="stars"||scene==="universe"){for(let i=0;i<8;i++){let x=95+i*123,y=90+(i%3)*45;wash(x,y,24,"#f9edff45");star(x,y,7,"#fff6cf");}line([[98,123],[223,174],[343,104],[467,175],[589,113]],"#cbd2ff33",1.3);}
+
+ const r=rng(21+state.level*20);for(let i=0;i<19000;i++){const x=r()*WIDTH,y=r()*HEIGHT;paint.fillStyle=i%3?"#fff8ed0b":"#56495909";paint.fillRect(x,y,1+r()*2,1+r()*2);}
+ const gradient=paint.createRadialGradient(500,320,200,500,320,650);gradient.addColorStop(0,"transparent");gradient.addColorStop(1,"#5c48501f");paint.fillStyle=gradient;paint.fillRect(0,0,WIDTH,HEIGHT);paint=ctx;artMode="flat";
+}
+// Cada objeto tiene una ilustración procedural y una zona de contacto idéntica a su rectángulo lógico.
+function drawProp(o){
+ const done=hasFound(o.id), glow=hovered===o.id||nearest()===o||pending===o;
+ const x=o.x,y=o.y,w=o.w,h=o.h;paint.save();paint.translate(x,y);artMode="prop";
+ if(glow){wash(0,0,Math.max(w,h)*.75,"#fff5d5ba");rounded(-w/2-5,-h/2-5,w+10,h+10,18,"#ffffff15","#fff4d4d0",3);}
+ ellipse(0,h*.43,w*.48,Math.max(7,h*.10),"#433b4340");ellipse(0,h*.44,w*.34,Math.max(4,h*.05),"#362d3b2b");
+ const outline="#604556",cream="#ffedcf",wood="#b27856",gold="#e9b74e",rose="#ce5887";
+ switch(o.kind){
+ case "watering":
+  paint.beginPath();paint.ellipse(-34,-6,21,24,-.15,0,Math.PI*2);stroke("#356c67",10);paint.stroke();paint.beginPath();paint.ellipse(-34,-6,21,24,-.15,0,Math.PI*2);stroke("#7cc5b3",6);paint.stroke();
+  line([[18,-3],[45,-16],[56,-34]],"#347d76",15);line([[19,-7],[43,-18],[55,-34]],"#8fd3bf",7);ellipse(54,-35,13,7,"#b4e0ce",-.88);for(let i=0;i<4;i++)ellipse(52+i*2,-38+i*1.5,1.1,1.1,"#416f72");
+  rounded(-36,-24,65,54,16,"#42a69a",outline,1.8);ellipse(-4,-24,29,10,"#9fdbcb",outline);ellipse(-4,-24,22,5,"#34706d");detailLight([[-29,-13],[-28,8],[-22,17]],"#e3fff1b0",2.5);line([[-28,23],[20,23]],"#277b7560",2);heart(-5,4,9,"#ffe2c8");break;
+ case "peonies":
+  rounded(-59,14,118,42,7,"#bd735d",outline,1.7);rounded(-64,10,128,13,5,"#eaa78a",outline,1.5);
+  for(let i=0;i<7;i++)line([[-50+i*16,26],[-50+i*16,48]],"#8b493b54",1.4);line([[-57,47],[56,47]],"#f9c69f8a",2);
+  for(let i=0;i<8;i++){const xx=-49+(i%4)*31,yy=-40+Math.floor(i/4)*23;peony(xx,yy,13,done?[...Array(3).fill("#e75896"),"#fff6e5",...Array(4).fill("#fa8b7f")][i]:"#bb7f94",done?"#428c58":"#829365");}
+  if(done)for(const [xx,yy] of [[-54,-50],[44,-41],[0,-67]])star(xx,yy,5,"#fff4b8");break;
+ case "sign":
+  rounded(-6,-8,12,55,4,wood,outline);rounded(-w*.4,-28,w*.8,46,5,cream,outline);line([[-w*.28,-15],[w*.28,-15]],"#a78370",2);line([[-w*.26,-3],[w*.2,-3]],"#bda48c",2);line([[-w*.22,8],[w*.12,8]],"#bda48c",2);break;
+ case "chest":
+  rounded(-w*.43,-h*.15,w*.86,h*.53,9,"#aa6749",outline,2.4);rounded(-w*.43,-h*.36,w*.86,h*.27,12,"#d89c68",outline,2.3);
+  for(let i=0;i<5;i++){const yy=-h*.11+i*h*.09;line([[-w*.4,yy],[-w*.12,yy-1],[w*.1,yy+1],[w*.4,yy]],"#6c443b76",1.2);detailLight([[-w*.36,yy+3],[w*.36,yy+3]],"#f8cc9360",1);}
+  rounded(-w*.38,-h*.31,w*.76,h*.04,2,"#ffeecc7a");
+  for(const xx of [-w*.29,w*.2]){rounded(xx,-h*.39,10,h*.77,4,gold,"#a97638",1);for(let j=0;j<3;j++)ellipse(xx+5,-h*.28+j*h*.26,2.3,2.3,"#704c29");detailLight([[xx+2,-h*.33],[xx+2,h*.32]],"#fff5cdb0",1.2);}
+  rounded(-w*.43,-h*.07,w*.86,8,3,"#95735f");
+  rounded(-15,-12,30,32,6,gold,outline,1.5);ellipse(0,1,7,7,"#a45e43");ellipse(0,0,3,3,"#594033");poly([[-2,2],[2,2],[4,8],[-4,8]],"#594033");if(o.action==="gate"&&ready())star(0,-h*.53,12,"#fff2b8");break;
+ case "scroll":
+  rounded(-w*.4,-h*.32,w*.8,h*.64,11,cream,outline,2);rounded(-w*.43,-h*.36,13,h*.72,6,"#e1bd99",outline);rounded(w*.3,-h*.36,13,h*.72,6,"#e1bd99",outline);
+  for(let j=0;j<4;j++)line([[-w*.22,-h*.18+j*10],[w*.19,-h*.18+j*10]],"#b5988e",2);heart(24,h*.21,8,rose);break;
+ case "ticket":
+  rounded(-17,-h*.42,34,h*.73,4,"#ba7c94",outline);poly([[-17,h*.3],[0,h*.12],[17,h*.3],[17,h*.06],[-17,h*.06]],"#ba7c94");heart(0,-6,10,"#ffead0");line([[0,-h*.4],[0,-h*.48],[12,-h*.55]],gold,3);break;
+ case "book":
+  rounded(-w*.43,-h*.33,w*.86,h*.69,7,"#a16d81",outline);
+  poly([[-w*.39,-h*.3],[-8,-h*.2],[0,-h*.25],[8,-h*.2],[w*.39,-h*.3],[w*.39,h*.25],[0,h*.32],[-w*.39,h*.25]],cream,outline,2);
+  line([[0,-h*.22],[0,h*.3]],"#b5a086",2);for(const side of [-1,1])for(let j=0;j<5;j++){line([[side*12,-h*.15+j*9],[side*w*.31,-h*.18+j*9]],"#b7957f",1.4);line([[side*8,h*.24+j*.8],[side*w*.35,h*.22+j*.8]],"#aa826b55",.8);}detailLight([[0,-h*.2],[0,h*.22]],"#fff8de",2);if(done)star(0,0,9,gold);break;
+ case "bookcase":
+  rounded(-w*.45,-h*.46,w*.9,h*.86,8,"#967565",outline,3);rounded(-w*.36,-h*.38,w*.72,h*.69,3,"#624b4a");
+  for(let j=0;j<3;j++){rounded(-w*.38,-h*.12+j*h*.22,w*.76,7,2,wood);for(let i=0;i<5;i++)rounded(-w*.33+i*w*.13,-h*.34+j*h*.22,11,h*.22,2,["#c4a77a","#c98c9e","#a6b49b","#8fa6ba","#d8b6a0"][i]);}heart(0,h*.25,10,gold);break;
+ case "map":
+  poly([[-w*.44,-h*.33],[-w*.13,-h*.38],[w*.15,-h*.26],[w*.43,-h*.36],[w*.43,h*.3],[w*.12,h*.4],[-w*.13,h*.29],[-w*.44,h*.36]],cream,outline,2);
+  line([[-w*.31,h*.2],[-w*.18,-h*.07],[0,h*.08],[w*.19,-h*.16],[w*.29,-h*.02]],"#769e91",3);
+  for(let j=0;j<4;j++)ellipse(-w*.23+j*w*.15,-h*.08+(j%2)*h*.13,4,4,"#b96f85");break;
+ case "mound":
+  ellipse(0,-1,w*.43,h*.29,done?"#725746":"#ad8a65");ellipse(0,-5,w*.39,h*.23,done?"#8a6b50":"#c4a078");
+  for(let j=0;j<8;j++)ellipse(-w*.3+j*w*.084,-3+(j%3)*7,5,3,"#7c66564d");
+  if(done){ellipse(0,-3,15,10,cream);for(let i=0;i<4;i++)ellipse(-12+i*8,-16,4,5,cream);}
+  else{line([[-12,-8],[0,-19],[13,-8]],"#795a48",3);flower(w*.32,-12,5,"#ead8a4",false);}break;
+ case "doghouse":
+  rounded(-w*.34,-h*.15,w*.68,h*.59,6,"#ccad86",outline,3);poly([[-w*.46,-h*.12],[0,-h*.43],[w*.46,-h*.12]],"#ab7582",outline,3);
+  rounded(-w*.17,-h*.02,w*.34,h*.46,20,"#69534f",outline);heart(0,-h*.23,12,cream);break;
+ case "spool":
+  rounded(-26,-29,52,58,10,"#d7bd9c",outline);rounded(-24,-23,48,46,6,"#eee6d4",outline);for(let j=0;j<16;j++)line([[-23,-20+j*2.5],[23,-18+j*2.5]],j%3===0?"#397c9b":"#aacde0",1.5);ellipse(0,-29,29,6,"#ba977b",outline);ellipse(0,29,29,6,"#ba977b",outline);line([[21,20],[39,31],[49,25]],"#ece9e7",3);break;
+ case "web":
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;line([[0,0],[Math.cos(a)*w*.43,Math.sin(a)*h*.43]],done?"#eff6f3":"#eeeeeea0",3);}
+  for(let s=1;s<=4;s++){const points=[];for(let i=0;i<8;i++){if(!done&&s===4&&i===3)break;const a=i*Math.PI/4;points.push([Math.cos(a)*w*.43*s/4,Math.sin(a)*h*.43*s/4]);}line(points,done?"#eff6ef":"#f5e4e2a0",2,done||s!==4);}if(done)star(0,0,13,"#fff0c5");break;
+ case "beacon":
+  rounded(-w*.35,-h*.38,w*.7,h*.8,10,"#788ca3",outline);rounded(-w*.24,-h*.25,w*.48,h*.37,12,"#d5e7de",outline);for(let i=0;i<4;i++)ellipse(-15+i*10,-h*.08,4,4,"#b76a89");rounded(-w*.44,h*.24,w*.88,h*.14,6,"#6b778f",outline);wash(0,-h*.34,36,"#e8f3b9ab");star(0,-h*.34,10,"#ffedc2");break;
+ case "console":
+  rounded(-w*.4,-h*.36,w*.8,h*.69,9,"#93aab4",outline,3);rounded(-w*.32,-h*.27,w*.64,h*.37,5,"#3f666f",outline);
+  for(let i=0;i<4;i++){rounded(-w*.23+i*17,-h*.12,12,5,2,done?"#c5ebc5":"#8cacb7");ellipse(-w*.25+i*27,h*.23,5,5,["#e8c592","#87c6b8","#c28ca5"][i%3]);}
+  rounded(-w*.34,h*.35,w*.68,h*.09,4,"#748a99");break;
+ case "gem":
+  wash(0,-5,60,"#d9f6dba8");poly([[0,-h*.43],[w*.34,-h*.11],[w*.25,h*.25],[0,h*.42],[-w*.25,h*.25],[-w*.34,-h*.11]],"#9ac9bd",outline,2);poly([[0,-h*.43],[w*.34,-h*.11],[0,0],[-w*.34,-h*.11]],"#e1f4e1");poly([[0,0],[w*.25,h*.25],[0,h*.42]],"#6ba89d");poly([[0,0],[-w*.25,h*.25],[0,h*.42]],"#c2ddd2");detailLight([[-w*.34,-h*.11],[0,-h*.43],[w*.34,-h*.11]],"#fff6e3e0",2.5);detailLight([[0,-h*.43],[0,0],[0,h*.42]],"#fff9eeb0",1.6);star(-9,-h*.14,9,"#fff5e2");break;
+ case "vault":
+  rounded(-w*.46,-h*.45,w*.92,h*.85,15,"#869eae",outline,3);rounded(-w*.36,-h*.36,w*.72,h*.67,12,"#b5c3c9",outline);ellipse(0,0,43,43,"#63818d");ellipse(0,0,32,32,"#d2dcd2");star(0,0,18,"#9b6c8c");for(const xx of [-w*.34,w*.34])for(const yy of [-h*.3,h*.3])ellipse(xx,yy,5,5,gold);break;
+ case "stone":
+  poly([[-w*.4,h*.35],[-w*.32,-h*.18],[-w*.1,-h*.4],[w*.28,-h*.34],[w*.43,h*.35]],"#8d9d91",outline,3);for(let i=0;i<4;i++)line([[-w*.19,-h*.15+i*13],[w*.2,-h*.15+i*13]],"#dce3c4",2);plant(-25,h*.33,.5);break;
+ case "pedestal":
+  rounded(-w*.34,h*.13,w*.68,h*.22,7,"#a8ae9b",outline);rounded(-w*.21,-h*.18,w*.42,h*.39,7,"#8e9e94",outline);ellipse(0,-h*.18,w*.33,h*.12,"#ced6be",0);if(done){for(let i=0;i<6;i++){const a=i*Math.PI/3;line([[0,-h*.34],[Math.cos(a)*50,-h*.34+Math.sin(a)*40]],["#d47485","#e5bd68","#85bf8e","#83b8d9","#b59ad4","#f0b283"][i],5);}star(0,-h*.33,18,"#fff3c9");}else ellipse(0,-h*.18,15,7,"#778f8a");break;
+ case "portal":
+  arch(-w*.4,-h*.42,w*.8,h*.86,"#657f85",18);arch(-w*.4,-h*.42,w*.8,h*.86,"#b8c3aa",8);
+  rounded(-w*.29,-h*.14,w*.58,h*.52,18,"#a5b9bd60");
+  for(let i=0;i<6;i++){const a=Math.PI+i*Math.PI/5;ellipse(Math.cos(a)*w*.4,-h*.1+Math.sin(a)*h*.31,8,8,["#d68fa9","#d8bf7c","#9abf9a","#a4c2da","#b69cce","#e5b39f"][i]);}
+  if(done||ready()){wash(0,0,w*.65,"#fef6be8f");heart(0,-h*.07,22,"#f6edcd");}else heart(0,-h*.07,22,"#bd8ca5");break;
+ case "bag":
+  poly([[-w*.31,-h*.3],[w*.25,-h*.3],[w*.36,h*.31],[w*.2,h*.39],[-w*.27,h*.39],[-w*.36,h*.2]],"#cbb18f",outline,2);rounded(-w*.27,-h*.33,w*.53,9,4,"#af8d73");plant(0,h*.16,.7,"#688b68");break;
+ case "fern":
+  poly([[-w*.3,h*.1],[w*.3,h*.1],[w*.2,h*.43],[-w*.2,h*.43]],"#bb886e",outline,3);ellipse(0,h*.1,w*.35,10,"#a58969",0);
+  for(let i=0;i<5;i++){paint.save();paint.translate(0,h*.07);paint.rotate((i-2)*.32);plant(0,0,1.65,current().fernStage===2?"#6fa76d":current().fernStage===1?"#8caa75":"#a0a27c");paint.restore();}
+  if(done){heart(0,-h*.38,15,"#d386a2");star(-50,-58,8,"#fff1b8");star(50,-46,8,"#fff1b8");}break;
+ case "frame":
+  rounded(-w*.4,-h*.39,w*.8,h*.76,6,wood,outline,2);rounded(-w*.29,-h*.27,w*.58,h*.53,4,"#f4e6d4");heart(0,0,15,"#d8a3b5");break;
+ case "photos":
+  for(let i=0;i<3;i++){paint.save();paint.translate((i-1)*w*.23,(i%2)*8-5);paint.rotate((i-1)*.16);rounded(-30,-40,60,80,4,"#fff3e6",outline,1.5);rounded(-23,-33,46,52,3,["#afc4b1","#d9a8b9","#a5b3d0"][i]);if(i===0)flower(0,-8,9,"#f1d4e1",false);else if(i===1)heart(0,-7,15,"#f7dce2");else star(0,-7,16,"#f6dca6");paint.restore();}break;
+ case "album":
+  rounded(-w*.4,-h*.35,w*.8,h*.7,8,"#b07c93",outline,2);rounded(-w*.3,-h*.26,w*.62,h*.52,5,"#ebcbd3",outline,1);heart(0,0,22,"#ae607f");line([[-w*.29,-h*.34],[-w*.29,h*.34]],"#e5c0ca",4);break;
+ case "lens":
+  ellipse(0,-5,28,28,"#b2d7df9e");paint.beginPath();paint.arc(0,-5,29,0,Math.PI*2);stroke("#6d8494",8);paint.stroke();line([[20,18],[41,41]],"#8a706b",12);line([[-13,-18],[-2,-25]],"#f4f7ef",4);paint.beginPath();paint.arc(0,-5,21,3.6,5.3);stroke("#ffffffa5",2);paint.stroke();line([[26,23],[38,35]],"#d8b39c",2);break;
+ case "telescope":
+  line([[5,1],[-39,h*.43],[5,1],[42,h*.43],[5,1],[7,h*.44]],"#bd9c8b",7);paint.save();paint.rotate(-.55);rounded(-w*.38,-23,w*.78,46,9,"#c5a267",outline,2);rounded(-w*.4,-29,17,58,7,"#bd9654",outline);rounded(w*.3,-17,17,32,4,"#806749",outline);for(const band of [-w*.21,w*.09])rounded(band,-24,8,48,3,"#f6cd71","#805d3d",1);detailLight([[-w*.32,-14],[w*.28,-14]],"#fff5ccbc",3);ellipse(-w*.4,0,9,25,done?"#ffe295":"#679dba");ellipse(-w*.42,-6,3,13,"#dff6f4af");paint.restore();break;
+ case "moonGate":
+  arch(-w*.4,-h*.43,w*.8,h*.82,"#a1afcc",18);arch(-w*.4,-h*.43,w*.8,h*.82,"#dfdfdc",7);rounded(-w*.31,-h*.08,w*.62,h*.46,14,"#617792",outline);ellipse(0,-h*.1,24,24,"#f3dda8");ellipse(9,-h*.15,23,23,"#617792");star(25,15,9,"#f2d9a5");break;
+ case "key":
+  paint.save();paint.rotate(-.4);heart(-19,-6,25,gold);heart(-19,-6,10,"#b28e6d");rounded(0,-5,50,10,4,gold,outline);rounded(31,1,9,17,3,gold,outline);rounded(43,1,9,13,3,gold,outline);paint.restore();break;
+ default:rounded(-w/2,-h/2,w,h,12,cream,outline);
+ }
+ paint.restore();artMode="flat";
+ if(o.action==="gate"&&ready()&&!isCompleted()){wash(x,y,Math.max(w,h)*.65,"#fff2c564");}
+ const badgeY=clamp(y+h/2+13,36,615), text=o.name;
+ paint.font="600 15px system-ui";const tw=paint.measureText(text).width+24;
+ rounded(clamp(x-tw/2,5,WIDTH-tw-5),badgeY-13,tw,26,11,glow?"#fff4ddf9":"#fffaf0f0",glow?THEMES[state.level][0]:"#72597058",glow?2:1);
+ label(clamp(x,tw/2+5,WIDTH-tw/2-5),badgeY,text,15,THEMES[state.level][3]);
+ if(done&&o.action!=="gate"){ellipse(x+w*.35,y-h*.35,11,11,"#e7f0d9");label(x+w*.35,y-h*.35,"✓",14,"#52775f");}
+ if(o.action==="gate"){ellipse(x+w*.35,y-h*.35,12,12,isCompleted()?"#e0eed7":ready()?"#fbe3a8":"#ecd7d7");label(x+w*.35,y-h*.35,isCompleted()?"✓":ready()?"!":"•",15,isCompleted()?"#52775f":"#9a5267", "center",800);}
+}
+// Protagonista original Nube: un perrito blanco de orejas oscuras, bufanda y manchita de estrella.
+function drawNube(p){
+ const bob=p.walking?Math.sin(p.step)*3:Math.sin(t*2.8)*.7;
+ const air=jump>0?Math.sin(jump*Math.PI/.6)*18:0;
+ const sc=1.0;paint.save();paint.translate(p.x,p.y);ellipse(0,9,30,9,"#4b414635");paint.translate(0,-bob-air);paint.scale(p.dir*sc,sc);
+ const leg=Math.sin(p.step)*6;
+ line([[-18,-11],[-22,2+(p.walking?leg:0)]],"#51434b",12);line([[13,-11],[15,2-(p.walking?leg:0)]],"#51434b",12);line([[-18,-11],[-22,2+(p.walking?leg:0)]],"#fff4e3",8);line([[13,-11],[15,2-(p.walking?leg:0)]],"#fff4e3",8);
+ line([[-27,-23],[-40,-33+Math.sin(t*7)*7],[-42,-18+Math.sin(t*7)*7]],"#66515b",8);line([[-27,-23],[-40,-33+Math.sin(t*7)*7],[-42,-18+Math.sin(t*7)*7]],"#f6efe4",5);
+ ellipse(-6,-21,30,20,"#fff9ee");paint.beginPath();paint.ellipse(-6,-21,30,20,0,0,Math.PI*2);stroke("#66515b",2.3);paint.stroke();
+ ellipse(-10,-22,12,10,"#e8d5bb80",-.4);star(-12,-24,6,"#c4a584");ellipse(14,-43,26,28,"#fffaf0");paint.beginPath();paint.ellipse(14,-43,26,28,0,0,Math.PI*2);stroke("#66515b",2.4);paint.stroke();
+ ellipse(-3,-44,11,26,"#594852",-.27);ellipse(30,-50,10,23,"#5c4a53",.31);ellipse(29,-35,14,10,"#f9e8d6");
+ ellipse(9,-44,3,4,"#40323f");ellipse(27,-45,3,4,"#40323f");ellipse(20,-34,5,3.7,"#4c3c46");line([[20,-32],[20,-29],[15,-27],[10,-29]],"#6e535b",1.6);ellipse(3,-34,5,3,"#e5a7ac89");ellipse(33,-34,5,3,"#e5a7ac89");
+ rounded(-1,-25,31,9,4,"#bf5976","#a24d65",1);poly([[9,-21],[5,-6],[17,-13]],"#c55e7c");heart(18,-21,5,"#fff0d4");
+ paint.restore();
+}
+function drawSchnauzer(p,light=false){
+ const bounce=light?Math.abs(Math.sin(t*4.0))*4:Math.sin(t*4)*1.2;
+ paint.save();paint.translate(p.x,p.y);ellipse(0,6,24,7,"#42383e2b");paint.translate(0,-bounce);paint.scale(p.dir*.77,.77);
+ const fur=light?"#aeb1b1":"#686a73",dark=light?"#85878e":"#4e4d5b",beard=light?"#eee5df":"#f9eee2";
+ line([[-16,-13],[-18,4]],dark,12);line([[14,-13],[18,4]],dark,12);line([[-15,-8],[-18,3]],beard,7);line([[15,-8],[18,3]],beard,7);
+ line([[-23,-22],[-34,-31+Math.sin(t*7)*6]],fur,8);rounded(-30,-35,62,33,15,fur,dark,2);rounded(-4,-59,44,40,10,fur,dark,2);
+ poly([[-2,-55],[-17,-63],[-11,-29],[0,-26]],dark);poly([[37,-55],[45,-66],[51,-33],[38,-25]],dark);
+ for(let i=0;i<(light?6:3);i++){line([[1+i*6,-55],[3+i*6,-64-(i%2)*5]],fur,5);}
+ ellipse(6,-45,10,4,beard,-.15);ellipse(30,-45,10,4,beard,.15);ellipse(8,-43,3.5,4,"#362f3c");ellipse(28,-43,3.5,4,"#362f3c");
+ poly([[0,-33],[7,-18],[14,-20],[18,-12],[22,-21],[29,-18],[38,-33],[30,-37],[8,-37]],beard,dark,1.3);ellipse(18,-34,7,4.5,"#3d3540");line([[18,-30],[18,-26],[12,-23]],"#77686e",1.6);
+ if(!light){rounded(-3,-22,40,8,4,"#b85068");poly([[10,-18],[30,-18],[25,-2]],"#c96879");}else{rounded(-3,-22,40,8,4,"#77a49c");heart(19,-18,6,"#f9e5d2");}
+ paint.restore();
+}
+function bubble(x,y,text,color="#fff9e8"){paint.font="700 14px system-ui";const w=paint.measureText(text).width+18;rounded(x-w/2,y-12,w,25,9,color,"#977d8b88",1);poly([[x-5,y+12],[x+7,y+12],[x+1,y+20]],color);label(x,y,text,14,"#81566c","center",700);}
+const particles=Array.from({length:45},(_,i)=>{const r=rng(830+i*27);return {x:r()*WIDTH,y:r()*HEIGHT,s:1.6+r()*4,v:3+r()*7,a:r()*6.28};});
+function draw(){
+ paint=ctx;ctx.setTransform(canvas.width/WIDTH,0,0,canvas.height/HEIGHT,0,0);ctx.clearRect(0,0,WIDTH,HEIGHT);ctx.drawImage(backdrop,0,0);
+ for(const p of particles){const x=(p.x+t*p.v+Math.sin(t+p.a)*15)%WIDTH,y=(p.y+t*p.v*.45)%HEIGHT;if(["stars","tower","universe","forest","city"].includes(level().scene))star(x,y,p.s,"#fff8d9a0");else ellipse(x,y,p.s*1.5,p.s*.7,"#f9dacfe0",t+p.a);}
+ if(target&&!pending){paint.beginPath();paint.arc(target.x,target.y,10+Math.sin(t*5)*3,0,Math.PI*2);stroke("#a75d788c",2.5);paint.stroke();ellipse(target.x,target.y,3,3,"#9d557b");}
+ visibleObjects().sort((a,b)=>a.y-b.y).forEach(drawProp);
+ const actors=[{p:loki,kind:0},{p:grenas,kind:1},{p:player,kind:2}].sort((a,b)=>a.p.y-b.p.y);
+ actors.forEach(a=>a.kind===2?drawNube(a.p):drawSchnauzer(a.p,a.kind===1));
+ const close=nearest();if(close&&!modalOpen)bubble(player.x,player.y-84,"!", "#fff5cc");
+ if(bubbleTime>0)bubble(grenas.x,grenas.y-72,lastBubble);
+ if(digFlash>0){for(let i=0;i<7;i++){let a=i*2.4;ellipse(loki.x+Math.cos(a)*20*(1-digFlash),loki.y-12-Math.abs(Math.sin(a))*32*(1-digFlash),3,5,"#ad8b65",a);}}
+}
+function follow(dog,dest,dt){let dx=dest.x-dog.x,dy=dest.y-dog.y;if(Math.hypot(dx,dy)>4){dog.dir=dx>=0?1:-1;dog.x=lerp(dog.x,dest.x,1-Math.exp(-dt*4.2));dog.y=lerp(dog.y,dest.y,1-Math.exp(-dt*4.2));}dog.x=clamp(dog.x,28,972);dog.y=clamp(dog.y,200,607);}
+const speed=235;
+function tick(now){
+ const dt=Math.min(.25,(now-(lastTime||now))/1000);lastTime=now;
+ if(!modalOpen){
+  t+=dt;let dx=(keys.has("arrowright")||keys.has("d")?1:0)-(keys.has("arrowleft")||keys.has("a")?1:0)+joystick.x,dy=(keys.has("arrowdown")||keys.has("s")?1:0)-(keys.has("arrowup")||keys.has("w")?1:0)+joystick.y;
+  const len=Math.hypot(dx,dy);player.walking=false;
+  if(len>.12){target=null;pending=null;const scale=speed*dt/Math.max(1,len);player.x+=dx*scale;player.y+=dy*scale;player.walking=true;if(Math.abs(dx)>.08)player.dir=dx>=0?1:-1;}
+  else if(target){const d=distance(player,target);if(d<Math.max(7,speed*dt)){player.x=target.x;player.y=target.y;target=null;const o=pending;pending=null;if(o)interact(o);}else{dx=(target.x-player.x)/d;dy=(target.y-player.y)/d;player.x+=dx*speed*dt;player.y+=dy*speed*dt;player.walking=true;if(Math.abs(dx)>.02)player.dir=dx>=0?1:-1;}}
+  player.x=clamp(player.x,39,961);player.y=clamp(player.y,194,605);if(player.walking)player.step+=dt*12;
+  follow(loki,{x:player.x-player.dir*75,y:player.y+22},dt);follow(grenas,{x:player.x+player.dir*55,y:player.y+39},dt);
+  const close=nearest(),status=close?"Cerca: "+close.name:"Toca un objeto para acercarte";if($("sceneStatus").textContent!==status)$("sceneStatus").textContent=status;if($("actionButton").disabled!==!close)$("actionButton").disabled=!close;
+  if(close&&close.action==="dig"&&!hasFound(close.id)&&bubbleTime<=0){lastBubble="¡Guau!";bubbleTime=2.0;}
+  if(jump>0)jump=Math.max(0,jump-dt);if(digFlash>0)digFlash=Math.max(0,digFlash-dt);if(bubbleTime>0)bubbleTime=Math.max(0,bubbleTime-dt);
+ }
+ draw();requestAnimationFrame(tick);
+}
+function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,3);const w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);window.addEventListener("resize",resize);
+function point(event){const r=canvas.getBoundingClientRect();return {x:(event.clientX-r.left)*WIDTH/r.width,y:(event.clientY-r.top)*HEIGHT/r.height};}
+function hit(p){return visibleObjects().filter(o=>Math.abs(p.x-o.x)<=o.w/2+10&&p.y>=o.y-o.h/2-9&&p.y<=o.y+o.h/2+26).sort((a,b)=>distance(a,p)-distance(b,p))[0]||null;}
+canvas.addEventListener("pointermove",e=>{if(modalOpen)return;const o=hit(point(e));hovered=o?.id||null;canvas.style.cursor=o?"pointer":"crosshair";});
+canvas.addEventListener("pointerleave",()=>{hovered=null;});
+canvas.addEventListener("pointerdown",e=>{if(modalOpen||e.button>0)return;e.preventDefault();canvas.focus({preventScroll:true});startMusic();const p=point(e),o=hit(p);keys.clear();resetJoystick();if(o)moveTo(o);else{pending=null;target={x:clamp(p.x,39,961),y:clamp(p.y,194,605)};}});
+const moveKeys=new Set(["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d"]);
+window.addEventListener("keydown",e=>{if(modalOpen)return;const k=e.key.toLowerCase();if(moveKeys.has(k)){if(["INPUT","TEXTAREA"].includes(document.activeElement?.tagName))return;e.preventDefault();keys.add(k);startMusic();}
+ else if((k===" "||k==="enter")&&!["BUTTON","INPUT","TEXTAREA"].includes(document.activeElement?.tagName)){e.preventDefault();if(!e.repeat)act();}});
+window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));window.addEventListener("blur",()=>{keys.clear();resetJoystick();});
+function joystickMove(e){if(modalOpen||joystick.id!==e.pointerId)return;const rect=$("joystick").getBoundingClientRect(),radius=rect.width*.3;let dx=e.clientX-rect.left-rect.width/2,dy=e.clientY-rect.top-rect.height/2;const l=Math.hypot(dx,dy);if(l>radius){dx*=radius/l;dy*=radius/l;}joystick.x=dx/radius;joystick.y=dy/radius;$("knob").style.transform="translate("+dx+"px,"+dy+"px)";}
+$("joystick").addEventListener("pointerdown",e=>{if(modalOpen)return;e.preventDefault();e.stopPropagation();joystick.id=e.pointerId;$("joystick").setPointerCapture(e.pointerId);joystickMove(e);startMusic();});
+$("joystick").addEventListener("pointermove",joystickMove);
+for(const event of ["pointerup","pointercancel","lostpointercapture"]){$("joystick").addEventListener(event,e=>{if(joystick.id===e.pointerId)resetJoystick();});}
+// Modales: no se actualizan posiciones ni animaciones mientras permanezcan abiertos.
+function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+function button(text,handler,cls=""){const b=el("button",cls,text);b.type="button";b.onclick=handler;return b;}
+function openModal(kind,eyebrow,title,icon="",wide=false){
+ if(!modalOpen)previousFocus=document.activeElement;modalOpen=true;modalKind=kind;keys.clear();resetJoystick();player.walking=false;
+ const d=$("dialog");d.replaceChildren();d.className="dialog"+(wide?" wide":"");
+ const close=button("×",closeModal,"close");close.setAttribute("aria-label","Cerrar ventana");d.append(close,el("div","eyebrow",eyebrow));
+ if(icon)d.append(el("div","modal-icon",icon));
+ const heading=el("h2","",title);heading.id="modalTitle";d.append(heading);$("overlay").hidden=false;document.body.style.overflow="hidden";
+ requestAnimationFrame(()=>close.focus({preventScroll:true}));return d;
+}
+function closeModal(){
+ if(!modalOpen)return;modalOpen=false;modalKind="";$("overlay").hidden=true;document.body.style.overflow="";keys.clear();resetJoystick();
+ const targetFocus=previousFocus&&document.body.contains(previousFocus)?previousFocus:canvas;
+ targetFocus.focus({preventScroll:true});previousFocus=null;
+}
+$("overlay").addEventListener("pointerdown",e=>{if(e.target===$("overlay"))closeModal();});
+window.addEventListener("keydown",e=>{
+ if(!modalOpen)return;if(e.key==="Escape"){e.preventDefault();closeModal();}
+ if(e.key==="Tab"){const controls=[...$("dialog").querySelectorAll("button:not([disabled]), input:not([disabled]), [tabindex='0']")];if(!controls.length)return;const first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+});
+function modalActions(d,...buttons){const bar=el("div","modal-actions");bar.append(...buttons);d.append(bar);return bar;}
+function openInspect(icon,title,text){const d=openModal("inspect","Descubrimiento",title,icon);d.append(el("p","",text));modalActions(d,button("Seguir explorando",closeModal,"primary"));}
+function showHint(){const l=level(),s=current();if(isCompleted()){openInspect("💌","Capítulo completado","Tu carta ya está en el álbum. Puedes pasar al siguiente capítulo desde la ruta.");return;}
+ const index=Math.min(s.hint,l.hints.length-1);const hint=l.hints[index];s.hint=Math.min(s.hint+1,l.hints.length);note("Pista "+(index+1),hint);updateUI();const d=openModal("hint","Ayuda del capítulo","Pista "+(index+1)+" de "+l.hints.length,"💡");d.append(el("div","hint-box",hint));modalActions(d,button("Entendido",closeModal,"primary"));}
+function openObjects(){
+ const d=openModal("objects","Objetos del escenario","¿Dónde quieres explorar?","🔎");d.append(el("p","","Elige un objeto para que Nube camine hasta él e interactúe."));
+ const grid=el("div","map-grid");for(const o of visibleObjects()){const b=button("",()=>{closeModal();moveTo(o);},"map-chapter");b.append(el("strong","",o.icon+" "+o.name),el("span","",hasFound(o.id)?"✓ Descubierto":o.action==="gate"?(ready()?"Reto listo":"Reto bloqueado"):"Por explorar"));grid.append(b);}d.append(grid);
+}
+function openPuzzle(){
+ const p=level().puzzle,d=openModal("puzzle","Desafío final · Capítulo "+(state.level+1),p.title,"🔐");d.append(el("p","",p.instruction));
+ const body=el("div","puzzle-body"),feedback=el("div","feedback");feedback.setAttribute("role","status");d.append(body,feedback);
+ let input=[],ordered=p.items?[...p.items]:[],toggled=new Set(),won=false;
+ const correct=()=>{
+   if(p.type==="code")return input.join("")===p.answer;
+   if(p.type==="sequence")return input.length===p.answer.length&&input.every((v,i)=>v===p.answer[i]);
+   if(p.type==="order")return ordered.length===p.answer.length&&ordered.every((v,i)=>v===p.answer[i]);
+   return toggled.size===p.answer.length&&p.answer.every(v=>toggled.has(v));
+ };
+ function check(){if(won)return;if(correct()){won=true;completeLevel();}else{feedback.textContent="Aún no coincide. Revisa las pistas del cuaderno e inténtalo otra vez.";playSound("wrong");}}
+ function render(){
+   body.replaceChildren();
+   if(p.type==="code"||p.type==="sequence"){
+     const needed=p.answer.length;const buffer=el("div","buffer");
+     for(let i=0;i<needed;i++){const value=input[i];buffer.append(el("div","digit",value===undefined?"·":p.type==="sequence"?value.split(" ")[0]:value));}body.append(buffer);
+     const grid=el("div","choice-grid");for(const v of p.type==="code"?p.symbols:p.items){const b=button(v,()=>{if(input.length>=needed)return;input.push(v);feedback.textContent="";playSound("tap");render();});b.disabled=input.length>=needed;grid.append(b);}body.append(grid);
+     const edits=el("div","modal-actions");edits.append(button("⌫ Borrar",()=>{input.pop();feedback.textContent="";render();}),button("Limpiar",()=>{input=[];feedback.textContent="";render();}));body.append(edits);
+   }else if(p.type==="order"){
+     const list=el("div","order-list");ordered.forEach((v,i)=>{const row=el("div","order-row"),word=el("span","",String(i+1)+". "+v);const up=button("↑",()=>{[ordered[i-1],ordered[i]]=[ordered[i],ordered[i-1]];feedback.textContent="";render();}),down=button("↓",()=>{[ordered[i+1],ordered[i]]=[ordered[i],ordered[i+1]];feedback.textContent="";render();});up.disabled=i===0;down.disabled=i===ordered.length-1;up.setAttribute("aria-label","Subir "+v);down.setAttribute("aria-label","Bajar "+v);row.append(word,up,down);list.append(row);});body.append(list);
+   }else if(p.type==="toggle"){
+     const grid=el("div","toggle-grid");for(const v of p.items){const b=button(v,()=>{if(toggled.has(v))toggled.delete(v);else toggled.add(v);feedback.textContent="";playSound("tap");render();},toggled.has(v)?"on":"");b.setAttribute("aria-pressed",String(toggled.has(v)));grid.append(b);}body.append(grid);
+   }
+ }
+ render();modalActions(d,button("Volver",closeModal),button("Comprobar respuesta",check,"primary"));
+}
+function completeLevel(){
+ const i=state.level;if(!state.completed.includes(i)){if(i!==state.completed.length||!ready())return;state.completed.push(i);}
+ jump=.6;playSound("win");updateUI();speak("Greñas",i===9?"¡Guau! Juntos encontramos las diez cartas.":"¡Guau! ¡Encontramos otra carta!","🐶");openLetter(i,true,true);
+}
+function openLetter(i,fromLevel=false,justUnlocked=false){
+ if(!state.completed.includes(i))return;
+ const content=CARTAS_ROMANTICAS[i+1];const d=openModal("letter",justUnlocked?"Carta desbloqueada · ♥": "Álbum · Carta "+(i+1),content.titulo,"💌");
+ const paper=el("div","letter-paper");paper.append(el("p",content.texto.trim()?"":"pending",content.texto.trim()||"Esta carta está reservada para las palabras de quien preparó esta aventura. Pronto tendrá un mensaje especial para ti."));d.append(paper);
+ if(justUnlocked&&i===9){d.append(el("h2","","¡Las diez cartas son tuyas!"),el("p","","Gracias por recorrer este pequeño universo con Nube, Loki y Greñas. Puedes volver al álbum y releer cada carta cuando quieras."));}
+ const actions=[button("Ver álbum",openAlbum)];if(fromLevel&&i===state.level&&i<9)actions.push(button("Siguiente capítulo →",()=>goLevel(i+1),"primary"));else if(fromLevel&&i===9)actions.push(button("Volver al universo",closeModal,"primary"));else actions.push(button("Cerrar carta",closeModal,"primary"));modalActions(d,...actions);
+}
+function openAlbum(){
+ const d=openModal("album","Tus cartas románticas","Álbum de nuestro universo","💌",true);d.append(el("p","",state.completed.length+" de 10 cartas desbloqueadas. Completa cada capítulo para descubrir su mensaje."));
+ const grid=el("div","album-grid");LEVELS.forEach((l,i)=>{const unlocked=state.completed.includes(i),b=button("",()=>openLetter(i,false),"letter-tile");b.disabled=!unlocked;const words=el("div");words.append(el("b","",CARTAS_ROMANTICAS[i+1].titulo),el("small","",unlocked?(CARTAS_ROMANTICAS[i+1].texto.trim()?"Disponible":"Reservada · texto por agregar"):"Bloqueada"));b.append(el("span","symbol",unlocked?"💌":"🔒"),words);grid.append(b);});d.append(grid);modalActions(d,button("Volver a la aventura",closeModal,"primary"));
+}
+function openMap(){
+ const d=openModal("map","El recorrido","Diez capítulos, un universo","🗺️",true),grid=el("div","map-grid");LEVELS.forEach((l,i)=>{const b=button("",()=>goLevel(i),"map-chapter");b.disabled=i>state.completed.length;b.append(el("strong","",l.symbol+" "+String(i+1).padStart(2,"0")+" · "+l.title),el("span","",i===state.level?"En este capítulo":state.completed.includes(i)?"✓ Completado":i===state.completed.length?"Disponible":"🔒 Bloqueado"));grid.append(b);});d.append(grid);modalActions(d,button("Cerrar ruta",closeModal,"primary"));
+}
+function openHelp(){
+ const d=openModal("help","Cómo jugar","Explora y descubre","✨");
+ d.append(el("p","","• Toca o haz clic en el escenario para caminar.\n• Toca cualquier objeto para acercarte e inspeccionarlo.\n• En computadora, usa WASD o las flechas y Espacio/Enter para interactuar con un objeto cercano.\n• En celular, puedes usar el joystick.\n• Los objetos recogidos van al inventario. Selecciónalos y toca el lugar donde encajan.\n• El botón Pista da tres ayudas progresivas por capítulo.\n• Resuelve el reto final para descubrir una carta. El guardado es automático en este navegador."));
+ modalActions(d,button("¡A explorar!",closeModal,"primary"));
+}
+function openWelcome(){
+ const d=openModal("welcome","Un regalo hecho con cariño","Un universo para ti");const art=el("div","welcome-art");art.append(el("div","","🐾 🌷 💌"),el("small","","Diez caminos hacia un mismo corazón"));d.append(art,el("p","","Acompaña a Nube, Loki y Greñas por jardines, bibliotecas, ciudades de héroes y cielos llenos de estrellas. Cada pequeño acertijo abre una nueva parte de tu historia."));
+ modalActions(d,button("Comenzar aventura ♥",()=>{state.started=true;updateUI();closeModal();speak("Nube",level().intro);},"primary"));
+}
+function openReset(){
+ const d=openModal("reset","Configuración","¿Reiniciar la aventura?","↻");d.append(el("p","","Se borrarán las cartas desbloqueadas, las pistas y el inventario de este dispositivo. Las cartas personalizadas no se modificarán."));
+ modalActions(d,button("Cancelar",closeModal),button("Sí, reiniciar",()=>{const muted=state.muted,volume=state.volume;state=freshSave();state.muted=muted;state.volume=volume;state.started=true;save();goLevel(0);toast("Aventura reiniciada.");},"primary"));
+}
+$("hintButton").onclick=showHint;$("albumButton").onclick=openAlbum;$("audioButton").onclick=toggleAudio;$("musicSettingsButton").onclick=openMusicSettings;$("helpButton").onclick=openHelp;$("mapButton").onclick=openMap;$("objectsButton").onclick=openObjects;$("actionButton").onclick=act;$("resetButton").onclick=openReset;
+window.addEventListener("pagehide",save);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();resetJoystick();save();}});
+resize();rebuildBackdrop();updateUI();speak("Nube",level().intro);requestAnimationFrame(tick);
+if(!state.started)openWelcome();
+document.addEventListener("pointerdown",()=>{if(!state.muted)startMusic();},{once:true});
+</script>
+</body>
+</html>
