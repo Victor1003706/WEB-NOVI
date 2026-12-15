@@ -1,0 +1,4 @@
+# Personal media is uploaded only to Vercel, never the public repository.
+/public/music/
+/public/index.html
+/private/
