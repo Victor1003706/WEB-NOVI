@@ -1,5 +1,5 @@
 "use strict";
-// Las cartas viven exclusivamente en NOVI_LETTERS_JSON y NOVI_CHRISTMAS_LETTER (producción).
+// Las cartas viven exclusivamente en NOVI_LETTERS_JSON, NOVI_LETTER_7 y NOVI_CHRISTMAS_LETTER (producción).
 // No se usa ninguna fecha enviada por el navegador.
 const START = "2026-12-14";
 const CHRISTMAS_RELEASE = "2026-12-25T05:00:00.000Z"; // Medianoche de Navidad en Perú.
@@ -12,7 +12,7 @@ function limaDate(now) {
   const get = type => parts.find(p=>p.type===type).value;
   return get("year")+"-"+get("month")+"-"+get("day");
 }
-function makeResponse(letterId, now=new Date(), source=process.env.NOVI_LETTERS_JSON, christmasText=process.env.NOVI_CHRISTMAS_LETTER) {
+function makeResponse(letterId, now=new Date(), source=process.env.NOVI_LETTERS_JSON, christmasText=process.env.NOVI_CHRISTMAS_LETTER, letter7=process.env.NOVI_LETTER_7) {
   const date=limaDate(now), openThrough=SCHEDULE.filter(d=>d<=date).length;
   const christmasOpen=now.getTime()>=Date.parse(CHRISTMAS_RELEASE);
   const result={date,openThrough,timezone:"America/Lima",start:START,end:SCHEDULE.at(-1),christmasRelease:CHRISTMAS_RELEASE,christmasOpen};
@@ -26,6 +26,7 @@ function makeResponse(letterId, now=new Date(), source=process.env.NOVI_LETTERS_
   if(!IDS.includes(id)) return {status:404,body:{...result,error:"Carta no encontrada"}};
   const chapter=Number(id.split(".")[0]);
   if(chapter>openThrough) return {status:403,body:{...result,error:"Esta carta todavía no está disponible",release:SCHEDULE[chapter-1]}};
+  if(id==="7"&&typeof letter7==="string"&&letter7.trim())return {status:200,body:{...result,letter:{id,text:letter7}}};
   try {
     const letters=JSON.parse(source||"{}");
     if(typeof letters[id]!=="string"||!letters[id].trim()) return {status:503,body:{...result,error:"La carta aún no está preparada"}};
