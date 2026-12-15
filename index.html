@@ -142,6 +142,7 @@ body{overflow-x:hidden}
 .christmas-dialog{background:radial-gradient(ellipse at 0 0,#efddd2,transparent 55%),radial-gradient(ellipse at 100% 0,#d3e4d0,transparent 60%),#fffcf4;border-color:#c9b991}
 .christmas-seal{font-size:48px;text-align:center;padding:9px;}.christmas-date{text-align:center;color:#40614e!important;font-weight:700}.christmas-paper{border-color:#cfbf93!important;background:linear-gradient(145deg,#fffdf6,#fff7e4)!important}.christmas-paper p{margin:0 0 1.05em}.christmas-paper p:last-child{margin-bottom:0}
 .letter-finish-actions{display:flex;justify-content:center;margin:24px 0 5px}.letter-finish-actions:empty{display:none}.letter-finish-actions .finish-letter{width:min(100%,260px);min-height:56px;font-size:19px;font-weight:750;border-radius:18px;background:linear-gradient(145deg,#b24768,#8d294a);border:1px solid #a83b60;color:#fff;box-shadow:0 8px 20px #9636572c}.letter-finish-actions .finish-letter:hover{background:linear-gradient(145deg,#d15b7e,#a43758)}.farewell-dialog{text-align:center}.farewell-dialog h2{margin-right:0;font-size:clamp(26px,6vw,38px);color:var(--chapter-deep)}.farewell-dialog .farewell-date{font-weight:700;color:var(--chapter-deep);font-size:14px}.farewell-dialog .modal-actions{justify-content:center}.farewell-dialog .modal-icon{font-size:44px}
+.christmas-memory{margin:28px auto 8px;max-width:440px;text-align:center;background:#fffdf7;border:1px solid #d8c9a4;border-radius:18px;padding:12px;box-shadow:0 9px 24px #84654419}.christmas-memory img{display:block;width:100%;height:auto;max-height:670px;object-fit:contain;border-radius:12px;background:#eae3d6}.christmas-memory figcaption{font-family:var(--serif);font-size:clamp(18px,4.5vw,24px);line-height:1.4;color:#8b3e54;padding:16px 5px 5px}.memory-retry{margin-top:9px}.welcome-listen{border:1px solid #dca7b8;background:#fff5f8;color:#963657;min-height:48px}
 </style>
 </head>
 <body>
@@ -176,7 +177,7 @@ body{overflow-x:hidden}
 <section class="panel notes-panel"><h2>Cuaderno de pistas</h2><div class="notes" id="notes"><p>Tus descubrimientos aparecerán aquí.</p></div></section>
 </aside>
 </div>
-<footer class="foot"><span>Tu aventura se guarda automáticamente. <span class="saved" id="savedStatus" role="status">✓ Guardado</span> <span class="version-tag">· Versión 3.2</span></span><div class="progress-command"><button id="saveButton" class="quiet">💾 Mi partida</button><button id="resetButton" class="quiet">Reiniciar aventura</button></div></footer>
+<footer class="foot"><span>Tu aventura se guarda automáticamente. <span class="saved" id="savedStatus" role="status">✓ Guardado</span> <span class="version-tag">· Versión 3.3</span></span><div class="progress-command"><button id="saveButton" class="quiet">💾 Mi partida</button><button id="resetButton" class="quiet">Reiniciar aventura</button></div></footer>
 </main>
 <div class="overlay" id="overlay" hidden><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
 <div class="toast" id="toast" role="status"></div>
@@ -382,7 +383,7 @@ puzzle:{type:"sequence",title:"El último secreto",instruction:"Une los cuatro s
 ];
 // GUARDADO: las claves y los identificadores se validan al restaurar para no bloquear una partida.
 function freshLevel(){return {found:[],bag:[],notes:[],fernStage:0,hint:0,puzzleDraft:null};}
-function freshSave(){return {version:SAVE_FORMAT,level:0,completed:[],muted:true,volume:.55,started:false,welcomeSeen:false,welcomeVersion:WELCOME_VERSION,subCompleted:0,subDrafts:[null,null],finishedLetters:[],savedAt:0,levels:LEVELS.map(freshLevel)};}
+function freshSave(){return {version:SAVE_FORMAT,level:0,completed:[],muted:false,volume:.55,started:false,welcomeSeen:false,welcomeVersion:WELCOME_VERSION,subCompleted:0,subDrafts:[null,null],finishedLetters:[],savedAt:0,levels:LEVELS.map(freshLevel)};}
 function validateDraft(puzzle,draft){
  if(!draft||typeof draft!=="object"||draft.type!==puzzle.type||!Array.isArray(draft.values))return null;
  const values=draft.values;
@@ -398,7 +399,7 @@ function normalizeSave(raw){
  const base=freshSave();const completed=raw.completed;
  for(let i=0;i<10&&completed.includes(i);i++)base.completed.push(i);
  base.level=Number.isInteger(raw.level)?clamp(raw.level,0,Math.min(9,base.completed.length)):Math.min(9,base.completed.length);
- base.muted=typeof raw.muted==="boolean"?raw.muted:true;base.volume=typeof raw.volume==="number"&&Number.isFinite(raw.volume)?clamp(raw.volume,0,1):.55;
+ base.muted=typeof raw.muted==="boolean"?raw.muted:false;base.volume=typeof raw.volume==="number"&&Number.isFinite(raw.volume)?clamp(raw.volume,0,1):.55;
  base.started=raw.started===true||base.completed.length>0;
  base.welcomeSeen=raw.welcomeSeen===true&&raw.welcomeVersion===WELCOME_VERSION;
  base.subCompleted=base.completed.includes(1)&&Number.isInteger(raw.subCompleted)?clamp(raw.subCompleted,0,2):0;
@@ -502,11 +503,19 @@ function nearest(){return visibleObjects().map(o=>({o,d:Math.hypot(o.x-player.x,
 function moveTo(o){if(!o||modalOpen)return;if(!canEnter(state.level)){showDayWait(state.level);return;}keys.clear();resetJoystick();pending=o;target={x:clamp(o.x,55,945),y:clamp(o.y+o.h*.48+25,205,591)};if(distance(player,target)<17)interact(o);}
 function act(){if(modalOpen)return;const o=nearest();if(o)moveTo(o);else toast("Acércate a un objeto o toca uno directamente.");}
 // MÚSICA POR CAPÍTULO — coloca aquí los audios autorizados cuando estén disponibles.
-const MUSICAS_PERSONALIZADAS={
-  1:{titulo:"",src:""}, 2:{titulo:"",src:""}, 3:{titulo:"",src:""},
-  4:{titulo:"",src:""}, 5:{titulo:"",src:""}, 6:{titulo:"",src:""},
-  7:{titulo:"",src:""}, 8:{titulo:"",src:""}, 9:{titulo:"",src:""},10:{titulo:"",src:""}
+const TRACKS={
+  1:{titulo:"Canción 1 · Regalo de Navidad",src:"/api/christmas-media?kind=audio"},
+  2:{titulo:"Canción 2",src:"/music/track-2.m4a"},
+  3:{titulo:"Canción 3",src:"/music/track-3.m4a"},
+  4:{titulo:"Canción 4",src:"/music/track-4.m4a"}
 };
+const MUSICAS_PERSONALIZADAS={1:TRACKS[4],2:TRACKS[4],3:TRACKS[4],4:TRACKS[4],5:TRACKS[2],6:TRACKS[2],7:TRACKS[2],8:TRACKS[3],9:TRACKS[3],10:TRACKS[3]};
+function selectedTrack(){
+ if((modalKind==="christmas-letter"||modalKind==="christmas-farewell")&&christmasAvailable())return TRACKS[1];
+ if(modalKind==="welcome")return TRACKS[4];
+ return MUSICAS_PERSONALIZADAS[state.level+1];
+}
+const desiredMusicKey=()=>selectedTrack()?.src||"synth:"+state.level;
 // Diez temas instrumentales originales de transición, independientes entre sí.
 // notas MIDI: 0 = silencio; cada barra es una frase de ocho pulsos.
 const MUSICAS_PROVISIONALES=[
@@ -526,9 +535,9 @@ const THEMES=[
  ["#2c8c7c","#dcf8e3","#b3e7d0","#225c60"],["#64842f","#eff5cf","#e3e9a7","#496124"],["#b14d87","#fbe1f1","#e6b6dc","#773458"],["#5663a7","#e9e9fa","#c0c9f2","#393c83"],["#aa477e","#fce1ef","#e4b4da","#77376e"]
 ];
 function applyChapterTheme(){const vals=THEMES[state.level],style=document.documentElement?.style;if(!style)return;["--chapter-accent","--chapter-soft","--chapter-wash","--chapter-deep"].forEach((key,i)=>style.setProperty(key,vals[i]));}
-let audioContext=null,musicTimer=null,musicStep=0,musicLevel=-1,mediaAudio=null,musicBus=null,fxBus=null,musicGeneration=0,mediaFailed=false;
-function trackTitle(){const custom=MUSICAS_PERSONALIZADAS[state.level+1];return custom.src&&!mediaFailed?(custom.titulo||"Música personalizada"):MUSICAS_PROVISIONALES[state.level].titulo;}
-function updateMusicLabel(){$("musicTrackName").textContent=(state.muted?"Silenciado · ":"En este capítulo · ")+trackTitle();}
+let audioContext=null,musicTimer=null,musicStep=0,musicLevel=-1,mediaAudio=null,musicBus=null,fxBus=null,musicGeneration=0,mediaFailed=false,activeTrack="",awaitingGesture=false,mediaFallback=null;
+function trackTitle(){const custom=selectedTrack();return custom?.src&&!mediaFailed?(custom.titulo||"Música personalizada"):MUSICAS_PROVISIONALES[state.level].titulo;}
+function updateMusicLabel(){$("musicTrackName").textContent=(state.muted?"Silenciado · ":awaitingGesture||!activeTrack?"Toca para escuchar · ":"Sonando · ")+trackTitle();}
 function getAudio(){if(state.muted)return null;try{if(!audioContext){audioContext=new (window.AudioContext||window.webkitAudioContext)();fxBus=audioContext.createGain();fxBus.connect(audioContext.destination);}if(!musicBus){musicBus=audioContext.createGain();musicBus.connect(audioContext.destination);}musicBus.gain.value=state.volume;fxBus.gain.value=Math.min(1,state.volume*1.35);if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});return audioContext;}catch{return null;}}
 const midi=n=>440*2**((n-69)/12);
 function tone(freq,duration,volume,type="sine",delay=0,bus=null,attack=.035){
@@ -547,20 +556,38 @@ function musicPulse(){
  if(!getAudio())return;const note=p.melody[step%p.melody.length],chord=p.chords[Math.floor(step/8)%p.chords.length];
  instrument(note,beat*1.68,p.voice,.045);if(step%2===0)instrument(chord[(step/2)%3],beat*2.6,"harp",.024,.04);if(step%8===0){tone(midi(chord[0]-12),beat*7.2,.018,"sine",0,musicBus,.13);tone(midi(chord[1]),beat*6.8,.009,"sine",.09,musicBus,.19);}
 }
-function stopMusic(){musicGeneration++;clearInterval(musicTimer);musicTimer=null;if(musicBus&&audioContext){const old=musicBus;musicBus=null;try{old.gain.cancelScheduledValues(audioContext.currentTime);old.gain.setValueAtTime(old.gain.value,audioContext.currentTime);old.gain.linearRampToValueAtTime(0,audioContext.currentTime+.18);setTimeout(()=>{try{old.disconnect();}catch{}},240);}catch{try{old.disconnect();}catch{}}}if(mediaAudio){mediaAudio.pause();mediaAudio.removeAttribute("src");mediaAudio.load();mediaAudio=null;}musicLevel=-1;}
-function startSynth(){if(state.muted||musicTimer)return;const p=MUSICAS_PROVISIONALES[state.level];musicLevel=state.level;musicStep=0;getAudio();musicPulse();musicTimer=setInterval(musicPulse,60/p.tempo/2*1000);updateMusicLabel();}
-function startMusic(){if(state.muted||musicLevel===state.level)return;const custom=MUSICAS_PERSONALIZADAS[state.level+1];mediaFailed=false;getAudio();
- if(custom.src&&typeof Audio==="function"){const generation=++musicGeneration,m=new Audio();mediaAudio=m;musicLevel=state.level;m.loop=true;m.preload="auto";m.volume=state.volume;m.src=custom.src;
- const fallback=()=>{if(generation!==musicGeneration||state.muted||mediaAudio!==m)return;m.pause();mediaAudio=null;musicLevel=-1;mediaFailed=true;startSynth();};
- m.addEventListener("error",fallback,{once:true});m.play().catch(fallback);updateMusicLabel();
- }else startSynth();
+function stopMusic(){musicGeneration++;clearInterval(musicTimer);musicTimer=null;if(musicBus&&audioContext){const old=musicBus;musicBus=null;try{old.gain.cancelScheduledValues(audioContext.currentTime);old.gain.setValueAtTime(old.gain.value,audioContext.currentTime);old.gain.linearRampToValueAtTime(0,audioContext.currentTime+.18);setTimeout(()=>{try{old.disconnect();}catch{}},240);}catch{try{old.disconnect();}catch{}}}if(mediaAudio){mediaAudio.pause();mediaAudio.removeAttribute("src");mediaAudio.load();mediaAudio=null;}musicLevel=-1;activeTrack="";awaitingGesture=false;mediaFallback=null;}
+function startSynth(key=desiredMusicKey()){if(state.muted||musicTimer)return;const p=MUSICAS_PROVISIONALES[state.level];musicLevel=state.level;activeTrack=key;musicStep=0;getAudio();musicPulse();musicTimer=setInterval(musicPulse,60/p.tempo/2*1000);updateMusicLabel();}
+function tryPlayMedia(){
+ const m=mediaAudio,fallback=mediaFallback;if(!m||state.muted||document.hidden)return;
+ try{const promise=m.play();if(promise?.then)promise.then(()=>{if(mediaAudio===m){awaitingGesture=false;updateMusicLabel();}}).catch(err=>{
+   if(mediaAudio!==m)return;
+   if(err?.name==="NotAllowedError"){awaitingGesture=true;updateMusicLabel();}
+   else if(err?.name!=="AbortError")fallback?.();
+ });}catch{fallback?.();}
 }
-function changeMusic(){stopMusic();mediaFailed=false;if(!state.muted)startMusic();updateMusicLabel();}
+function startMusic(){
+ if(state.muted)return;
+ const key=desiredMusicKey(),custom=selectedTrack();
+ // No reiniciar la misma canción al pasar de capítulo, abrir cartas o volver al escenario.
+ if(activeTrack===key){
+   if(mediaAudio){musicLevel=state.level;if(mediaAudio.paused)tryPlayMedia();return;}
+   if(musicTimer&&musicLevel===state.level)return;
+ }
+ if(activeTrack||musicTimer||mediaAudio)stopMusic();
+ mediaFailed=false;getAudio();
+ if(custom?.src&&typeof Audio==="function"){
+  const generation=++musicGeneration,m=new Audio();mediaAudio=m;musicLevel=state.level;activeTrack=key;m.loop=true;m.preload="auto";m.volume=state.volume;m.src=custom.src;
+  mediaFallback=()=>{if(generation!==musicGeneration||state.muted||mediaAudio!==m)return;m.pause();mediaAudio=null;musicLevel=-1;activeTrack="";awaitingGesture=false;mediaFailed=true;startSynth(key);};
+  m.addEventListener("error",mediaFallback,{once:true});tryPlayMedia();updateMusicLabel();
+ }else startSynth(key);
+}
+function changeMusic(){if(!state.muted)startMusic();else if(activeTrack)stopMusic();updateMusicLabel();}
 function toggleAudio(){state.muted=!state.muted;if(state.muted){stopMusic();if(audioContext?.state==="running")audioContext.suspend().catch(()=>{});}else{startMusic();playSound("pickup");}updateUI();}
 function setVolume(value){state.volume=clamp(Number(value),0,1);if(mediaAudio)mediaAudio.volume=state.volume;if(musicBus)musicBus.gain.value=state.volume;if(fxBus)fxBus.gain.value=Math.min(1,state.volume*1.35);save();}
 function playSound(kind){if(state.muted)return;getAudio();if(kind==="win"){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.42,.055,"sine",i*.11));}else if(kind==="pickup"){tone(659.25,.25,.045,"sine");tone(880,.34,.035,"sine",.11);}else if(kind==="wrong"){tone(220,.24,.038,"triangle");}else tone(440,.16,.022);}
-function openMusicSettings(){const d=openModal("music","Música del capítulo","Tu banda sonora","🎵");d.append(el("p","",trackTitle()+(MUSICAS_PERSONALIZADAS[state.level+1].src&&!mediaFailed?" · canción personalizada":" · tema provisional original")));const box=el("div","audio-volume"),lab=el("label","","Volumen");const value=el("strong","",Math.round(state.volume*100)+"%"),slider=document.createElement("input");slider.type="range";slider.min="0";slider.max="100";slider.value=String(Math.round(state.volume*100));slider.setAttribute("aria-label","Volumen de audio");slider.oninput=()=>{setVolume(Number(slider.value)/100);value.textContent=slider.value+"%";};lab.append(value);box.append(lab,slider);d.append(box);const b=button(state.muted?"Activar música":"Silenciar música",()=>{toggleAudio();b.textContent=state.muted?"Activar música":"Silenciar música";});modalActions(d,b,button("Listo",closeModal,"primary"));}
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(mediaAudio)mediaAudio.pause();}else if(!state.muted){if(mediaAudio)mediaAudio.play().catch(()=>{});else startMusic();}});
+function openMusicSettings(){const d=openModal("music","Música del capítulo","Tu banda sonora","🎵");d.append(el("p","",trackTitle()+(selectedTrack()?.src&&!mediaFailed?" · canción personalizada":" · tema provisional original")));const box=el("div","audio-volume"),lab=el("label","","Volumen");const value=el("strong","",Math.round(state.volume*100)+"%"),slider=document.createElement("input");slider.type="range";slider.min="0";slider.max="100";slider.value=String(Math.round(state.volume*100));slider.setAttribute("aria-label","Volumen de audio");slider.oninput=()=>{setVolume(Number(slider.value)/100);value.textContent=slider.value+"%";};lab.append(value);box.append(lab,slider);d.append(box);const b=button(state.muted?"Activar música":"Silenciar música",()=>{toggleAudio();b.textContent=state.muted?"Activar música":"Silenciar música";});modalActions(d,b,button("Listo",closeModal,"primary"));}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(mediaAudio)mediaAudio.pause();}else if(!state.muted){if(mediaAudio)tryPlayMedia();else startMusic();}});
 // Pintura de escenarios con geometrías orgánicas, capa de papel, colores y efectos de luz.
 const backdrop=document.createElement("canvas");backdrop.width=WIDTH;backdrop.height=HEIGHT;
 let paint=ctx,artMode="flat";
@@ -905,12 +932,12 @@ function openModal(kind,eyebrow,title,icon="",wide=false){
  const close=button("×",closeModal,"close");close.setAttribute("aria-label","Cerrar ventana");if(kind!=="welcome")d.append(close);d.append(el("div","eyebrow",eyebrow));
  if(icon)d.append(el("div","modal-icon",icon));
  const heading=el("h2","",title);heading.id="modalTitle";d.append(heading);$("overlay").hidden=false;document.body.style.overflow="hidden";
- if(kind!=="welcome")requestAnimationFrame(()=>close.focus({preventScroll:true}));return d;
+ if(kind!=="welcome")requestAnimationFrame(()=>close.focus({preventScroll:true}));if(activeTrack)changeMusic();return d;
 }
 function closeModal(){
  if(!modalOpen||modalKind==="welcome"&&!state.welcomeSeen)return;modalOpen=false;modalKind="";$("overlay").hidden=true;document.body.style.overflow="";keys.clear();resetJoystick();
  const targetFocus=previousFocus&&document.body.contains(previousFocus)?previousFocus:canvas;
- targetFocus.focus({preventScroll:true});previousFocus=null;
+ targetFocus.focus({preventScroll:true});previousFocus=null;if(activeTrack)changeMusic();
 }
 $("overlay").addEventListener("pointerdown",e=>{if(e.target===$("overlay"))closeModal();});
 window.addEventListener("keydown",e=>{
@@ -1059,7 +1086,7 @@ function openChristmas(){
   const refresh=button("Comprobar disponibilidad",async()=>{refresh.disabled=true;await refreshCalendar();openChristmas();},"primary");
   modalActions(d,button("Ver álbum",openAlbum),refresh);return;
  }
- const d=openModal("christmas-letter","Tu última carta · Navidad","Mi regalo de Navidad","🎄");d.classList.add("christmas-dialog");
+ const d=openModal("christmas-letter","Tu última carta · Navidad","Mi regalo de Navidad","🎄");d.classList.add("christmas-dialog");if(!state.muted)startMusic();
  const paper=el("div","letter-paper christmas-paper"),actions=el("div","letter-finish-actions");d.append(paper,actions);
  async function load(){
   actions.replaceChildren();paper.replaceChildren(el("p","pending","Abriendo tu regalo…"));
@@ -1072,11 +1099,15 @@ function openChristmas(){
     const paragraph=el("p");
     const pieces=line.split("*hot*");pieces.forEach((piece,i)=>{if(i)paragraph.append(el("em","","hot"));paragraph.append(document.createTextNode(piece));});paper.append(paragraph);
    }
+   const figure=el("figure","christmas-memory"),photo=el("img");
+   photo.src="/api/christmas-media?kind=photo";photo.alt="Recuerdo de los dos juntos, sonriendo con un ramo de flores";photo.loading="lazy";photo.width=720;photo.height=1280;
+   photo.onerror=()=>{if(figure.querySelector(".memory-retry"))return;const retry=button("Cargar foto",()=>{retry.remove();photo.src="/api/christmas-media?kind=photo&retry="+Date.now();},"quiet memory-retry");figure.append(retry);};
+   figure.append(photo,el("figcaption","","Recuerda lo feliz que somos juntos."));paper.append(figure);
    actions.append(button("Fin ❤️",()=>{
      if(!christmasAvailable())return;
      if(!readLetter("christmas")){state.finishedLetters.push("christmas");updateUI();}
      playSound("win");
-     const end=openModal("farewell","Nuestro universo","¡Feliz Navidad, mi amor!","🎄");end.classList.add("christmas-dialog","farewell-dialog");
+     const end=openModal("christmas-farewell","Nuestro universo","¡Feliz Navidad, mi amor!","🎄");end.classList.add("christmas-dialog","farewell-dialog");
      end.append(el("div","day-farewell","Gracias por recorrer este pequeño universo. Siempre habrá un lugar para ti en mi corazón."));
      modalActions(end,button("Releer nuestras cartas",openAlbum),button("Cerrar",closeModal,"primary"));
    },"primary finish-letter"));
@@ -1118,12 +1149,18 @@ function openWelcome(){
  const art=el("div","welcome-art");art.append(el("div","","🐾 🌷 💌"),el("small","","Diez días, un mismo corazón"));
  d.append(art,el("p","",WELCOME_MESSAGE),el("div","welcome-dates","Del 14 al 23 de diciembre · Una última sorpresa de Navidad"));
  const notice=el("p","","");d.append(notice);
+ let welcomeListening=false;
+ const listen=button("♫ Escuchar música",()=>{
+  if(!welcomeListening||state.muted){welcomeListening=true;state.muted=false;startMusic();updateUI();listen.textContent="♫ Silenciar música";}
+  else{welcomeListening=false;toggleAudio();listen.textContent="♫ Escuchar música";}
+ },"welcome-listen");
  const start=button("Comenzar aventura ♥",async()=>{
+  if(!state.muted)startMusic();
   start.disabled=true;notice.textContent="Comprobando el calendario…";
   if(!calendarReady)await refreshCalendar();
   if(!calendarReady||calendar.openThrough<1){notice.textContent=calendarReady?"La aventura comienza el 14 de diciembre.":"No pudimos consultar el calendario. Revisa tu conexión e inténtalo de nuevo.";start.disabled=false;return;}
   state.started=true;state.welcomeSeen=true;state.welcomeVersion=WELCOME_VERSION;updateUI();closeModal();goLevel(permittedLevel(state.level));speak("Snoopy",level().intro);
- },"primary");modalActions(d,start);
+ },"primary");modalActions(d,listen,start);
 }
 function saveDescription(data){return "Capítulo "+(data.level+1)+" de 10 · "+letterCount(data)+" de "+TOTAL_LETTERS+" cartas desbloqueadas";}
 function downloadProgress(){
@@ -1161,7 +1198,7 @@ refreshCalendar();
 window.addEventListener("focus",refreshCalendar);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshCalendar();});
 setInterval(()=>{if(!document.hidden)refreshCalendar();},60000);
-document.addEventListener("pointerdown",()=>{if(!state.muted)startMusic();},{once:true});
+document.addEventListener("pointerdown",()=>{if(!state.muted&&(!activeTrack||awaitingGesture))startMusic();});
 </script>
 </body>
 </html>
