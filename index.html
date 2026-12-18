@@ -534,9 +534,20 @@ const TRACKS={
   1:{titulo:"Canción 1 · Regalo de Navidad",src:"/api/christmas-media?kind=audio"},
   2:{titulo:"Canción 2",src:"/music/track-2.m4a"},
   3:{titulo:"Canción 3",src:"/music/track-3.m4a"},
-  4:{titulo:"Canción 4",src:"/music/track-4.m4a"}
+  4:{titulo:"Canción 4",src:"/music/track-4.m4a"},
+  5:{titulo:"Si Supieras · DADY",src:"/music/track-5.m4a"},
+  6:{titulo:"Sonrisas · Pascal",src:"/music/track-6.m4a"},
+  7:{titulo:"Qué Esperabas · Los Fernandez",src:"/music/track-7.m4a"},
+  8:{titulo:"Tu Brillas · Luciana Blomberg y Fernando Luque",src:"/music/track-8.m4a"},
+  9:{titulo:"No Puedo Explicarte · Gran Orquesta Internacional",src:"/music/track-9.m4a"},
+  10:{titulo:"San Lucas · Kevin Kaarl",src:"/music/track-10.m4a"}
 };
-const MUSICAS_PERSONALIZADAS={1:TRACKS[4],2:TRACKS[4],3:TRACKS[4],4:TRACKS[4],5:TRACKS[2],6:TRACKS[2],7:TRACKS[2],8:TRACKS[3],9:TRACKS[3],10:TRACKS[3]};
+// Niveles 1-4 intactos. Del 5 al 10: exactamente una canción distinta por capítulo.
+// La pista 1 queda reservada exclusivamente para el regalo de Navidad.
+const MUSICAS_PERSONALIZADAS={
+  1:TRACKS[4],2:TRACKS[4],3:TRACKS[4],4:TRACKS[4],
+  5:TRACKS[6],6:TRACKS[5],7:TRACKS[8],8:TRACKS[7],9:TRACKS[9],10:TRACKS[10]
+};
 function selectedTrack(){
  if((modalKind==="christmas-letter"||modalKind==="christmas-farewell")&&christmasAvailable())return TRACKS[1];
  if(modalKind==="welcome")return TRACKS[4];
